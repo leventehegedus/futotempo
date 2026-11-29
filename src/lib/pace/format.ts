@@ -1,0 +1,52 @@
+/**
+ * Formatting and parsing of times and paces. Round to whole seconds first, then split
+ * into fields, so 59.5 s becomes 1:00 and never 0:60.
+ */
+
+function pad(n: number): string {
+  return n.toString().padStart(2, '0');
+}
+
+/** h:mm:ss when at least an hour, otherwise m:ss. */
+export function formatDuration(seconds: number): string {
+  const total = Math.round(seconds);
+  const h = Math.floor(total / 3600);
+  const m = Math.floor((total % 3600) / 60);
+  const s = total % 60;
+  return h > 0 ? `${h}:${pad(m)}:${pad(s)}` : `${m}:${pad(s)}`;
+}
+
+/** Pace in m:ss (per km, or whatever unit the caller means). */
+export const formatPace = formatDuration;
+
+/** Score rounded to one decimal, Hungarian decimal comma. */
+export function formatScore(score: number): string {
+  return score.toFixed(1).replace('.', ',');
+}
+
+/**
+ * Parse "h:mm:ss", "mm:ss" or plain seconds into seconds. Returns null when invalid.
+ * Minutes and seconds after the first field must be below 60.
+ */
+export function parseDuration(input: string): number | null {
+  const text = input.trim();
+  if (!/^\d+(:\d{1,2}){0,2}$/.test(text)) return null;
+  const parts = text.split(':').map(Number);
+  if (parts.slice(1).some((p) => p >= 60)) return null;
+  return parts.reduce((acc, p) => acc * 60 + p, 0);
+}
+
+/** Hours, minutes and seconds fields into seconds. Returns null when invalid. */
+export function hmsToSeconds(h: number, m: number, s: number): number | null {
+  if (![h, m, s].every((x) => Number.isInteger(x) && x >= 0)) return null;
+  if (m >= 60 || s >= 60) return null;
+  return h * 3600 + m * 60 + s;
+}
+
+/** Parse a distance in km, accepting decimal comma or point. Returns null when invalid. */
+export function parseKm(input: string): number | null {
+  const text = input.trim().replace(',', '.');
+  if (!/^\d+(\.\d+)?$/.test(text)) return null;
+  const km = Number(text);
+  return km > 0 ? km : null;
+}

@@ -1,0 +1,61 @@
+/**
+ * Our zone definitions. The Daniels & Gilbert equations are published; the choice of
+ * these points is ours (single values inside commonly published intensity ranges).
+ * See docs/METHOD.md and docs/DECISIONS.md before changing anything here.
+ */
+export const ZONE_CONFIG = {
+  /** Easy range as fractions of the score: fast end, slow end. */
+  easy: { fastFraction: 0.7, slowFraction: 0.62 },
+  /** Marathon: predicted marathon race pace. */
+  marathon: { raceDistance: 42195 },
+  /** Threshold: velocity at this fraction of the score. */
+  threshold: { fraction: 0.88 },
+  /** Interval: velocity at this fraction of the score. */
+  interval: { fraction: 0.975 },
+  /** Repetition: predicted 1500 m race pace. */
+  repetition: { raceDistance: 1500 },
+} as const;
+
+/** App limits for the score (ours, not from the source). */
+export const SCORE_LIMITS = {
+  /** Below this: do not calculate. */
+  min: 20,
+  /** Below this: calculate but warn that it is less reliable. */
+  reliable: 30,
+  /** Above this: reject as a likely typo. */
+  max: 85,
+} as const;
+
+/** Allowed race distance input in metres. */
+export const DISTANCE_LIMITS = { min: 1500, max: 42195 } as const;
+
+/** Race distance presets for the calculator input, in metres. */
+export const RACE_PRESETS = [
+  { id: '1500', metres: 1500 },
+  { id: 'mile', metres: 1609.344 },
+  { id: '3k', metres: 3000 },
+  { id: '3200', metres: 3200 },
+  { id: '5k', metres: 5000 },
+  { id: '10k', metres: 10000 },
+  { id: '15k', metres: 15000 },
+  { id: 'half', metres: 21097.5 },
+  { id: 'marathon', metres: 42195 },
+] as const;
+
+/** Distances shown in the race predictions table, in metres. */
+export const PREDICTION_DISTANCES = [
+  { id: '1500', metres: 1500 },
+  { id: '3k', metres: 3000 },
+  { id: '5k', metres: 5000 },
+  { id: '10k', metres: 10000 },
+  { id: '15k', metres: 15000 },
+  { id: 'half', metres: 21097.5 },
+  { id: 'marathon', metres: 42195 },
+] as const;
+
+/** Split lengths shown per fast zone, in metres. */
+export const ZONE_SPLITS = {
+  threshold: [1000, 400],
+  interval: [1000, 800, 400],
+  repetition: [400, 200],
+} as const;
