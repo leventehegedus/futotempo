@@ -50,3 +50,8 @@ export function parseKm(input: string): number | null {
   const km = Number(text);
   return km > 0 ? km : null;
 }
+
+/** Distance in km with Hungarian decimal comma, trailing zeros trimmed (12.5 -> "12,5"). */
+export function formatKm(km: number, maxDecimals = 4): string {
+  return Number(km.toFixed(maxDecimals)).toString().replace('.', ',');
+}

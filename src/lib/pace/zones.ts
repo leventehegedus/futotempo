@@ -87,3 +87,8 @@ export function predictRaces(s: number): Prediction[] {
     return { id, metres, seconds, pace: (seconds * 1000) / metres };
   });
 }
+
+/** Average pace (s/km) of a race of `metres` run in `seconds`. */
+export function averagePace(metres: number, seconds: number): number {
+  return (seconds * 1000) / metres;
+}

@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { assessResult } from '../assess';
-import { formatDuration, formatScore, hmsToSeconds, parseDuration, parseKm } from '../format';
+import {
+  formatDuration,
+  formatKm,
+  formatScore,
+  hmsToSeconds,
+  parseDuration,
+  parseKm,
+} from '../format';
 
 describe('formatDuration', () => {
   it.each([
@@ -65,4 +72,12 @@ describe('assessResult bounds', () => {
     expect(assessResult(42196, 10000).status).toBe('distanceOutOfRange');
   });
   it('rejects a zero time', () => expect(assessResult(5000, 0).status).toBe('invalidTime'));
+});
+
+describe('formatKm', () => {
+  it('uses a decimal comma and trims zeros', () => {
+    expect(formatKm(12.5)).toBe('12,5');
+    expect(formatKm(21.0975)).toBe('21,0975');
+    expect(formatKm(10)).toBe('10');
+  });
 });
