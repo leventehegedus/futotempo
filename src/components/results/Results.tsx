@@ -1,16 +1,8 @@
 import { forwardRef } from 'react';
 import { DISCLAIMER, hu } from '@/content/hu';
-import {
-  averagePace,
-  computeZones,
-  formatDuration,
-  formatKm,
-  formatPace,
-  formatScore,
-  predictRaces,
-  RACE_PRESETS,
-} from '@/lib/pace';
+import { averagePace, computeZones, formatDuration, formatPace, formatScore } from '@/lib/pace';
 import type { Race } from '@/components/calculator/schema';
+import { raceLabel } from './labels';
 import { Predictions } from './Predictions';
 import { ZoneCard } from './ZoneCard';
 
@@ -18,20 +10,16 @@ interface Props {
   race: Race;
   score: number;
   lowReliability: boolean;
-}
-
-function raceLabel(metres: number): string {
-  const preset = RACE_PRESETS.find((p) => Math.abs(p.metres - metres) < 1e-6);
-  return preset ? (hu.distances[preset.id] ?? '') : `${formatKm(metres / 1000)} km`;
+  n: number;
+  onNChange: (n: number) => void;
 }
 
 /** Score, stat tiles, all five zone cards and predictions for one race result. */
 export const Results = forwardRef<HTMLHeadingElement, Props>(function Results(
-  { race, score, lowReliability },
+  { race, score, lowReliability, n, onNChange },
   headingRef,
 ) {
   const zones = computeZones(score);
-  const predictions = predictRaces(score);
 
   return (
     <div className="flex flex-col gap-16 md:gap-24">
@@ -81,11 +69,7 @@ export const Results = forwardRef<HTMLHeadingElement, Props>(function Results(
         </div>
       </section>
 
-      <Predictions
-        rows={predictions}
-        methods={[{ id: 'score', label: hu.predictions.scoreColumn, values: predictions }]}
-        note={`${hu.predictions.note} ${DISCLAIMER}`}
-      />
+      <Predictions metres={race.metres} seconds={race.seconds} n={n} onNChange={onNChange} />
     </div>
   );
 });

@@ -1,0 +1,106 @@
+/**
+ * Pace, time and distance arithmetic (section 3A). Units: km, seconds, seconds per km.
+ * Pure arithmetic at even pace; no fitness model.
+ */
+
+export const KM_PER_MILE = 1.609344;
+
+export type Solve = 'time' | 'pace' | 'distance';
+
+export interface PaceInputs {
+  distanceKm: number | null;
+  timeSec: number | null;
+  paceSec: number | null;
+}
+
+export interface PaceResult {
+  distanceKm: number;
+  metres: number;
+  timeSec: number;
+  paceSec: number;
+  speedKmh: number;
+  pacePerMileSec: number;
+  halfwaySec: number;
+}
+
+/** Solve the missing value from the other two. Null when the two givens are missing or not positive. */
+export function solvePace(solve: Solve, v: PaceInputs): PaceResult | null {
+  const ok = (x: number | null): x is number => x !== null && Number.isFinite(x) && x > 0;
+  let { distanceKm: d, timeSec: t, paceSec: p } = v;
+  if (solve === 'time' && ok(d) && ok(p)) t = d * p;
+  else if (solve === 'pace' && ok(d) && ok(t)) p = t / d;
+  else if (solve === 'distance' && ok(t) && ok(p)) d = t / p;
+  else return null;
+  if (!ok(d) || !ok(t) || !ok(p)) return null;
+  return {
+    distanceKm: d,
+    metres: d * 1000,
+    timeSec: t,
+    paceSec: p,
+    speedKmh: 3600 / p,
+    pacePerMileSec: p * KM_PER_MILE,
+    halfwaySec: t / 2,
+  };
+}
+
+export interface SplitRow {
+  /** Segment end, km from the start. */
+  toKm: number;
+  lengthKm: number;
+  /** Difference of rounded cumulative times, whole seconds; rows always add up. */
+  splitSec: number;
+  /** Cumulative time rounded to whole seconds, from the unrounded value. */
+  cumulativeSec: number;
+  partial: boolean;
+}
+
+/** Even-pace split table. The final partial segment is included only when asked. */
+export function splitTable(
+  distanceKm: number,
+  paceSec: number,
+  splitKm: number,
+  includePartial: boolean,
+): { rows: SplitRow[]; totalSec: number } {
+  const rows: SplitRow[] = [];
+  const eps = 1e-9;
+  let prev = 0;
+  const full = Math.floor(distanceKm / splitKm + eps);
+  for (let i = 1; i <= full; i++) {
+    const cumulativeSec = Math.round(i * splitKm * paceSec);
+    rows.push({
+      toKm: i * splitKm,
+      lengthKm: splitKm,
+      splitSec: cumulativeSec - prev,
+      cumulativeSec,
+      partial: false,
+    });
+    prev = cumulativeSec;
+  }
+  const totalSec = Math.round(distanceKm * paceSec);
+  const rest = distanceKm - full * splitKm;
+  if (includePartial && rest > eps) {
+    rows.push({
+      toKm: distanceKm,
+      lengthKm: rest,
+      splitSec: totalSec - prev,
+      cumulativeSec: totalSec,
+      partial: true,
+    });
+  }
+  return { rows, totalSec };
+}
+
+/** Distances for "finish times at this pace", in km. */
+export const FINISH_DISTANCES = [
+  { id: '5k', km: 5 },
+  { id: '10k', km: 10 },
+  { id: '15k', km: 15 },
+  { id: 'half', km: 21.0975 },
+  { id: '30k', km: 30 },
+  { id: 'marathon', km: 42.195 },
+] as const;
+
+/** Time at each standard distance if the pace is held. Arithmetic, not a prediction. */
+export function finishTimes(paceSec: number) {
+  return FINISH_DISTANCES.map(({ id, km }) => ({ id, km, seconds: km * paceSec }));
+}

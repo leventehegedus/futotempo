@@ -19,7 +19,6 @@ export const hu = {
   hero: {
     titleLine1: 'Fuss a saját',
     titleLine2: 'tempódban.',
-    lead: 'Add meg egy friss versenyed eredményét, és megmutatjuk a becsült edzéstempóidat öt zónában, a várható versenyidőkkel együtt.',
   },
   form: {
     distance: 'Táv',
@@ -35,6 +34,7 @@ export const hu = {
     clear: 'Törlés',
   },
   distances: {
+    '30k': '30 km',
     '1500': '1500 m',
     mile: '1 mérföld',
     '3k': '3 km',
@@ -95,6 +95,87 @@ export const hu = {
     signOffLine2: 'és jó versenyt!',
     independent:
       'Független, ingyenes eszköz. Nem áll kapcsolatban más kalkulátorokkal vagy a hivatkozott szerzőkkel.',
+  },
+  tools: {
+    label: 'Válassz eszközt',
+    zones: 'Edzéstempók',
+    paceTool: 'Tempó–idő–táv',
+    leadZones:
+      'Add meg egy friss versenyed eredményét, és megmutatjuk a becsült edzéstempóidat öt zónában, a várható versenyidőkkel együtt.',
+    leadPaceTool:
+      'Add meg a három érték közül kettőt: a harmadikat kiszámoljuk, részidőkkel és befutóidőkkel együtt.',
+  },
+  paceTool: {
+    solveLabel: 'Mit számoljunk?',
+    solve: { time: 'Időt', pace: 'Tempót', distance: 'Távot' },
+    fields: { distance: 'Táv (km)', time: 'Idő', pace: 'Tempó (/km)' },
+    placeholders: {
+      distance: 'pl. 10 vagy 21,0975',
+      time: 'pl. 50:00 vagy 1:45:00',
+      pace: 'pl. 5:00',
+    },
+    calculated: 'számolt',
+    calculatedHint: 'Ezt számoljuk. Ha átírod, a következő mezőt számoljuk helyette.',
+    presets: 'Gyakori távok',
+    errors: {
+      distance: 'Kilométerben add meg, például 10 vagy 21,0975.',
+      time: 'Így add meg: 50:00 vagy 1:45:00. Egy szám magában percet jelent.',
+      pace: 'Így add meg: 5:00 (perc:másodperc kilométerenként).',
+    },
+    clear: 'Törlés',
+    resultsHeading: 'Az eredmény',
+    stats: {
+      distance: 'Táv',
+      time: 'Idő',
+      pace: 'Tempó',
+      speed: 'Sebesség',
+      perMile: 'Tempó mérföldenként',
+      halfway: 'Félidő egyenletes tempónál',
+    },
+    kmh: 'km/h',
+    perMile: '/mérföld',
+    splitsHeading: 'Részidők',
+    splitLength: 'Szakaszhossz',
+    showPartial: 'Utolsó, rövidebb szakasz mutatása',
+    columns: { segment: 'Szakasz', split: 'Részidő', total: 'Összesen' },
+    finish: 'Cél',
+    splitsNote:
+      'Egyenletes tempót feltételezünk. A valóságban az emelkedők, a szél, a meleg és a fáradás is módosítja a részidőket.',
+    emptyHeading: 'Itt jelenik meg az eredmény',
+    empty:
+      'Adj meg kettőt a három érték közül (táv, idő, tempó), és megmutatjuk a harmadikat, a részidőtáblázatot és a befutóidőket.',
+    finishHeading: 'Befutóidők ezzel a tempóval',
+    finishNote:
+      'Egyszerű szorzás: ennyi idő alatt érnél célba, ha végig ezt a tempót tartanád. Nem a formádra vonatkozó előrejelzés.',
+    help: {
+      heading: 'Hogyan használd?',
+      items: [
+        'A távot kilométerben írd be; tizedesvessző és pont is jó (21,0975 vagy 21.0975).',
+        'Az időt óra:perc:másodperc vagy perc:másodperc alakban add meg (1:45:00, 50:00). A tempó perc:másodperc kilométerenként (5:00).',
+        'A tempó az idő osztva a távval. 50 perc 10 km-en: 5:00 kilométerenként.',
+        'A tempó és a sebesség ugyanazt mondja ki másként: 5:00/km pontosan 12 km/h, 6:00/km pedig 10 km/h.',
+        'A részidőtáblázat végig egyenletes tempót feltételez. A szakaszok összeadva mindig kiadják a teljes időt.',
+      ],
+    },
+  },
+  riegel: {
+    column: 'Riegel-képlet',
+    exponent: 'Riegel-kitevő',
+    exponentHelp:
+      'Magasabb kitevő óvatosabb becslést ad a hosszabb távokra, alacsonyabb optimistábbat. Alapértelmezés: 1,06.',
+    unreliable:
+      'A Riegel-becslés kevésbé megbízható, ha az ismert vagy a becsült idő 4 percnél rövidebb vagy 4 óránál hosszabb. Ezeket csillaggal jelöltük.',
+    methodsNote:
+      'A két módszer más elven számol, ezért eltérhetnek egymástól. Mindkettő becslés; egyik sem biztos előrejelzés.',
+    scoreUnavailable:
+      'A pontszám alapú becsléshez 1,5 és 42,195 km közötti, értelmezhető versenyeredmény kell.',
+  },
+  mcmillan: {
+    heading: 'McMillan-kalkulátor',
+    body: 'Egy másik, független kalkulátor, saját módszerrel. Ha összevetnéd, írd be ott is az eredményedet.',
+    yourInput: 'Amit beírhatsz:',
+    open: 'Megnyitás új lapon',
+    notAffiliated: 'Ez az oldal nem áll kapcsolatban vele, és nem küld neki adatot.',
   },
   notFound: {
     title: 'Ez az oldal nem létezik.',

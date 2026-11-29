@@ -1,75 +1,177 @@
-import { hu } from '@/content/hu';
-import { formatDuration, formatPace } from '@/lib/pace';
+import { useId } from 'react';
+import { buttonVariants } from '@/components/ui/button';
+import { DISCLAIMER, hu } from '@/content/hu';
+import {
+  PREDICTION_DISTANCES,
+  RIEGEL,
+  assessResult,
+  formatDuration,
+  formatPace,
+  predictRaces,
+  riegelPredictions,
+  riegelReliable,
+} from '@/lib/pace';
+import { raceLabel } from './labels';
 
-export interface PredictionMethod {
+interface Cell {
+  seconds: number;
+  pace: number;
+  flagged?: boolean;
+}
+
+interface Method {
   id: string;
   label: string;
-  /** One value per row, unrounded; null when the method gives no value for that row. */
-  values: ({ seconds: number; pace: number } | null)[];
+  values: Cell[];
 }
 
 interface Props {
-  rows: { id: string }[];
-  /** One column per method. Methods are never averaged or merged. */
-  methods: PredictionMethod[];
-  note: string;
+  /** Known result the estimates start from. */
+  metres: number;
+  seconds: number;
+  /** Riegel exponent. */
+  n: number;
+  onNChange: (n: number) => void;
 }
 
-/** Thin-line table of predicted race times, shared by both tools. */
-export function Predictions({ rows, methods, note }: Props) {
+const MCMILLAN_URL = 'https://www.mcmillanrunning.com/';
+
+/**
+ * Race predictions shared by both tools: score-based and Riegel, side by side, never merged.
+ * Open to one more column; McMillan values are added only with licensed, documented access.
+ */
+export function Predictions({ metres, seconds, n, onNChange }: Props) {
+  const id = useId();
+  const assessment = assessResult(metres, seconds);
+  const hasScore = assessment.status === 'ok' || assessment.status === 'lowReliability';
+  const riegel = riegelPredictions(metres, seconds, n);
+
+  const methods: Method[] = [
+    ...(hasScore && assessment.score !== undefined
+      ? [{ id: 'score', label: hu.predictions.scoreColumn, values: predictRaces(assessment.score) }]
+      : []),
+    {
+      id: 'riegel',
+      label: hu.riegel.column,
+      values: riegel.map((r) => ({ ...r, flagged: !r.reliable })),
+    },
+  ];
+  const riegelWarn = !riegelReliable(seconds) || riegel.some((r) => !r.reliable);
+
   return (
-    <section
-      aria-labelledby="predictions-heading"
-      id="varhato-idok"
-      className="flex flex-col gap-6"
-    >
-      <h2 id="predictions-heading" className="h2-display">
+    <section aria-labelledby={`${id}-h`} id="varhato-idok" className="flex flex-col gap-6">
+      <h2 id={`${id}-h`} className="h2-display">
         {hu.predictions.heading}
       </h2>
-      <p className="max-w-2xl text-[15px] leading-relaxed">{note}</p>
-      <div className="max-w-3xl overflow-x-auto">
-        <table className="w-full border-collapse text-left">
-          <thead>
-            <tr className="border-b border-ink/40 text-sm">
-              <th scope="col" className="py-3 pr-4 font-medium">
-                {hu.predictions.distance}
-              </th>
-              {methods.map((m) => (
-                <th key={m.id} scope="col" className="py-3 pr-4 text-right font-medium">
-                  {m.label}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((r, i) => (
-              <tr key={r.id} className="border-b border-border">
-                <th scope="row" className="py-4 pr-4 font-light">
-                  {hu.distances[r.id]}
-                </th>
-                {methods.map((m) => {
-                  const v = m.values[i];
-                  return (
-                    <td key={m.id} className="py-4 pr-4 text-right">
-                      {v == null ? (
-                        '–'
-                      ) : (
-                        <>
-                          <span className="block font-serif text-2xl tabular-nums md:text-3xl">
-                            {formatDuration(v.seconds)}
-                          </span>
-                          <span className="font-mono text-xs text-muted tabular-nums">
-                            {formatPace(v.pace)} {hu.results.perKm}
-                          </span>
-                        </>
-                      )}
-                    </td>
-                  );
-                })}
-              </tr>
-            ))}
-          </tbody>
-        </table>
+      <div className="flex max-w-2xl flex-col gap-3 text-[15px] leading-relaxed">
+        <p>{hu.predictions.note}</p>
+        <p>{hu.riegel.methodsNote}</p>
+        {!hasScore && <p>{hu.riegel.scoreUnavailable}</p>}
+      </div>
+
+      <div className="grid gap-8 lg:grid-cols-12">
+        <div className="flex flex-col gap-4 lg:col-span-8">
+          <div className="overflow-x-auto">
+            <table className="w-full border-collapse text-left">
+              <thead>
+                <tr className="border-b border-ink/40 text-sm">
+                  <th scope="col" className="py-3 pr-4 font-medium">
+                    {hu.predictions.distance}
+                  </th>
+                  {methods.map((m) => (
+                    <th key={m.id} scope="col" className="py-3 pl-4 text-right font-medium">
+                      {m.label}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {PREDICTION_DISTANCES.map((row, i) => (
+                  <tr key={row.id} className="border-b border-border">
+                    <th scope="row" className="py-4 pr-4 font-light">
+                      {hu.distances[row.id]}
+                    </th>
+                    {methods.map((m) => {
+                      const v = m.values[i];
+                      return (
+                        <td key={m.id} className="py-4 pl-4 text-right">
+                          {v && (
+                            <>
+                              <span className="block font-serif text-2xl tabular-nums md:text-3xl">
+                                {formatDuration(v.seconds)}
+                                {v.flagged && <span aria-label=" (kevésbé megbízható)">*</span>}
+                              </span>
+                              <span className="font-mono text-xs text-muted tabular-nums">
+                                {formatPace(v.pace)} {hu.results.perKm}
+                              </span>
+                            </>
+                          )}
+                        </td>
+                      );
+                    })}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {riegelWarn && <p className="text-sm">{hu.riegel.unreliable}</p>}
+          <p className="text-sm font-medium">{DISCLAIMER}</p>
+        </div>
+
+        <div className="flex flex-col gap-3 lg:col-span-4">
+          <div className="flex flex-col gap-3 rounded-[var(--radius-block)] bg-card p-6">
+            <label htmlFor={`${id}-n`} className="text-sm font-medium">
+              {hu.riegel.exponent}:{' '}
+              <output htmlFor={`${id}-n`} className="font-mono">
+                {n.toFixed(2).replace('.', ',')}
+              </output>
+            </label>
+            <input
+              id={`${id}-n`}
+              type="range"
+              min={RIEGEL.min}
+              max={RIEGEL.max}
+              step={RIEGEL.step}
+              value={n}
+              onChange={(e) => onNChange(Number(e.target.value))}
+              aria-describedby={`${id}-n-help`}
+              className="w-full accent-ink"
+            />
+            <p id={`${id}-n-help`} className="text-sm leading-relaxed">
+              {hu.riegel.exponentHelp}
+            </p>
+          </div>
+
+          <aside
+            aria-labelledby={`${id}-mcm`}
+            className="flex flex-col gap-3 rounded-[var(--radius-block)] border border-ink/30 p-6"
+          >
+            <h3 id={`${id}-mcm`} className="text-2xl">
+              {hu.mcmillan.heading}
+            </h3>
+            <p className="text-sm leading-relaxed">{hu.mcmillan.body}</p>
+            <p className="text-sm">
+              {hu.mcmillan.yourInput}{' '}
+              <strong className="font-mono font-normal select-all">
+                {raceLabel(metres)} · {formatDuration(seconds)}
+              </strong>
+            </p>
+            <a
+              href={MCMILLAN_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={buttonVariants({
+                variant: 'outline',
+                size: 'sm',
+                className: 'self-start',
+              })}
+            >
+              {hu.mcmillan.open}
+              <span className="sr-only"> (új lapon nyílik)</span>
+            </a>
+            <p className="text-xs text-muted">{hu.mcmillan.notAffiliated}</p>
+          </aside>
+        </div>
       </div>
     </section>
   );

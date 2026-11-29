@@ -1,0 +1,106 @@
+import { describe, expect, it } from 'vitest';
+import { formatDuration, parseDuration } from '../format';
+import { finishTimes, solvePace, splitTable } from '../paceTool';
+import { riegel, riegelPredictions, riegelReliable } from '../riegel';
+import { PACE_TOOL_CASES, RIEGEL_CASE, SPLIT_CASE } from './fixtures/paceTool';
+
+const sec = (t: string) => parseDuration(t)!;
+
+describe.each(PACE_TOOL_CASES)('pace tool: $label', (c) => {
+  it('matches the reference', () => {
+    const r = solvePace(c.solve, {
+      distanceKm: 'distanceKm' in c ? c.distanceKm : null,
+      timeSec: 'time' in c ? sec(c.time) : null,
+      paceSec: 'pace' in c ? sec(c.pace) : null,
+    })!;
+    const e = c.expect as Record<string, string>;
+    if (e.time) expect(formatDuration(r.timeSec)).toBe(e.time);
+    if (e.pace) expect(formatDuration(r.paceSec)).toBe(e.pace);
+    if (e.speedKmh) expect(r.speedKmh.toFixed(1)).toBe(e.speedKmh);
+    if (e.perMile) expect(formatDuration(r.pacePerMileSec)).toBe(e.perMile);
+    if (e.halfway) expect(formatDuration(r.halfwaySec)).toBe(e.halfway);
+    if (e.distanceKm) expect(r.distanceKm.toFixed(2)).toBe(e.distanceKm);
+  });
+});
+
+describe('solvePace', () => {
+  it('returns null without two positive givens', () => {
+    expect(solvePace('time', { distanceKm: 5, timeSec: null, paceSec: null })).toBeNull();
+    expect(solvePace('pace', { distanceKm: 0, timeSec: 100, paceSec: null })).toBeNull();
+  });
+  it('ignores the value of the field being solved', () => {
+    const r = solvePace('time', { distanceKm: 5, timeSec: 1, paceSec: 300 })!;
+    expect(r.timeSec).toBe(1500);
+  });
+});
+
+describe('splitTable', () => {
+  it('matches the reference with the partial segment', () => {
+    const { rows, totalSec } = splitTable(
+      SPLIT_CASE.distanceKm,
+      sec(SPLIT_CASE.pace),
+      SPLIT_CASE.splitKm,
+      true,
+    );
+    expect(rows.map((r) => formatDuration(r.splitSec))).toEqual(SPLIT_CASE.splits);
+    expect(formatDuration(totalSec)).toBe(SPLIT_CASE.total);
+    expect(rows.at(-1)!.partial).toBe(true);
+    expect(rows.at(-1)!.lengthKm).toBeCloseTo(1.0975, 9);
+  });
+
+  it('hides the partial segment but keeps the total', () => {
+    const { rows, totalSec } = splitTable(21.0975, 300, 5, false);
+    expect(rows).toHaveLength(4);
+    expect(formatDuration(totalSec)).toBe('1:45:29');
+  });
+
+  it('rows always add up to the cumulative time', () => {
+    for (const [d, p, k] of [
+      [42.195, 297.3, 1],
+      [10, 271.7, 2],
+      [21.0975, 333.33, 5],
+      [7.3, 359.9, 1],
+    ] as const) {
+      const { rows, totalSec } = splitTable(d, p, k, true);
+      let sum = 0;
+      for (const r of rows) {
+        sum += r.splitSec;
+        expect(sum).toBe(r.cumulativeSec);
+      }
+      expect(sum).toBe(totalSec);
+    }
+  });
+
+  it('has no partial row when the distance is a whole number of splits', () => {
+    const { rows } = splitTable(10, 300, 2, true);
+    expect(rows).toHaveLength(5);
+    expect(rows.every((r) => !r.partial)).toBe(true);
+  });
+});
+
+describe('finishTimes', () => {
+  it('is pace times distance', () => {
+    const half = finishTimes(300).find((f) => f.id === 'half')!;
+    expect(formatDuration(half.seconds)).toBe('1:45:29');
+  });
+});
+
+describe('riegel', () => {
+  it('matches the reference', () => {
+    const rows = riegelPredictions(RIEGEL_CASE.metres, sec(RIEGEL_CASE.time), RIEGEL_CASE.n);
+    for (const [id, t] of Object.entries(RIEGEL_CASE.expect)) {
+      expect(formatDuration(rows.find((r) => r.id === id)!.seconds)).toBe(t);
+    }
+  });
+  it('returns the known time at the known distance', () => {
+    expect(riegel(5000, 1200, 5000, 1.1)).toBe(1200);
+  });
+  it('a higher exponent is more cautious for longer distances', () => {
+    expect(riegel(5000, 1200, 42195, 1.1)).toBeGreaterThan(riegel(5000, 1200, 42195, 1.06));
+  });
+  it('flags times under 4 min or over 4 h', () => {
+    expect(riegelReliable(239)).toBe(false);
+    expect(riegelReliable(240)).toBe(true);
+    expect(riegelReliable(4 * 3600 + 1)).toBe(false);
+  });
+});
