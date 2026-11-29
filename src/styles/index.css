@@ -1,0 +1,94 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+@import './fonts.css';
+
+/*
+ * Design tokens. Visual direction only: warm monochrome, editorial, calm.
+ * ink/paper/card/stone measured from the reference demo (2026-11-30); muted chosen for
+ * WCAG AA (>= 4.8:1 on paper, card and stone).
+ */
+@theme {
+  --color-ink: #302922;
+  --color-paper: #f6f3ec;
+  --color-card: #ebe7da;
+  --color-stone: #cdc8ba;
+  --color-muted: #584f45;
+  --color-alert: #8a2a14;
+
+  --font-serif: 'Instrument Serif', 'Times New Roman', serif;
+  --font-sans: 'Figtree', system-ui, sans-serif;
+  --font-mono: 'Fragment Mono', ui-monospace, monospace;
+
+  --radius-block: 1.25rem;
+
+  /* shadcn semantic aliases, mapped onto our tokens */
+  --color-background: var(--color-paper);
+  --color-foreground: var(--color-ink);
+  --color-primary: var(--color-ink);
+  --color-primary-foreground: #ffffff;
+  --color-secondary: var(--color-stone);
+  --color-secondary-foreground: var(--color-ink);
+  --color-muted-foreground: var(--color-muted);
+  --color-accent: var(--color-card);
+  --color-accent-foreground: var(--color-ink);
+  --color-popover: var(--color-paper);
+  --color-popover-foreground: var(--color-ink);
+  --color-border: rgb(48 41 34 / 0.18);
+  --color-input: rgb(48 41 34 / 0.35);
+  --color-ring: var(--color-ink);
+  --color-destructive: var(--color-alert);
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-paper font-sans font-light text-ink antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-serif font-normal tracking-[-0.02em];
+    text-wrap: balance;
+  }
+  strong,
+  b {
+    @apply font-medium;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ink;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@utility h1-display {
+  font-size: clamp(2.75rem, 1.6rem + 5.2vw, 5.8rem);
+  line-height: 0.98;
+}
+@utility h2-display {
+  font-size: clamp(2.1rem, 1.5rem + 2.6vw, 3.4rem);
+  line-height: 1.04;
+}
+@utility container-page {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 76rem;
+  padding-inline: 1.25rem;
+  @media (width >= 48rem) {
+    padding-inline: 2rem;
+  }
+}
