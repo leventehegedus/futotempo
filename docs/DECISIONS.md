@@ -31,11 +31,24 @@ Decisions made while building, with reasons. Items marked **Open** need the owne
 - **Zone grid**: one column on mobile, two from 768 px, three from 1280 px. All explanations always visible.
 - **Predictions component** takes a list of methods (columns), so Riegel (and only with written permission, McMillan) can be added without changing it. Methods are never merged.
 
+## Pace, time and distance tool
+
+- **Calculated-field switching**: typing into the calculated field makes it a given value, and the least recently edited of the other two becomes calculated. The user's text is never replaced. A segmented "Mit számoljunk?" control and a "számolt" badge with a dashed border make the switch visible. Logic in `src/components/pace-tool/state.ts`, tested.
+- **Plain numbers in time and pace fields mean minutes** ("50" is 50:00, "5" is 5:00/km), which matches how runners type them. Seconds-only input is not supported there.
+- **Calculated distance shows two decimals** ("10,00"), as in the spec's fixture.
+- **Shared predictions component** (`src/components/results/Predictions.tsx`) shows score-based and Riegel columns in both tools, plus the Riegel exponent slider and the McMillan link card. When the pace tool's distance or result is outside the score limits, only the Riegel column shows, with a sentence saying why.
+- **One Riegel exponent for both tools** (shared state), so the setting carries over when switching.
+- **Riegel reference**: P. S. Riegel, _American Scientist_ 69 (1981), cited in `docs/METHOD.md`.
+- **Tool switch** uses Radix Tabs; both forms stay mounted (hidden) so switching keeps entered values.
+- **shadcn CLI quirk**: every `shadcn add` re-adds a stray `cn` npm package and imports from it; remove the package and point imports to `@/lib/utils` after each add.
+
 ## Content
 
 - **Zone explanations in `src/content/hu.ts` are a draft awaiting the owner's review as a coach.**
 - Placeholder headline "Fuss a saját / _tempódban._" and footer sign-off "Jó edzést, / _és jó versenyt!_" are ours; change freely.
 
 ## Open items
+
+- **Open: McMillan values.** Not computed. Add a column only with written permission or licensed, documented access. The predictions component already takes extra columns.
 
 - **Open: review zone copy** (`zoneCopy` in `src/content/hu.ts`).

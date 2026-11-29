@@ -1,6 +1,6 @@
 # Method
 
-Every value the app shows is an **estimate**. This document lists every formula, its source and its limits. Sections for the pace, time and distance tool and for the release 2 tools are added when those are built.
+Every value the app shows is an **estimate**. This document lists every formula, its source and its limits. Sections for the release 2 tools are added when those are built.
 
 ## 1. Fitness score ("edzettségi pontszám")
 
@@ -49,7 +49,34 @@ Constants: `src/lib/pace/config.ts` (`ZONE_CONFIG`).
 - Score 20–30: calculated with a "less reliable in this range" warning.
 - Score below 20: not calculated.
 
-## 5. Limits of the method
+## 5. Pace, time and distance tool
+
+Plain arithmetic at even pace (`src/lib/pace/paceTool.ts`). Units: km, seconds, seconds per km.
+
+```
+time  = distance × pace
+pace  = time / distance
+distance = time / pace
+speed (km/h)    = 3600 / pace
+pace per mile   = pace × 1.609344
+halfway time    = time / 2
+```
+
+**Split table.** Cumulative times come from the unrounded pace and are rounded to whole seconds; each split is the difference of two rounded cumulative times, so the rows always add up to the total. The final partial segment can be hidden; the finish total stays visible.
+
+**Finish times at this pace**: distance × pace for 5, 10, 15 km, half marathon, 30 km and marathon. Arithmetic, not a fitness prediction.
+
+## 6. Riegel estimate
+
+`T2 = T1 × (D2 / D1)^n` (P. S. Riegel, "Athletic records and human endurance", _American Scientist_ 69, 1981). Exponent `n` defaults to 1.06 and is adjustable from 1.01 to 1.15 (our limits). A higher `n` is more cautious for longer distances. Flagged as less reliable when the known or predicted time is under about 4 minutes or over about 4 hours.
+
+Shown next to the score-based predictions in both tools. The two methods are never averaged or merged.
+
+## 7. McMillan
+
+No published formula was found, and third-party pages describe the McMillan calculator's algorithm as proprietary. The app does not compute, estimate or imitate McMillan values. It only links to the official site in a new tab and shows the user's input for retyping; no data is sent.
+
+## 8. Limits of the method
 
 - Population-level regressions: they describe an average runner, not you.
 - They do not account for individual running economy, weather, terrain, or specific preparation for a distance.

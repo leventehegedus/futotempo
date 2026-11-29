@@ -55,3 +55,13 @@ export function parseKm(input: string): number | null {
 export function formatKm(km: number, maxDecimals = 4): string {
   return Number(km.toFixed(maxDecimals)).toString().replace('.', ',');
 }
+
+/**
+ * Parse a clock value typed by a user: "h:mm:ss" or "mm:ss"; a plain number means minutes
+ * ("50" -> 50:00, "5" -> 5:00). Returns seconds or null.
+ */
+export function parseClock(input: string): number | null {
+  const text = input.trim();
+  if (/^\d+$/.test(text)) return Number(text) * 60;
+  return text.includes(':') ? parseDuration(text) : null;
+}

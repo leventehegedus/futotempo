@@ -5,6 +5,7 @@ import {
   formatKm,
   formatScore,
   hmsToSeconds,
+  parseClock,
   parseDuration,
   parseKm,
 } from '../format';
@@ -80,4 +81,13 @@ describe('formatKm', () => {
     expect(formatKm(21.0975)).toBe('21,0975');
     expect(formatKm(10)).toBe('10');
   });
+});
+
+describe('parseClock', () => {
+  it.each([
+    ['5:00', 300],
+    ['50', 3000],
+    ['1:45:00', 6300],
+  ])('%s -> %s', (t, s) => expect(parseClock(t)).toBe(s));
+  it.each(['', 'x', '5:60', '5.5'])('rejects %j', (t) => expect(parseClock(t)).toBeNull());
 });

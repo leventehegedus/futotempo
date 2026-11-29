@@ -1,0 +1,44 @@
+import { describe, expect, it } from 'vitest';
+import {
+  INITIAL_PACE_TOOL,
+  computePaceTool,
+  editField,
+  formatCalculated,
+  invalidFields,
+  setSolve,
+} from './state';
+
+describe('pace tool state', () => {
+  it('solves time from distance and pace by default', () => {
+    let s = editField(INITIAL_PACE_TOOL, 'distance', '10');
+    s = editField(s, 'pace', '5:00');
+    expect(s.solve).toBe('time');
+    expect(formatCalculated('time', computePaceTool(s)!)).toBe('50:00');
+  });
+
+  it('typing into the calculated field switches to the least recently edited other field', () => {
+    let s = editField(INITIAL_PACE_TOOL, 'distance', '10');
+    s = editField(s, 'pace', '5:00');
+    s = editField(s, 'time', '45:00');
+    expect(s.solve).toBe('distance');
+    expect(s.values.time).toBe('45:00');
+    expect(formatCalculated('distance', computePaceTool(s)!)).toBe('9,00');
+    s = editField(s, 'distance', '12');
+    expect(s.solve).toBe('pace');
+    expect(formatCalculated('pace', computePaceTool(s)!)).toBe('3:45');
+  });
+
+  it('setSolve picks the calculated field explicitly', () => {
+    let s = setSolve(INITIAL_PACE_TOOL, 'distance');
+    s = editField(s, 'time', '50');
+    s = editField(s, 'pace', '5:00');
+    expect(formatCalculated('distance', computePaceTool(s)!)).toBe('10,00');
+  });
+
+  it('reports unparsable given fields only', () => {
+    let s = editField(INITIAL_PACE_TOOL, 'distance', 'abc');
+    s = editField(s, 'pace', '5:75');
+    expect(invalidFields(s)).toEqual(['distance', 'pace']);
+    expect(computePaceTool(s)).toBeNull();
+  });
+});
