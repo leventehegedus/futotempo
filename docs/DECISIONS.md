@@ -86,7 +86,7 @@ Decisions made while building, with reasons. Items marked **Open** need the owne
 - **Header "Eszközök" menu** (Radix dropdown) lists only finished tools. Menu items for the home page reload the document, because the home page reads its tool from the URL on load. A bare `?tool=tempo` opens the pace tool with remembered inputs.
 - **No storage and no share links** on the new pages (age, sex, weight and heart rate are personal). The weather page keeps nothing either; remembering is limited to the two home-page tools.
 - **Results update while typing** on the new pages (they are simple, with no submit step); errors show only for non-empty invalid fields. A short sr-only live region announces the key result instead of the whole block.
-- **Weather page shows a range**, credits the source next to the result, and shows no target pace above 180 °F. The live-weather city picker is not built while the provider flag is off, so there is no UI for a disabled feature.
+- **Weather page shows a range**, credits the source next to the result, and shows no target pace above the chart's top band (64.4 °C temperature + dew point). The live-weather city picker is not built while the provider flag is off, so there is no UI for a disabled feature.
 - **VO2max page**: three separate cards, each with its own result, limits and safety note; the race method reuses the calculator form and the score label.
 - **Copy** for these tools is in `src/content/tools.ts`.
 - **Segmented control** `src/components/ui/segmented.tsx` (native radios) for method/mode switches on the new pages.

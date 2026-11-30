@@ -146,7 +146,7 @@ export const weatherCopy = {
   },
   help: [
     'A harmatpontot a hőmérsékletből és a relatív páratartalomból számoljuk (Magnus-képlet). Minél magasabb, annál nehezebben hűl a tested.',
-    'A hőmérsékletet és a harmatpontot Fahrenheitre váltjuk és összeadjuk, ebből olvassuk ki a lassulás tartományát.',
+    'A hőmérsékletet és a harmatpontot (°C) összeadjuk, ebből olvassuk ki a lassulás tartományát.',
     'A szél, a napsütés, a csúszós talaj, a hideg és a levegőminőség csak figyelmeztetést kapcsol be; ezekre nem számolunk százalékot.',
   ],
   sources: [
