@@ -11,13 +11,19 @@ describe('heart rate zones', () => {
   it('same, % of max, zone 2: 110-128 bpm', () => {
     expect(hrZones('percentMax', tanakaHrMax(35), 55)[1]).toEqual({
       index: 2,
+      lowPct: 60,
+      highPct: 70,
       low: 110,
       high: 128,
     });
   });
 
   it('same, resting 55, Karvonen, zone 2: 132-145 bpm', () => {
-    expect(hrZones('karvonen', tanakaHrMax(35), 55)[1]).toEqual({ index: 2, low: 132, high: 145 });
+    expect(hrZones('karvonen', tanakaHrMax(35), 55)[1]).toMatchObject({
+      index: 2,
+      low: 132,
+      high: 145,
+    });
   });
 
   it('computes from the unrounded HRmax', () => {

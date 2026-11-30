@@ -46,6 +46,17 @@ describe('url state', () => {
     for (const s of states) expect(parseUrlState(`?${toSearch(s)}`)).toEqual(s);
   });
 
+  it('opens the pace tool from ?tool=tempo alone', () => {
+    expect(parseUrlState('?tool=tempo')).toEqual({
+      tool: 'pace',
+      solve: 'time',
+      given: {},
+      splitKm: 1,
+      showPartial: true,
+      n: 1.06,
+    });
+  });
+
   it('drops a value given for the calculated field', () => {
     const s = parseUrlState('?tool=tempo&calc=time&km=10&t=999&p=300');
     expect(s).toMatchObject({ given: { distanceKm: 10, paceSec: 300 } });

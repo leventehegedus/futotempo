@@ -73,6 +73,18 @@ Decisions made while building, with reasons. Items marked **Open** need the owne
 - **Input limits** for the new tools (ages, bpm, kg, minutes) are ours, set to plausible adult ranges.
 - **Weather provider**: interface in `src/services/weather/provider.ts`, Open-Meteo adapter in `openMeteo.ts` (temperature, humidity, wind; sends only rounded coordinates). Off unless built with `VITE_WEATHER_PROVIDER=open-meteo`. Air quality is not fetched by the adapter; the index stays a manual input.
 
+## Release 2: tool pages
+
+- **Routes** `/pulzus`, `/idojaras`, `/vo2max`, `/kaloria`, lazy-loaded; Vercel's SPA rewrite serves them directly. Shared layout `src/components/tools/ToolPage.tsx` (hero with form card, results, "Hogyan használd?", sources, coaching block).
+- **Header "Eszközök" menu** (Radix dropdown) lists only finished tools. Menu items for the home page reload the document, because the home page reads its tool from the URL on load. A bare `?tool=tempo` opens the pace tool with remembered inputs.
+- **No storage and no share links** on the new pages (age, sex, weight and heart rate are personal). The weather page keeps nothing either; remembering is limited to the two home-page tools.
+- **Results update while typing** on the new pages (they are simple, with no submit step); errors show only for non-empty invalid fields. A short sr-only live region announces the key result instead of the whole block.
+- **Weather page shows a range**, credits the source next to the result, and shows no target pace above 180 °F. The live-weather city picker is not built while the provider flag is off, so there is no UI for a disabled feature.
+- **VO2max page**: three separate cards, each with its own result, limits and safety note; the race method reuses the calculator form and the score label.
+- **Copy** for these tools is in `src/content/tools.ts`.
+- **Segmented control** `src/components/ui/segmented.tsx` (native radios) for method/mode switches on the new pages.
+- **Lighthouse (local, mobile)**: `/pulzus` and `/idojaras` 93/100/100/100.
+
 ## Content
 
 - **Zone explanations in `src/content/hu.ts` are a draft awaiting the owner's review as a coach.**

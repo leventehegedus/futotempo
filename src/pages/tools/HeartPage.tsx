@@ -1,0 +1,133 @@
+import { useState } from 'react';
+import { Field } from '@/components/tools/Field';
+import { StatTile, ToolPage } from '@/components/tools/ToolPage';
+import { Segmented } from '@/components/ui/segmented';
+import { common, heartCopy as t } from '@/content/tools';
+import { hrZones, resolveHrMax, type HrMethod } from '@/lib/heart';
+import { parseNumber } from '@/lib/parse';
+
+const EMPTY = { age: '', rest: '', max: '', method: 'percentMax' as HrMethod };
+
+export default function HeartPage() {
+  const [v, setV] = useState(EMPTY);
+  const set = (patch: Partial<typeof EMPTY>) => setV((s) => ({ ...s, ...patch }));
+
+  const age = parseNumber(v.age);
+  const rest = parseNumber(v.rest);
+  const max = parseNumber(v.max);
+  const ready = (v.age !== '' || v.max !== '') && (v.method === 'percentMax' || v.rest !== '');
+  const resolved = ready
+    ? resolveHrMax({
+        age: v.age === '' ? null : (age ?? Number.NaN),
+        rest: v.rest === '' ? null : (rest ?? Number.NaN),
+        measuredMax: v.max === '' ? null : (max ?? Number.NaN),
+        method: v.method,
+      })
+    : null;
+  const errors = resolved && !resolved.ok ? resolved.errors : [];
+  const zones = resolved?.ok ? hrZones(v.method, resolved.hrMax, rest ?? 0) : null;
+
+  return (
+    <ToolPage
+      title={t.title}
+      titleLine1={t.titleLine1}
+      titleLine2={t.titleLine2}
+      lead={t.lead}
+      help={t.help}
+      sources={t.sources}
+      onClear={() => setV(EMPTY)}
+      announce={
+        zones ? `${t.resultsHeading}: ${zones.map((z) => `${z.low}–${z.high}`).join(', ')}` : ''
+      }
+      form={
+        <form onSubmit={(e) => e.preventDefault()} noValidate className="flex flex-col gap-5">
+          <Segmented
+            legend={t.method}
+            options={[
+              { value: 'percentMax', label: t.methods.percentMax },
+              { value: 'karvonen', label: t.methods.karvonen },
+            ]}
+            value={v.method}
+            onChange={(method) => set({ method })}
+          />
+          <Field
+            label={t.age}
+            inputMode="numeric"
+            value={v.age}
+            onChange={(age) => set({ age })}
+            optional={v.max !== ''}
+            error={errors.includes('age') ? t.errors.age : null}
+          />
+          <Field
+            label={t.rest}
+            inputMode="numeric"
+            value={v.rest}
+            onChange={(r) => set({ rest: r })}
+            optional={v.method === 'percentMax'}
+            hint={t.restHint}
+            error={
+              errors.includes('rest')
+                ? t.errors.rest
+                : errors.includes('restNotBelowMax')
+                  ? t.errors.restNotBelowMax
+                  : null
+            }
+          />
+          <Field
+            label={t.measuredMax}
+            inputMode="numeric"
+            value={v.max}
+            onChange={(m) => set({ max: m })}
+            optional
+            hint={t.measuredMaxHint}
+            error={errors.includes('max') ? t.errors.max : null}
+          />
+        </form>
+      }
+    >
+      {resolved?.ok && zones && (
+        <section aria-labelledby="hr-results" className="flex flex-col gap-8">
+          <h2 id="hr-results" className="h2-display">
+            {t.resultsHeading}
+          </h2>
+          <div className="grid gap-3 md:grid-cols-3">
+            <StatTile
+              label={resolved.estimated ? t.hrMaxEstimated : t.hrMaxMeasured}
+              unit={common.bpm}
+              note={resolved.estimated ? t.hrMaxEstimateNote : undefined}
+            >
+              {Math.round(resolved.hrMax)}
+            </StatTile>
+            <p className="rounded-[var(--radius-block)] border border-ink/30 p-5 text-[15px] leading-relaxed md:col-span-2">
+              <strong>{t.notPaceZones}</strong> {t.influences} {common.noMedical}
+            </p>
+          </div>
+          <ol className="border-t border-ink/40">
+            {zones.map((z) => (
+              <li
+                key={z.index}
+                className="grid grid-cols-[2.25rem_1fr_auto] items-baseline gap-4 border-b border-border py-4"
+              >
+                <span className="font-mono text-sm text-muted">
+                  {String(z.index).padStart(2, '0')}
+                </span>
+                <span>
+                  <span className="block font-serif text-2xl md:text-3xl">{t.zone(z.index)}</span>
+                  <span className="block text-sm text-muted">
+                    {z.lowPct}–{z.highPct}%
+                  </span>
+                </span>
+                <span className="font-serif text-3xl whitespace-nowrap tabular-nums md:text-4xl">
+                  {z.low}–{z.high}
+                  <span className="ml-1 block text-right font-sans text-xs text-muted sm:inline sm:text-sm">
+                    {common.bpm}
+                  </span>
+                </span>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+    </ToolPage>
+  );
+}

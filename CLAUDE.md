@@ -12,9 +12,10 @@ Hungarian running pace and training zone calculator. Static SPA (React 18 + Vite
 
 ## Structure
 
-- `src/lib/` pure, dependency-free calculation functions with tests (`pace/`, later `heart/`, `weather/`, `energy/`)
+- `src/lib/` pure, dependency-free calculation functions with tests (`pace/`, `heart/`, `weather/`, `vo2max/`, `energy/`)
+- `src/services/weather/` live weather provider, disabled behind `VITE_WEATHER_PROVIDER`
 - `src/lib/pace/__tests__/fixtures/reference.ts` regression fixtures. Never edit a fixture to make a test pass; investigate and report.
-- `src/content/` all UI copy (`hu.ts`, `coach.ts`)
+- `src/content/` all UI copy (`hu.ts`, `tools.ts`, `coach.ts`)
 - `src/components/` UI (`ui/` restyled shadcn, `calculator/`, `pace-tool/`, `results/`, `share/`, `coach/`, `method/`, `layout/`)
 - `src/state/` URL parameters and remembered inputs (Zod mini)
 - `e2e/` Playwright smoke tests

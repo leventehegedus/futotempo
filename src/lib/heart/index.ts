@@ -28,6 +28,10 @@ export function tanakaHrMax(age: number): number {
 
 export interface HrZone {
   index: number;
+  /** Zone bounds in % (of HRmax or of reserve). */
+  lowPct: number;
+  highPct: number;
+  /** Zone bounds in bpm, rounded. */
   low: number;
   high: number;
 }
@@ -36,7 +40,13 @@ export interface HrZone {
 export function hrZones(method: HrMethod, hrMax: number, hrRest: number): HrZone[] {
   const at = (p: number) =>
     Math.round(method === 'percentMax' ? p * hrMax : hrRest + p * (hrMax - hrRest));
-  return HR_ZONES.map(([lo, hi], i) => ({ index: i + 1, low: at(lo), high: at(hi) }));
+  return HR_ZONES.map(([lo, hi], i) => ({
+    index: i + 1,
+    lowPct: Math.round(lo * 100),
+    highPct: Math.round(hi * 100),
+    low: at(lo),
+    high: at(hi),
+  }));
 }
 
 export type HrInputError = 'age' | 'rest' | 'max' | 'restNotBelowMax';

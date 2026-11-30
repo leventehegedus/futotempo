@@ -1,0 +1,130 @@
+import { useEffect, type ReactNode } from 'react';
+import { CoachBlock } from '@/components/coach/CoachBlock';
+import { Button } from '@/components/ui/button';
+import { DISCLAIMER } from '@/content/hu';
+import { common } from '@/content/tools';
+
+interface Props {
+  title: string;
+  titleLine1: string;
+  titleLine2: string;
+  lead: string;
+  form: ReactNode;
+  onClear: () => void;
+  children?: ReactNode;
+  help: readonly string[];
+  /** Short summary announced to screen readers when it changes. */
+  announce?: string;
+  sources: readonly { label: string; href: string | null }[];
+}
+
+/** Shared layout for the release 2 tool pages: hero with form, results, help, sources, coach. */
+export function ToolPage(p: Props) {
+  useEffect(() => {
+    const previous = document.title;
+    document.title = p.title;
+    return () => {
+      document.title = previous;
+    };
+  }, [p.title]);
+
+  return (
+    <>
+      <section className="container-page py-8 md:py-16">
+        <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-12">
+          <div className="flex flex-col gap-5 lg:col-span-7 lg:pt-6">
+            <h1 className="h1-display">
+              {p.titleLine1}
+              <br />
+              <em>{p.titleLine2}</em>
+            </h1>
+            <p className="max-w-xl text-base leading-relaxed md:text-lg">{p.lead}</p>
+            <p className="max-w-xl text-sm text-muted">{common.notStored}</p>
+          </div>
+          <div className="flex flex-col gap-5 rounded-[var(--radius-block)] bg-card p-5 sm:p-7 lg:col-span-5">
+            {p.form}
+            <div>
+              <Button type="button" variant="ghost" size="sm" onClick={p.onClear}>
+                {common.clear}
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div className="container-page flex flex-col gap-16 pb-20 md:gap-24 md:pb-32">
+        <div aria-live="polite" className="sr-only">
+          {p.announce}
+        </div>
+        {p.children}
+        <p className="font-medium">{DISCLAIMER}</p>
+        <section aria-labelledby="tool-help" className="grid gap-10 lg:grid-cols-12">
+          <h2 id="tool-help" className="h2-display lg:col-span-4">
+            {common.helpHeading}
+          </h2>
+          <div className="flex flex-col gap-8 lg:col-span-8">
+            <ol className="border-t border-ink/40">
+              {p.help.map((item, i) => (
+                <li key={i} className="flex gap-6 border-b border-border py-4">
+                  <span className="font-mono text-sm text-muted">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <span className="max-w-2xl text-[15px] leading-relaxed">{item}</span>
+                </li>
+              ))}
+            </ol>
+            <div className="flex flex-col gap-2 text-sm">
+              <h3 className="font-sans text-sm font-medium tracking-normal">
+                {common.sourcesLabel}
+              </h3>
+              <ul className="flex flex-col gap-1.5">
+                {p.sources.map((s) => (
+                  <li key={s.label}>
+                    {s.href ? (
+                      <a
+                        href={s.href}
+                        rel="noopener noreferrer"
+                        className="underline underline-offset-4 hover:no-underline"
+                      >
+                        {s.label}
+                      </a>
+                    ) : (
+                      s.label
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+      </div>
+      <CoachBlock />
+    </>
+  );
+}
+
+/** Rounded stat tile used in tool results. */
+export function StatTile({
+  label,
+  unit,
+  children,
+  note,
+}: {
+  label: string;
+  unit?: string;
+  children: ReactNode;
+  note?: string;
+}) {
+  return (
+    <div className="flex flex-col gap-2 rounded-[var(--radius-block)] bg-card p-5 md:p-6">
+      <span className="text-sm font-medium">{label}</span>
+      <span className="font-serif text-4xl leading-tight tracking-[-0.02em] tabular-nums md:text-5xl">
+        {children}
+        {unit && (
+          <span className="ml-1.5 font-sans text-sm tracking-normal text-muted">{unit}</span>
+        )}
+      </span>
+      {note && <p className="text-sm leading-relaxed">{note}</p>}
+    </div>
+  );
+}
