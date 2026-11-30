@@ -1,5 +1,6 @@
 import {
   formatDuration,
+  formatKm,
   parseClock,
   parseKm,
   solvePace,
@@ -66,4 +67,30 @@ export function computePaceTool(state: PaceToolState): PaceResult | null {
 export function formatCalculated(field: Field, r: PaceResult): string {
   if (field === 'distance') return r.distanceKm.toFixed(2).replace('.', ',');
   return formatDuration(field === 'time' ? r.timeSec : r.paceSec);
+}
+
+/** Restore the tool from a validated URL/storage state. */
+export function paceStateFromGiven(
+  solve: Field,
+  given: { distanceKm?: number; timeSec?: number; paceSec?: number },
+): PaceToolState {
+  const values = {
+    distance: given.distanceKm !== undefined ? formatKm(given.distanceKm) : '',
+    time: given.timeSec !== undefined ? formatDuration(given.timeSec) : '',
+    pace: given.paceSec !== undefined ? formatDuration(given.paceSec) : '',
+  };
+  return { solve, values, order: [...FIELDS.filter((f) => f !== solve), solve] };
+}
+
+/** The parsed given values (never the calculated one), for sharing and remembering. */
+export function givenFromPaceState(state: PaceToolState) {
+  const v = (f: Field) => (f === state.solve ? null : parsers[f](state.values[f]));
+  const d = v('distance');
+  const t = v('time');
+  const p = v('pace');
+  return {
+    ...(d !== null ? { distanceKm: d } : {}),
+    ...(t !== null ? { timeSec: t } : {}),
+    ...(p !== null ? { paceSec: p } : {}),
+  };
 }

@@ -4,6 +4,8 @@ import { averagePace, computeZones, formatDuration, formatPace, formatScore } fr
 import type { Race } from '@/components/calculator/schema';
 import { raceLabel } from './labels';
 import { Predictions } from './Predictions';
+import { ShareBar } from '@/components/share/ShareBar';
+import { cardModel } from '@/components/share/cardModel';
 import { ZoneCard } from './ZoneCard';
 
 interface Props {
@@ -70,6 +72,14 @@ export const Results = forwardRef<HTMLHeadingElement, Props>(function Results(
       </section>
 
       <Predictions metres={race.metres} seconds={race.seconds} n={n} onNChange={onNChange} />
+
+      <ShareBar
+        makeCard={async () => {
+          const { renderCard } = await import('@/components/share/renderCard');
+          const blob = await renderCard(cardModel(race, score, DISCLAIMER, window.location.host));
+          return { blob, filename: 'tempozona-edzestempok.png' };
+        }}
+      />
     </div>
   );
 });

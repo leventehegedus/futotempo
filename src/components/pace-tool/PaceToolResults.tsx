@@ -10,16 +10,16 @@ import {
   type PaceResult,
 } from '@/lib/pace';
 import { cn } from '@/lib/utils';
+import type { SplitKm } from '@/state/url';
 
-export const SPLIT_LENGTHS = [1, 2, 5] as const;
-export type SplitLength = (typeof SPLIT_LENGTHS)[number];
+const SPLIT_LENGTHS: readonly SplitKm[] = [1, 2, 5];
 
 interface Props {
   result: PaceResult;
-  splitKm: SplitLength;
+  splitKm: SplitKm;
   showPartial: boolean;
   n: number;
-  onSplitKm: (k: SplitLength) => void;
+  onSplitKm: (k: SplitKm) => void;
   onShowPartial: (v: boolean) => void;
   onNChange: (n: number) => void;
 }
@@ -95,7 +95,7 @@ export function PaceToolResults(p: Props) {
               {hu.paceTool.showPartial}
             </label>
           </div>
-          <table className="w-full border-collapse text-left">
+          <table aria-labelledby={`${id}-splits`} className="w-full border-collapse text-left">
             <thead>
               <tr className="border-b border-ink/40 text-sm">
                 <th scope="col" className="py-3 pr-2 font-medium">

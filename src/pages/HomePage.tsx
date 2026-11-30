@@ -1,32 +1,61 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { RaceForm } from '@/components/calculator/RaceForm';
-import { EMPTY_FORM, type Race } from '@/components/calculator/schema';
+import { EMPTY_FORM, raceToForm, type Race } from '@/components/calculator/schema';
 import { PaceToolForm } from '@/components/pace-tool/PaceToolForm';
 import {
   PaceToolEmpty,
   PaceToolHelp,
   PaceToolResults,
-  type SplitLength,
 } from '@/components/pace-tool/PaceToolResults';
-import { INITIAL_PACE_TOOL, computePaceTool } from '@/components/pace-tool/state';
+import {
+  INITIAL_PACE_TOOL,
+  computePaceTool,
+  givenFromPaceState,
+  paceStateFromGiven,
+} from '@/components/pace-tool/state';
 import { Results } from '@/components/results/Results';
+import { ShareBar } from '@/components/share/ShareBar';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { hu } from '@/content/hu';
 import { RIEGEL, assessResult, formatScore } from '@/lib/pace';
+import { loadStored, saveStored } from '@/state/storage';
+import { parseUrlState, toSearch, type SplitKm, type UrlState } from '@/state/url';
 
-export type Tool = 'zones' | 'pace';
+export type Tool = UrlState['tool'];
+
+/** Initial state: URL parameters first, then remembered inputs, then empty. */
+function initialState() {
+  const fromUrl = parseUrlState(window.location.search);
+  const invalidLink = fromUrl === 'invalid';
+  const url = invalidLink ? null : fromUrl;
+  const zones = url?.tool === 'zones' ? url : invalidLink ? null : loadStored('zones');
+  const pace = url?.tool === 'pace' ? url : invalidLink ? null : loadStored('pace');
+  const tool: Tool = url?.tool ?? 'zones';
+  const n = url?.n ?? (tool === 'zones' ? zones?.n : pace?.n) ?? RIEGEL.default;
+  return {
+    invalidLink,
+    tool,
+    n,
+    race: zones?.tool === 'zones' ? zones.race : null,
+    pace: pace?.tool === 'pace' ? pace : null,
+  };
+}
 
 export function HomePage() {
-  const [tool, setTool] = useState<Tool>('zones');
-  const [n, setN] = useState<number>(RIEGEL.default);
+  const [init] = useState(initialState);
+  const [invalidLink, setInvalidLink] = useState(init.invalidLink);
+  const [tool, setTool] = useState<Tool>(init.tool);
+  const [n, setN] = useState<number>(init.n);
 
-  const [race, setRace] = useState<Race | null>(null);
+  const [race, setRace] = useState<Race | null>(init.race);
   const [announcement, setAnnouncement] = useState('');
   const headingRef = useRef<HTMLHeadingElement>(null);
 
-  const [paceState, setPaceState] = useState(INITIAL_PACE_TOOL);
-  const [splitKm, setSplitKm] = useState<SplitLength>(1);
-  const [showPartial, setShowPartial] = useState(true);
+  const [paceState, setPaceState] = useState(() =>
+    init.pace ? paceStateFromGiven(init.pace.solve, init.pace.given) : INITIAL_PACE_TOOL,
+  );
+  const [splitKm, setSplitKm] = useState<SplitKm>(init.pace?.splitKm ?? 1);
+  const [showPartial, setShowPartial] = useState(init.pace?.showPartial ?? true);
   const paceResult = computePaceTool(paceState);
 
   const assessment = race ? assessResult(race.metres, race.seconds) : null;
@@ -35,7 +64,34 @@ export function HomePage() {
       ? assessment
       : null;
 
+  const zonesUrl: UrlState = { tool: 'zones', race: valid ? race : null, n };
+  const paceUrl: UrlState = {
+    tool: 'pace',
+    solve: paceState.solve,
+    given: givenFromPaceState(paceState),
+    splitKm,
+    showPartial,
+    n,
+  };
+  const zonesSearch = toSearch(zonesUrl);
+  const paceSearch = toSearch(paceUrl);
+
+  // Keep the URL in step with the open tool, and remember each tool's inputs on this device.
+  useEffect(() => {
+    const search = tool === 'zones' ? zonesSearch : paceSearch;
+    const url = `${window.location.pathname}${search ? `?${search}` : ''}${window.location.hash}`;
+    window.history.replaceState(window.history.state, '', url);
+  }, [tool, zonesSearch, paceSearch]);
+  // Save only after a change, so opening a broken link never wipes what was remembered.
+  const saved = useRef({ zones: zonesSearch, pace: paceSearch });
+  useEffect(() => {
+    if (saved.current.zones !== zonesSearch) saveStored(zonesUrl);
+    if (saved.current.pace !== paceSearch) saveStored(paceUrl);
+    saved.current = { zones: zonesSearch, pace: paceSearch };
+  }, [zonesSearch, paceSearch]); // eslint-disable-line react-hooks/exhaustive-deps -- keyed by serialisation
+
   function handleResult(r: Race) {
+    setInvalidLink(false);
     setRace(r);
     const a = assessResult(r.metres, r.seconds);
     if (a.score !== undefined) setAnnouncement(hu.results.announce(formatScore(a.score)));
@@ -59,11 +115,19 @@ export function HomePage() {
               <TabsTrigger value="zones">{hu.tools.zones}</TabsTrigger>
               <TabsTrigger value="pace">{hu.tools.paceTool}</TabsTrigger>
             </TabsList>
+            {invalidLink && (
+              <p
+                role="status"
+                className="max-w-xl rounded-[var(--radius-block)] bg-stone p-4 text-sm font-medium"
+              >
+                {hu.share.invalidLink}
+              </p>
+            )}
           </div>
           <div className="rounded-[var(--radius-block)] bg-card p-5 sm:p-7 lg:col-span-5">
             <TabsContent value="zones" forceMount className="data-[state=inactive]:hidden">
               <RaceForm
-                initial={EMPTY_FORM}
+                initial={init.race ? raceToForm(init.race) : EMPTY_FORM}
                 onResult={handleResult}
                 onClear={() => {
                   setRace(null);
@@ -76,7 +140,11 @@ export function HomePage() {
                 state={paceState}
                 result={paceResult}
                 onChange={setPaceState}
-                onClear={() => setPaceState(INITIAL_PACE_TOOL)}
+                onClear={() => {
+                  setPaceState(INITIAL_PACE_TOOL);
+                  setSplitKm(1);
+                  setShowPartial(true);
+                }}
               />
             </TabsContent>
           </div>
@@ -101,15 +169,18 @@ export function HomePage() {
         {tool === 'pace' && (
           <>
             {paceResult ? (
-              <PaceToolResults
-                result={paceResult}
-                splitKm={splitKm}
-                showPartial={showPartial}
-                n={n}
-                onSplitKm={setSplitKm}
-                onShowPartial={setShowPartial}
-                onNChange={setN}
-              />
+              <>
+                <PaceToolResults
+                  result={paceResult}
+                  splitKm={splitKm}
+                  showPartial={showPartial}
+                  n={n}
+                  onSplitKm={setSplitKm}
+                  onShowPartial={setShowPartial}
+                  onNChange={setN}
+                />
+                <ShareBar />
+              </>
             ) : (
               <PaceToolEmpty />
             )}
