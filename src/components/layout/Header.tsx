@@ -24,12 +24,6 @@ export function Header() {
           {SITE_NAME}
         </Link>
         <nav aria-label="Fő navigáció" className="label-mono flex items-center gap-4 sm:gap-5">
-          <NavLink
-            to="/edzestervezes"
-            className="underline-offset-4 hover:underline aria-[current=page]:underline"
-          >
-            {hu.nav.coach}
-          </NavLink>
           {/* Wide screens: every tool as a direct link, no menu. Home items reload: the
               home page reads its tool from the URL on load. */}
           {toolsMenu.items.map((item) => {
@@ -64,6 +58,12 @@ export function Header() {
               ))}
             </DropdownMenuContent>
           </DropdownMenu>
+          <NavLink
+            to="/edzestervezes"
+            className="underline-offset-4 hover:underline aria-[current=page]:underline"
+          >
+            {hu.nav.coach}
+          </NavLink>
         </nav>
       </div>
     </header>
