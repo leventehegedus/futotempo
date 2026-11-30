@@ -7,7 +7,7 @@ function distance(metres: number): string {
 
 function time(s: Split): string {
   return s.secondsSlow !== s.seconds
-    ? `${formatPace(s.seconds)}–${formatPace(s.secondsSlow)}`
+    ? `${formatPace(s.seconds)} - ${formatPace(s.secondsSlow)}`
     : formatPace(s.seconds);
 }
 
@@ -21,15 +21,15 @@ export function ZoneCard({ zone, index }: { zone: Zone; index: number }) {
       className="flex flex-col gap-6 rounded-[var(--radius-block)] bg-card p-6 md:p-7"
       aria-labelledby={`zone-${zone.id}`}
     >
-      <header className="flex flex-wrap items-baseline gap-x-4 gap-y-1 font-serif text-3xl md:text-4xl">
+      <header className="flex flex-wrap items-baseline gap-x-6 gap-y-1 font-serif text-3xl md:text-4xl lg:grid lg:grid-cols-4">
+        <span className="text-muted">{index + 1}</span>
         <h3 id={`zone-${zone.id}`} className="text-[length:inherit]">
-          <span className="mr-2 text-muted">{index + 1}</span>
           {copy.name}
         </h3>
         <p className="tabular-nums">
           {range ? (
             <>
-              {formatPace(zone.paceFast)}–{formatPace(zone.paceSlow)}
+              {formatPace(zone.paceFast)} - {formatPace(zone.paceSlow)}
             </>
           ) : (
             formatPace(zone.paceFast)
