@@ -3,7 +3,6 @@ import { assessResult } from '../assess';
 import {
   formatDuration,
   formatKm,
-  formatScore,
   hmsToSeconds,
   parseClock,
   parseDuration,
@@ -20,13 +19,6 @@ describe('formatDuration', () => {
     [3661, '1:01:01'],
     [12600, '3:30:00'],
   ])('%s s -> %s', (s, out) => expect(formatDuration(s)).toBe(out));
-});
-
-describe('formatScore', () => {
-  it('rounds to one decimal with a comma', () => {
-    expect(formatScore(49.84)).toBe('49,8');
-    expect(formatScore(49.85001)).toBe('49,9');
-  });
 });
 
 describe('parseDuration', () => {

@@ -9,7 +9,8 @@ import {
 } from '@/lib/pace';
 
 export type Field = Solve;
-export const FIELDS: readonly Field[] = ['distance', 'time', 'pace'];
+/** Display order in the form: pace, time, distance. */
+export const FIELDS: readonly Field[] = ['pace', 'time', 'distance'];
 
 export interface PaceToolState {
   solve: Field;
@@ -19,9 +20,9 @@ export interface PaceToolState {
 }
 
 export const INITIAL_PACE_TOOL: PaceToolState = {
-  solve: 'time',
+  solve: 'pace',
   values: { distance: '', time: '', pace: '' },
-  order: ['distance', 'pace', 'time'],
+  order: ['distance', 'time', 'pace'],
 };
 
 /**

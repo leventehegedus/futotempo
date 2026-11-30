@@ -94,9 +94,7 @@ export function splitTable(
 export const FINISH_DISTANCES = [
   { id: '5k', km: 5 },
   { id: '10k', km: 10 },
-  { id: '15k', km: 15 },
   { id: 'half', km: 21.0975 },
-  { id: '30k', km: 30 },
   { id: 'marathon', km: 42.195 },
 ] as const;
 

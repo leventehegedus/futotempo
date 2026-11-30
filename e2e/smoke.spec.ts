@@ -1,15 +1,16 @@
 import { expect, test } from '@playwright/test';
 
-test('zones: enter a result, see paces, open the shared link, download the card', async ({
+test('calculator: a race gives the pace, the zones, a shared link and the card', async ({
   page,
 }) => {
   await page.goto('/');
-  await page.getByRole('textbox', { name: 'perc' }).fill('20');
-  await page.getByRole('textbox', { name: 'mp' }).fill('00');
+  await page.getByRole('button', { name: '5 km' }).click();
+  await page.getByRole('textbox', { name: 'Idő' }).fill('20:00');
+  await expect(page.getByRole('textbox', { name: /Tempó/ })).toHaveValue('4:00');
   await page.getByRole('button', { name: 'Számold ki' }).click();
 
-  await expect(page.getByRole('heading', { name: 'A becsült tempóid' })).toBeFocused();
-  await expect(page.getByText('49,8', { exact: true })).toBeVisible();
+  await expect(page.getByText('Edzettségi pontszám')).toHaveCount(0);
+  await expect(page.getByText('49,8', { exact: true })).toHaveCount(0);
   for (const [zone, pace] of [
     ['Könnyű', '5:08 - 5:39'],
     ['Maraton', '4:32 - 4:33'],
@@ -21,12 +22,12 @@ test('zones: enter a result, see paces, open the shared link, download the card'
     await expect(card).toBeVisible();
     await expect(card).toContainText(pace);
   }
-  await expect(page).toHaveURL(/\?d=5000&t=1200$/);
+  await expect(page).toHaveURL(/\?calc=pace&km=5&t=1200$/);
 
-  // The shared link restores the result in a fresh page.
+  // Old race links still open with the zones.
   const shared = await page.context().newPage();
   await shared.goto('/?d=5000&t=1200');
-  await expect(shared.getByText('49,8', { exact: true })).toBeVisible();
+  await expect(shared.getByRole('textbox', { name: /Tempó/ })).toHaveValue('4:00');
   await expect(shared.getByRole('article', { name: /Küszöb/ })).toContainText('4:16');
 
   const download = page.waitForEvent('download');
@@ -44,7 +45,7 @@ test('zones: enter a result, see paces, open the shared link, download the card'
 
 test('pace tool: calculate a time and check the split table', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('tab', { name: 'Tempó–idő–táv' }).click();
+  await page.locator('label', { hasText: /^Időt$/ }).click();
   await page.getByRole('button', { name: 'Félmaraton' }).click();
   await page.getByRole('textbox', { name: 'Tempó (/km)' }).fill('5:00');
   await expect(page.getByRole('textbox', { name: /Idő/ })).toHaveValue('1:45:29');
@@ -55,11 +56,11 @@ test('pace tool: calculate a time and check the split table', async ({ page }) =
   await expect(rows.nth(0)).toContainText('25:00');
   await expect(rows.nth(4)).toContainText('5:29');
   await expect(rows.nth(4)).toContainText('1:45:29');
-  await expect(page).toHaveURL(/tool=tempo/);
+  await expect(page).toHaveURL(/calc=time/);
 });
 
 test('a broken link falls back to the empty form with a message', async ({ page }) => {
   await page.goto('/?d=5000&t=1');
   await expect(page.getByRole('status')).toContainText('hibás');
-  await expect(page.getByRole('heading', { name: 'A becsült tempóid' })).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'Edzések' })).toHaveCount(0);
 });

@@ -16,7 +16,7 @@ test('header reaches the tools, and each tool page loads directly', async ({ pag
   await expect(page).toHaveURL(/\/kaloria$/);
   for (const [path, heading] of [
     ['/idojaras', 'Meleg van?'],
-    ['/vo2max', 'Három becslés'],
+    ['/vo2max', 'Két becslés'],
     ['/kaloria', 'Mennyi energiát'],
   ] as const) {
     await page.goto(path);

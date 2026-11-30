@@ -1,5 +1,5 @@
 import { SITE_NAME, hu, zoneCopy } from '@/content/hu';
-import { computeZones, formatDuration, formatPace, formatScore, predictRaces } from '@/lib/pace';
+import { computeZones, formatDuration, formatPace, predictRaces } from '@/lib/pace';
 import { raceLabel } from '@/components/results/labels';
 
 export interface CardModel {
@@ -7,8 +7,6 @@ export interface CardModel {
   title: string;
   basedOn: string;
   estimate: string;
-  scoreLabel: string;
-  score: string;
   zones: { name: string; pace: string }[];
   predictionsLabel: string;
   predictions: { label: string; time: string }[];
@@ -31,8 +29,6 @@ export function cardModel(
     title: hu.card.title,
     basedOn: hu.card.basedOn(`${raceLabel(race.metres)} · ${formatDuration(race.seconds)}`),
     estimate: hu.card.estimate,
-    scoreLabel: hu.results.scoreLabel,
-    score: formatScore(score),
     zones: computeZones(score, race, n).map((z) => ({
       name: zoneCopy[z.id].name,
       pace:

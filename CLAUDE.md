@@ -16,7 +16,7 @@ Hungarian running pace and training zone calculator. Static SPA (React 18 + Vite
 - `src/services/weather/` live weather provider, disabled behind `VITE_WEATHER_PROVIDER`
 - `src/lib/pace/__tests__/fixtures/reference.ts` regression fixtures. Never edit a fixture to make a test pass; investigate and report.
 - `src/content/` all UI copy (`hu.ts`, `tools.ts`, `coach.ts`)
-- `src/components/` UI (`ui/` restyled shadcn, `calculator/`, `pace-tool/`, `results/`, `share/`, `coach/`, `method/`, `layout/`)
+- `src/components/` UI (`ui/` restyled shadcn, `pace-tool/` (the calculator), `results/`, `share/`, `coach/`, `method/`, `layout/`)
 - `src/state/` URL parameters and remembered inputs (Zod mini)
 - `e2e/` Playwright smoke tests
 - `docs/METHOD.md` formulas and sources, `docs/DECISIONS.md` decisions and open items, `docs/PROVIDERS.md` external services
@@ -31,7 +31,7 @@ Hungarian running pace and training zone calculator. Static SPA (React 18 + Vite
 - Calculation logic only in `src/lib/`; components never do maths. Compute from unrounded values, round only for display.
 - Only the formulas documented in `docs/METHOD.md`. Never invent coefficients or adjustment percentages.
 - All five pace zones always visible, equal weight.
-- The score is called "edzettségi pontszám". No trademarked or third-party names for score, zones or product. Only exception: the McMillan link card, which never shows computed McMillan values.
+- The fitness score is internal and never shown (owner decision, 2026-11-30); in UI copy the method is "oxigénmodell". No trademarked or third-party names for score, zones or product. Only exception: the McMillan link card, which never shows computed McMillan values.
 - No copied text, tables, images or branding from other calculators, books or the design demo.
 - No external runtime requests, cookies or tracking. No external service enabled without owner approval.
 - Age, sex, weight and heart rate are never stored or put in URLs.

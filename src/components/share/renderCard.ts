@@ -73,29 +73,21 @@ export async function renderCard(m: CardModel): Promise<Blob> {
   ctx.fillStyle = PAPER;
   ctx.fillRect(0, 360, CARD_WIDTH, CARD_HEIGHT - 360);
 
-  // Score row.
-  ctx.fillStyle = INK;
-  ctx.font = `500 28px ${SANS}`;
-  ctx.fillText(m.scoreLabel, X, 440);
-  ctx.textAlign = 'right';
-  ctx.fillText(display(ctx, m.score, 96, W / 2), right, 470);
-  ctx.textAlign = 'left';
-
   // Five zones, thin-line rows.
-  let y = 510;
-  const rowH = 76;
+  let y = 430;
+  const rowH = 92;
   ctx.fillStyle = INK;
   ctx.fillRect(X, y, W, 2);
   for (const z of m.zones) {
     ctx.fillStyle = INK;
-    ctx.fillText(display(ctx, z.name, 30, W * 0.45), X, y + 50);
+    ctx.fillText(display(ctx, z.name, 34, W * 0.45), X, y + 60);
     ctx.textAlign = 'right';
     ctx.font = `400 24px ${SANS}`;
     ctx.fillStyle = MUTED;
-    ctx.fillText('/km', right, y + 50);
+    ctx.fillText('/km', right, y + 60);
     const unitW = ctx.measureText('/km').width + 12;
     ctx.fillStyle = INK;
-    ctx.fillText(display(ctx, z.pace, 34, W * 0.5), right - unitW, y + 52);
+    ctx.fillText(display(ctx, z.pace, 40, W * 0.5), right - unitW, y + 62);
     ctx.textAlign = 'left';
     y += rowH;
     ctx.fillStyle = 'rgba(32, 6, 3, 0.25)';

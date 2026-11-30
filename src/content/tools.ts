@@ -11,7 +11,6 @@ export const toolsMenu = {
   label: 'Eszközök',
   items: [
     { to: '/', label: 'Edzéstempók' },
-    { to: '/?tool=tempo', label: 'Tempó–idő–táv' },
     { to: '/pulzus', label: 'Pulzuszónák' },
     { to: '/idojaras', label: 'Tempó melegben' },
     { to: '/vo2max', label: 'VO2max-becslések' },
@@ -160,9 +159,9 @@ export const weatherCopy = {
 
 export const vo2Copy = {
   title: 'VO2max-becslések – Tempózóna',
-  titleLine1: 'Három becslés',
+  titleLine1: 'Két becslés',
   titleLine2: 'a VO2max-ra.',
-  lead: 'A VO2max azt mutatja, hogy kemény terhelés közben a szervezeted percenként legfeljebb mennyi oxigént tud felhasználni, testsúlykilogrammonként. Az állóképesség egyik fő jellemzője: magasabb értékkel általában gyorsabb tempót tudsz tovább fenntartani. Ha időnként megbecsülöd, láthatod, hogyan fejlődik az edzettséged. Itt három egyszerű módon becsülheted meg, laborvizsgálat nélkül.',
+  lead: 'A VO2max azt mutatja, hogy kemény terhelés közben a szervezeted percenként legfeljebb mennyi oxigént tud felhasználni, testsúlykilogrammonként. Az állóképesség egyik fő jellemzője: magasabb értékkel általában gyorsabb tempót tudsz tovább fenntartani. Ha időnként megbecsülöd, láthatod, hogyan fejlődik az edzettséged. Itt két egyszerű módon becsülheted meg, laborvizsgálat nélkül.',
   unit: 'ml/kg/perc',
   cooper: {
     heading: '12 perces (Cooper-) teszt',
@@ -188,15 +187,8 @@ export const vo2Copy = {
     safety:
       'Maximális pulzust csak akkor mérj, ha egészséges és edzett vagy. Ha bizonytalan vagy, előbb kérdezd meg az orvosodat.',
   },
-  race: {
-    heading: 'Versenyeredményből',
-    intro: 'Ugyanaz az edzettségi pontszám, amelyből az edzéstempókat számoljuk.',
-    label: 'Edzettségi pontszám',
-    limits:
-      'Ez hatásos érték: azt mutatja, mekkora oxigénfelvétel felelne meg a versenyidődnek egy átlagos futógazdaságosság mellett. Nem laborban mért VO2max.',
-  },
   help: [
-    'Mindhárom módszer becslés. A valódi VO2max-ot laborban, gázcsere-méréssel lehet megmérni.',
+    'Mindkét módszer becslés. A valódi VO2max-ot laborban, gázcsere-méréssel lehet megmérni.',
     'Nem adunk életkor vagy nem szerinti minősítést (például „jó” vagy „kiváló”).',
   ],
   sources: [
@@ -204,10 +196,6 @@ export const vo2Copy = {
     {
       label:
         'Uth, Sørensen, Overgaard, Pedersen: Estimation of VO2max from the ratio between HRmax and HRrest, Eur J Appl Physiol 2004',
-      href: null,
-    },
-    {
-      label: 'Daniels & Gilbert: Oxygen Power (1979); lásd a főoldal „Hogyan számolunk?” részét',
       href: null,
     },
   ] as { label: string; href: string | null }[],

@@ -19,11 +19,6 @@ export function formatDuration(seconds: number): string {
 /** Pace in m:ss (per km, or whatever unit the caller means). */
 export const formatPace = formatDuration;
 
-/** Score rounded to one decimal, Hungarian decimal comma. */
-export function formatScore(score: number): string {
-  return score.toFixed(1).replace('.', ',');
-}
-
 /**
  * Parse "h:mm:ss", "mm:ss" or plain seconds into seconds. Returns null when invalid.
  * Minutes and seconds after the first field must be below 60.
