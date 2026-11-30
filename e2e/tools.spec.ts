@@ -55,7 +55,7 @@ test('weather: 25 °C and 60 % gives a 2–3 % slowdown range', async ({ page })
   await page.getByRole('textbox', { name: 'Relatív páratartalom (%)' }).fill('60');
   await page.getByRole('textbox', { name: 'Tervezett tempó (perc/km)' }).fill('5:00');
   await page.getByRole('button', { name: 'Számold ki' }).click();
-  await expect(page.locator('main')).toContainText('16,7');
+  await expect(page.locator('main')).not.toContainText('16,7'); // dew point is not shown
   await expect(page.locator('main')).toContainText('2–3');
   await expect(page.locator('main')).toContainText('5:06–5:09');
 });
@@ -67,6 +67,15 @@ test('VO2max: the Cooper card shows its result after "Számold ki"', async ({ pa
   await expect(card).not.toContainText('55,8');
   await card.getByRole('button', { name: 'Számold ki' }).click();
   await expect(card).toContainText('55,8');
+});
+
+test('weather: wind alone gives a warning without temperature', async ({ page }) => {
+  await page.goto('/idojaras');
+  await page.getByRole('textbox', { name: /Szélsebesség/ }).fill('30');
+  await page.getByRole('button', { name: 'Számold ki' }).click();
+  await expect(page.getByRole('heading', { name: 'Amire még figyelj' })).toBeVisible();
+  await expect(page.locator('main')).toContainText('Szélben a tempó nem mérvadó');
+  await expect(page.getByRole('heading', { name: 'Becslés a mai körülményekre' })).toHaveCount(0);
 });
 
 test('calories: Keytel man 150 bpm, 70 kg, 35 y, 60 min', async ({ page }) => {

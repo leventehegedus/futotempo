@@ -98,7 +98,7 @@ export const weatherCopy = {
   title: 'Tempó melegben – Tempózóna',
   titleLine1: 'Meleg van?',
   titleLine2: 'Igazítsd a tempót.',
-  lead: 'A hőmérsékletből és a páratartalomból megbecsüljük, mennyivel lassabban érdemes futnod.',
+  lead: 'A hőmérsékletből és a páratartalomból megbecsüljük, mennyivel lassabban érdemes futnod. Szélre, erős napra, csúszós talajra vagy rossz levegőre hőmérséklet nélkül is kapsz figyelmeztetést.',
   temp: 'Hőmérséklet (°C)',
   rh: 'Relatív páratartalom (%)',
   pace: 'Tervezett tempó (perc/km)',
@@ -121,8 +121,6 @@ export const weatherCopy = {
     wind: 'Adj meg 0 és 150 km/h közötti szélsebességet.',
   },
   resultsHeading: 'Becslés a mai körülményekre',
-  dewPoint: 'Harmatpont',
-  sum: 'Hőmérséklet + harmatpont',
   slowdown: 'Várható lassulás',
   adjustedPace: 'Igazított tempó',
   finish: 'Várható idő a távon',
@@ -135,6 +133,8 @@ export const weatherCopy = {
   credit:
     'A lassulás mértéke Mark Hadley edző hőmérséklet + harmatpont táblázatán alapul. Ez edzői tapasztalati szabály, nem kutatási eredmény.',
   warningsHeading: 'Amire még figyelj',
+  noHeatInput:
+    'Hőmérséklet, páratartalom és tempó nélkül lassulást nem számolunk, csak az alábbiakra figyelmeztetünk.',
   warnings: {
     wind: 'Szélben a tempó nem mérvadó: szembeszélben lassabb, hátszélben gyorsabb leszel ugyanakkora erőfeszítéssel. Ilyenkor futás érzésre.',
     sun: 'Erős napon a test jobban melegszik, mint amit a hőmérséklet mutat. Számíts nagyobb lassulásra, válassz árnyékos útvonalat, és viselj sapkát.',
@@ -146,7 +146,7 @@ export const weatherCopy = {
   },
   help: [
     'A harmatpontot a hőmérsékletből és a relatív páratartalomból számoljuk (Magnus-képlet). Minél magasabb, annál nehezebben hűl a tested.',
-    'A hőmérsékletet és a harmatpontot Fahrenheitre váltjuk és összeadjuk, ebből olvassuk ki a lassulás tartományát.',
+    'A hőmérsékletet és a harmatpontot (°C) összeadjuk, ebből olvassuk ki a lassulás tartományát.',
     'A szél, a napsütés, a csúszós talaj, a hideg és a levegőminőség csak figyelmeztetést kapcsol be; ezekre nem számolunk százalékot.',
   ],
   sources: [

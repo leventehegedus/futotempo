@@ -93,25 +93,25 @@ No published formula was found, and third-party pages describe the McMillan calc
 ## 9. Weather-adjusted pace (`src/lib/weather`)
 
 - **Dew point**, Magnus formula: `g = ln(RH/100) + a·T/(b+T)`, `Td = b·g/(a−g)`, `a = 17.62`, `b = 243.12 °C`.
-- **Heat sum**: temperature and dew point converted to °F and added. The source chart does not name its unit; Fahrenheit is inferred from the values.
-- **Slowdown** from coach Mark Hadley's temperature + dew point chart (https://maximumperformancerunning.blogspot.com/2013/07/temperature-dew-point.html), a coaching rule of thumb, not research:
+- **Heat sum**: temperature + dew point, both in °C. The app uses no Fahrenheit anywhere (owner decision, 2026-11-30).
+- **Slowdown** from coach Mark Hadley's temperature + dew point chart (https://maximumperformancerunning.blogspot.com/2013/07/temperature-dew-point.html), a coaching rule of thumb, not research. The chart's limits (100 to 180) are sums of two Fahrenheit readings; a sum S in that unit is (S − 64) × 5/9 as a Celsius sum, so the limits below are exact conversions of the source values, not new coefficients:
 
-| Sum (°F) | Slowdown                                     |
-| -------- | -------------------------------------------- |
-| ≤ 100    | 0 %                                          |
-| ≤ 110    | 0–0.5 %                                      |
-| ≤ 120    | 0.5–1 %                                      |
-| ≤ 130    | 1–2 %                                        |
-| ≤ 140    | 2–3 %                                        |
-| ≤ 150    | 3–4.5 %                                      |
-| ≤ 160    | 4.5–6 %                                      |
-| ≤ 170    | 6–8 %                                        |
-| ≤ 180    | 8–10 %                                       |
-| > 180    | hard running not recommended, no target pace |
+| Sum (°C, ≤) | Source limit | Slowdown                                     |
+| ----------- | ------------ | -------------------------------------------- |
+| 20.00       | 100          | 0 %                                          |
+| 25.56       | 110          | 0–0.5 %                                      |
+| 31.11       | 120          | 0.5–1 %                                      |
+| 36.67       | 130          | 1–2 %                                        |
+| 42.22       | 140          | 2–3 %                                        |
+| 47.78       | 150          | 3–4.5 %                                      |
+| 53.33       | 160          | 4.5–6 %                                      |
+| 58.89       | 170          | 6–8 %                                        |
+| 64.44       | 180          | 8–10 %                                       |
+| above       | above 180    | hard running not recommended, no target pace |
 
-Band upper limits are the boundaries for decimals (100.4 falls in 101–110). Adjusted pace = pace × (1 + slowdown); the app shows the **range** of paces and finish times. Repetition sessions use half the percentage.
+Band upper limits are the boundaries for decimals. Adjusted pace = pace × (1 + slowdown); the app shows the **range** of paces and finish times. Repetition sessions use half the percentage (source: the body cools between repeats). Check: the source's own example (74 + 71 = 145, i.e. 45 °C) gives 3–4.5 %, 7:00 → 7:13–7:19.
 
-- **Wind, strong sun, slippery surface, cold (below 0 °C) and air quality**: qualitative warnings only, no percentages. Air quality uses the European air quality index levels 1–6; a caution is shown from level 3 ("moderate") up (our choice).
+- **Wind, strong sun, slippery surface, cold (below 0 °C) and air quality**: qualitative warnings only, no percentages. They work without a temperature (for example wind alone); the cold warning needs one. Air quality uses the European air quality index levels 1–6; a caution is shown from level 3 ("moderate") up (our choice).
 - **Live weather**: manual entry is the default. An Open-Meteo adapter exists behind a build flag that is off (see `docs/PROVIDERS.md`).
 
 ## 10. VO2max estimates (`src/lib/vo2max`)
