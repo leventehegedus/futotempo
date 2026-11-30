@@ -72,7 +72,7 @@ export const hu = {
       'Lassútól a gyorsig. Mind az öt egyformán fontos: a jó edzéshét több zónát is használ.',
     effortNote:
       'A tempók iránymutatások. Melegben, szélben, emelkedőn vagy fáradtan az érzésre hallgass, ne a számra: ilyenkor a lassabb futás a helyes.',
-    splits: 'Részidők',
+    splits: 'Idő példatávokon',
     fields: {
       purpose: 'Mire való?',
       feel: 'Milyen érzés?',

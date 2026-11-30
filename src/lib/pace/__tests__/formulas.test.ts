@@ -51,6 +51,14 @@ describe('zones', () => {
     }
   });
 
+  it('every zone has three example distances; easy gives a time range', () => {
+    const zones = computeZones(49.8);
+    zones.forEach((z) => expect(z.splits).toHaveLength(3));
+    const easy = zones[0]!.splits[0]!;
+    expect(easy.seconds).toBeCloseTo((zones[0]!.paceFast * easy.metres) / 1000, 12);
+    expect(easy.secondsSlow).toBeCloseTo((zones[0]!.paceSlow * easy.metres) / 1000, 12);
+  });
+
   it('splits derive from the unrounded pace', () => {
     const interval = computeZones(49.8)[3]!;
     const k = interval.splits.find((x) => x.metres === 1000)!;

@@ -14,7 +14,10 @@ export const ZONE_IDS: readonly ZoneId[] = [
 
 export interface Split {
   metres: number;
+  /** Time at the fast end of the zone's pace, unrounded. */
   seconds: number;
+  /** Time at the slow end. Equal to seconds for single-pace zones. */
+  secondsSlow: number;
 }
 
 export interface Zone {
@@ -36,8 +39,12 @@ function racePace(s: number, d: number): number {
   return (predictTime(s, d) * 60 * 1000) / d;
 }
 
-function splits(pace: number, lengths: readonly number[]): Split[] {
-  return lengths.map((metres) => ({ metres, seconds: (pace * metres) / 1000 }));
+function splits(fast: number, slow: number, lengths: readonly number[]): Split[] {
+  return lengths.map((metres) => ({
+    metres,
+    seconds: (fast * metres) / 1000,
+    secondsSlow: (slow * metres) / 1000,
+  }));
 }
 
 /** Single pace (s/km) for a zone that has one value. */
@@ -58,16 +65,12 @@ function singlePace(id: Exclude<ZoneId, 'easy'>, s: number): number {
 export function computeZones(s: number): Zone[] {
   return ZONE_IDS.map((id) => {
     if (id === 'easy') {
-      return {
-        id,
-        paceFast: paceFromVelocity(velocityAt(ZONE_CONFIG.easy.fastFraction * s)),
-        paceSlow: paceFromVelocity(velocityAt(ZONE_CONFIG.easy.slowFraction * s)),
-        splits: [],
-      };
+      const paceFast = paceFromVelocity(velocityAt(ZONE_CONFIG.easy.fastFraction * s));
+      const paceSlow = paceFromVelocity(velocityAt(ZONE_CONFIG.easy.slowFraction * s));
+      return { id, paceFast, paceSlow, splits: splits(paceFast, paceSlow, ZONE_SPLITS.easy) };
     }
     const pace = singlePace(id, s);
-    const lengths = id === 'marathon' ? [] : ZONE_SPLITS[id];
-    return { id, paceFast: pace, paceSlow: pace, splits: splits(pace, lengths) };
+    return { id, paceFast: pace, paceSlow: pace, splits: splits(pace, pace, ZONE_SPLITS[id]) };
   });
 }
 

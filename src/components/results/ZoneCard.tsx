@@ -1,5 +1,15 @@
 import { hu, zoneCopy } from '@/content/hu';
-import { formatPace, type Zone } from '@/lib/pace';
+import { formatKm, formatPace, type Split, type Zone } from '@/lib/pace';
+
+function distance(metres: number): string {
+  return metres >= 1000 ? `${formatKm(metres / 1000)} km` : `${metres} m`;
+}
+
+function time(s: Split): string {
+  return s.secondsSlow !== s.seconds
+    ? `${formatPace(s.seconds)}–${formatPace(s.secondsSlow)}`
+    : formatPace(s.seconds);
+}
 
 const FIELDS = ['purpose', 'feel', 'commonMistake', 'exampleWorkout'] as const;
 
@@ -8,7 +18,7 @@ export function ZoneCard({ zone, index }: { zone: Zone; index: number }) {
   const range = zone.paceFast !== zone.paceSlow;
   return (
     <article
-      className="flex flex-col gap-5 rounded-[var(--radius-block)] bg-card p-6 md:p-7"
+      className="grid gap-6 rounded-[var(--radius-block)] bg-card p-6 md:grid-cols-[minmax(0,1fr)_minmax(0,16rem)] md:gap-8 md:p-7 xl:grid-cols-[minmax(0,20rem)_minmax(0,16rem)_minmax(0,1fr)]"
       aria-labelledby={`zone-${zone.id}`}
     >
       <header className="flex flex-col gap-3">
@@ -30,21 +40,16 @@ export function ZoneCard({ zone, index }: { zone: Zone; index: number }) {
         </p>
       </header>
 
-      {zone.splits.length > 0 && (
-        <dl aria-label={hu.results.splits} className="border-t border-border">
-          {zone.splits.map((s) => (
-            <div
-              key={s.metres}
-              className="flex justify-between border-b border-border py-2 text-sm"
-            >
-              <dt className="text-muted">{s.metres} m</dt>
-              <dd className="font-mono tabular-nums">{formatPace(s.seconds)}</dd>
-            </div>
-          ))}
-        </dl>
-      )}
+      <dl aria-label={hu.results.splits} className="self-start border-t border-border">
+        {zone.splits.map((s) => (
+          <div key={s.metres} className="flex justify-between border-b border-border py-2 text-sm">
+            <dt className="text-muted">{distance(s.metres)}</dt>
+            <dd className="font-mono tabular-nums">{time(s)}</dd>
+          </div>
+        ))}
+      </dl>
 
-      <dl className="flex flex-col gap-4">
+      <dl className="grid gap-4 sm:grid-cols-2 md:col-span-2 xl:col-span-1">
         {FIELDS.map((f) => (
           <div key={f} className="flex flex-col gap-1">
             <dt className="text-sm font-medium">{hu.results.fields[f]}</dt>
