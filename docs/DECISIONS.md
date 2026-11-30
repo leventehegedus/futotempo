@@ -57,6 +57,7 @@ Decisions made while building, with reasons. Items marked **Open** need the owne
 - **Coaching block** on a stone band after the method section; text, contact and button only from `src/content/coach.ts`. Contact is the dummy `pelda@example.com` (TODO). An optional photo slot (`coach.photo`) is hidden while empty.
 - **Header anchors** point to sections that always exist ("Hogyan számolunk?", "Edzés", calculator). Plain hash links keep the share query string.
 - **`vercel.json` instead of `vercel.ts`**: static config needs no extra `@vercel/config` dependency. Includes a strict CSP; `geolocation=()` in Permissions-Policy must be relaxed if the weather tool's "Helyzetem" is ever enabled.
+- **CSP allows `data:` fonts**: Vite inlines font files under 4 kB as data URLs; `font-src 'self'` blocked two small subsets in production. Still no third-party requests.
 - **Static OG image** `public/og.png` (1200×630), rendered once from our own fonts and tokens. `og:image` is relative until the domain is known (open item in README).
 - **Zod mini** (`zod/mini`) instead of classic Zod: same checks, about 19 kB gzip less JavaScript.
 - **Pace tool results are lazy-loaded**; the result card renderer too.
