@@ -9,7 +9,7 @@ export interface CardModel {
   estimate: string;
   scoreLabel: string;
   score: string;
-  zones: { index: string; name: string; pace: string }[];
+  zones: { name: string; pace: string }[];
   predictionsLabel: string;
   predictions: { label: string; time: string }[];
   disclaimer: string;
@@ -33,8 +33,7 @@ export function cardModel(
     estimate: hu.card.estimate,
     scoreLabel: hu.results.scoreLabel,
     score: formatScore(score),
-    zones: computeZones(score, race, n).map((z, i) => ({
-      index: hu.results.zoneLabel(i + 1),
+    zones: computeZones(score, race, n).map((z) => ({
       name: zoneCopy[z.id].name,
       pace:
         z.paceFast === z.paceSlow

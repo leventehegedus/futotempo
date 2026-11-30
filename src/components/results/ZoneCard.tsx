@@ -16,7 +16,7 @@ function time(s: Split): string {
 
 const FIELDS = ['purpose', 'feel', 'commonMistake', 'exampleWorkout'] as const;
 
-export function ZoneCard({ zone, index }: { zone: Zone; index: number }) {
+export function ZoneCard({ zone }: { zone: Zone }) {
   const copy = zoneCopy[zone.id];
   const range = zone.paceFast !== zone.paceSlow;
   return (
@@ -25,7 +25,6 @@ export function ZoneCard({ zone, index }: { zone: Zone; index: number }) {
       aria-labelledby={`zone-${zone.id}`}
     >
       <header className="flex flex-wrap items-baseline gap-x-6 gap-y-1 font-serif text-3xl md:text-4xl lg:grid lg:grid-cols-4">
-        <span className="text-muted">{hu.results.zoneLabel(index + 1)}</span>
         <h3 id={`zone-${zone.id}`} className="text-[length:inherit]">
           {copy.name}
         </h3>

@@ -9,13 +9,6 @@ export const SITE_NAME = 'Tempózóna';
 
 export const DISCLAIMER = 'Az eredmény becslés, nem helyettesíti az edzői vagy orvosi tanácsot.';
 
-const ZONE_ORDINALS = ['1-es', '2-es', '3-as', '4-es', '5-ös'];
-
-/** "1-es zóna" … "5-ös zóna" (Hungarian suffix depends on the number). */
-export function zoneLabel(n: number): string {
-  return `${ZONE_ORDINALS[n - 1] ?? n} zóna`;
-}
-
 export const hu = {
   nav: {
     method: 'Hogyan számolunk?',
@@ -74,13 +67,12 @@ export const hu = {
     yourRace: 'A versenyed',
     racePace: 'Átlagtempód',
     perKm: '/km',
-    zonesHeading: 'Öt edzészóna',
+    zonesHeading: 'Edzészónák',
     zonesIntro:
       'Lassútól a gyorsig. Mind az öt egyformán fontos: a jó edzéshét több zónát is használ. Minden tempó sáv: a maraton- és a gyorsasági tempó két vége két becslés (edzettségi pontszám és Riegel-képlet), a többi zóna az intenzitássáv két szélét mutatja.',
     effortNote:
       'A tempók iránymutatások. Melegben, szélben, emelkedőn vagy fáradtan az érzésre hallgass, ne a számra: ilyenkor a lassabb futás a helyes.',
     splits: 'Idő példatávokon',
-    zoneLabel: zoneLabel,
     fields: {
       purpose: 'Mire való?',
       feel: 'Milyen érzés?',

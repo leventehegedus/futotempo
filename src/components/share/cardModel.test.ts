@@ -16,7 +16,6 @@ describe('cardModel', () => {
       'Gyorsasági',
     ]);
     expect(m.zones[0]!.pace).toBe('5:08–5:39');
-    expect(m.zones[0]!.index).toBe('1-es zóna');
     expect(m.predictions.map((p) => p.label)).toEqual(['5 km', '10 km', 'Félmaraton', 'Maraton']);
     expect(m.estimate).toBe('becslés');
     expect(m.disclaimer).toContain('becslés');
