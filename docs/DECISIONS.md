@@ -12,12 +12,13 @@ Decisions made while building, with reasons. Items marked **Open** need the owne
 ## Formula core
 
 - **Bisection bracket for `predictTime`**: between 1000 m/min and 20 m/min average speed, 200 iterations or 1e-10 min. Wider than any accepted input; the round-trip test checks every prediction distance for every score 20.0–85.0.
-- **Zone example distances**: three per zone, so every zone block has the same shape. Easy 15, 10 and 5 km (shown as a time range); marathon 20, 10 and 5 km; threshold 2000, 1000 and 400 m; interval 1000, 800 and 400 m; repetition 400, 300 and 200 m. Long distances for repetition and short ones for marathon are not meaningful workout units. Times are pace × distance, no extra coefficient.
+- **Zone example distances**: three per zone, shortest first, so every zone block has the same shape. Easy 5, 10 and 15 km; marathon 10 km, half marathon and marathon; threshold 400, 1000 and 2000 m; interval 400, 800 and 1000 m; repetition 200, 300 and 400 m. Range zones show a time range. Long distances for repetition are not meaningful workout units. Times are pace × distance, no extra coefficient.
 - **No Zod in `src/lib/`**: the lib stays dependency-free. Zod validates form input and URL parameters in the UI layer and calls the pure parsers here.
 - **Score limits** (`SCORE_LIMITS`) live next to the zone constants in `config.ts`.
 - **Fixtures match exactly**: all section 4 reference values reproduce with 0 s difference after display rounding.
 
 - **Zone constants approved as proposed** at the review checkpoint (2026-11-30): easy 0.62–0.70, threshold 0.88, interval 0.975, marathon and repetition as predicted race paces. Noted for the owner: interval and repetition paces sit within about 10 s/km of each other below a score of about 23.
+- **Zone 5 is shown as "Gyorsasági"** (owner choice, 2026-11-30); code id stays `repetition`. Not "VO2max": the 95–100 % interval zone is the VO2max zone, and zone 5 (1500 m race pace) is faster. Not "Max": the copy asks for relaxed, not all-out running.
 - **Every zone is a range** (owner request, 2026-11-30): threshold 0.83–0.88 and interval 0.95–1.00 (the documented intensity bands); marathon and repetition span the score-based and the Riegel race pace. The reference fixtures keep their single interval point (0.975), which now lies inside the range; the reference test checks that instead of an exact match. Fixtures were not edited.
 
 ## UI

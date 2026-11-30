@@ -1,19 +1,22 @@
 import { hu, zoneCopy } from '@/content/hu';
-import { formatKm, formatPace, type Split, type Zone } from '@/lib/pace';
+import { PREDICTION_DISTANCES, formatKm, formatPace, type Split, type Zone } from '@/lib/pace';
 
 function distance(metres: number): string {
+  const id = PREDICTION_DISTANCES.find((d) => d.metres === metres)?.id;
+  const named = id === undefined ? undefined : hu.distances[id];
+  if (named) return named;
   return metres >= 1000 ? `${formatKm(metres / 1000)} km` : `${metres} m`;
 }
 
 function time(s: Split): string {
   return s.secondsSlow !== s.seconds
-    ? `${formatPace(s.seconds)}–${formatPace(s.secondsSlow)}`
+    ? `${formatPace(s.seconds)} - ${formatPace(s.secondsSlow)}`
     : formatPace(s.seconds);
 }
 
 const FIELDS = ['purpose', 'feel', 'commonMistake', 'exampleWorkout'] as const;
 
-export function ZoneCard({ zone, index }: { zone: Zone; index: number }) {
+export function ZoneCard({ zone }: { zone: Zone }) {
   const copy = zoneCopy[zone.id];
   const range = zone.paceFast !== zone.paceSlow;
   return (
@@ -21,19 +24,19 @@ export function ZoneCard({ zone, index }: { zone: Zone; index: number }) {
       className="flex flex-col gap-6 rounded-[var(--radius-block)] bg-card p-6 md:p-7"
       aria-labelledby={`zone-${zone.id}`}
     >
-      <header className="flex flex-col gap-3">
-        <h3 id={`zone-${zone.id}`} className="text-3xl">
-          <span className="text-muted">{hu.results.zoneLabel(index + 1)}</span> {copy.name}
+      <header className="flex flex-wrap items-baseline gap-x-6 gap-y-1 font-serif text-3xl md:text-4xl lg:grid lg:grid-cols-4">
+        <h3 id={`zone-${zone.id}`} className="text-[length:inherit]">
+          {copy.name}
         </h3>
-        <p className="font-serif text-5xl leading-none tracking-[-0.02em] tabular-nums md:text-6xl">
+        <p className="tabular-nums">
           {range ? (
             <>
-              {formatPace(zone.paceFast)}–{formatPace(zone.paceSlow)}
+              {formatPace(zone.paceFast)} - {formatPace(zone.paceSlow)}
             </>
           ) : (
             formatPace(zone.paceFast)
           )}
-          <span className="ml-1.5 font-sans text-base font-light tracking-normal text-muted">
+          <span className="ml-1.5 font-sans text-base font-light text-muted">
             {hu.results.perKm}
           </span>
         </p>

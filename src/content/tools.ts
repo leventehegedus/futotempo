@@ -1,5 +1,12 @@
 /** Hungarian copy for the release 2 tools. Written from scratch. */
 
+const ZONE_ORDINALS = ['1-es', '2-es', '3-as', '4-es', '5-ös'];
+
+/** Heart rate zone label: "1-es zóna" … "5-ös zóna" (Hungarian suffix depends on the number). */
+function zoneLabel(n: number): string {
+  return `${ZONE_ORDINALS[n - 1] ?? n} zóna`;
+}
+
 export const toolsMenu = {
   label: 'Eszközök',
   items: [
@@ -46,7 +53,7 @@ export const heartCopy = {
   hrMaxEstimated: 'Maximális pulzus (becsült)',
   hrMaxEstimateNote:
     'Tanaka-képlettel becsülve (208 − 0,7 × életkor). Ez átlagos érték: egyénenként jelentősen eltérhet a valóditól.',
-  zone: (i: number) => `Zóna ${i}`,
+  zone: zoneLabel,
   /** One entry per heart rate zone, from lowest to highest. */
   zoneInfo: [
     {

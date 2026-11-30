@@ -91,11 +91,8 @@ export async function renderCard(m: CardModel): Promise<Blob> {
   ctx.fillRect(X, y, W, 2);
   for (const z of m.zones) {
     ctx.font = `400 48px ${SERIF}`;
-    ctx.fillStyle = MUTED;
-    ctx.fillText(z.index, X, y + 54);
-    const indexW = ctx.measureText(z.index).width + 16;
     ctx.fillStyle = INK;
-    ctx.fillText(z.name, X + indexW, y + 54);
+    ctx.fillText(z.name, X, y + 54);
     ctx.textAlign = 'right';
     ctx.font = `300 24px ${SANS}`;
     ctx.fillStyle = MUTED;
