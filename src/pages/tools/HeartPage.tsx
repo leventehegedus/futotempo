@@ -106,15 +106,17 @@ export default function HeartPage() {
             {zones.map((z) => (
               <li
                 key={z.index}
-                className="grid grid-cols-[2.25rem_1fr_auto] items-baseline gap-4 border-b border-border py-4"
+                className="grid grid-cols-[1fr_auto] items-center gap-x-4 border-b border-border py-4"
               >
-                <span className="font-mono text-sm text-muted">
-                  {String(z.index).padStart(2, '0')}
-                </span>
-                <span>
-                  <span className="block font-serif text-2xl md:text-3xl">{t.zone(z.index)}</span>
-                  <span className="block text-sm text-muted">
-                    {z.lowPct}–{z.highPct}%
+                <span className="flex flex-col gap-1">
+                  <span className="text-sm text-muted">
+                    {t.zone(z.index)} · {z.lowPct}–{z.highPct}%
+                  </span>
+                  <span className="font-serif text-2xl md:text-3xl">
+                    {t.zoneInfo[z.index - 1]?.name}
+                  </span>
+                  <span className="text-[15px] leading-relaxed">
+                    {t.zoneInfo[z.index - 1]?.goal}
                   </span>
                 </span>
                 <span className="font-serif text-3xl whitespace-nowrap tabular-nums md:text-4xl">
