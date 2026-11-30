@@ -46,7 +46,7 @@ const zonesSchema = z
 
 const paceSchema = z.object({
   tool: z.literal('tempo'),
-  calc: z.enum(['time', 'pace', 'distance']),
+  calc: z.optional(z.enum(['time', 'pace', 'distance'])),
   km: z.optional(positive),
   t: z.optional(positive),
   p: z.optional(positive),
@@ -63,7 +63,8 @@ export function parseUrlState(search: string): UrlState | null | 'invalid' {
   if (params.tool === 'tempo') {
     const r = paceSchema.safeParse(params);
     if (!r.success) return 'invalid';
-    const { calc, km, t, p, split, partial, n } = r.data;
+    const { km, t, p, split, partial, n } = r.data;
+    const calc = r.data.calc ?? 'time';
     const given = {
       ...(km !== undefined && calc !== 'distance' ? { distanceKm: km } : {}),
       ...(t !== undefined && calc !== 'time' ? { timeSec: t } : {}),

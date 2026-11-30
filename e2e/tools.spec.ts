@@ -1,0 +1,49 @@
+import { expect, test } from '@playwright/test';
+
+test('header menu reaches every tool, and each tool page loads directly', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Eszközök' }).click();
+  await page.getByRole('menuitem', { name: 'Pulzuszónák' }).click();
+  await expect(page).toHaveURL(/\/pulzus$/);
+  for (const [path, heading] of [
+    ['/idojaras', 'Meleg van?'],
+    ['/vo2max', 'Három becslés'],
+    ['/kaloria', 'Mennyi energiát'],
+  ] as const) {
+    await page.goto(path);
+    await expect(page.getByRole('heading', { level: 1 })).toContainText(heading);
+  }
+});
+
+test('heart rate zones: Karvonen zone 2 for age 35, resting 55', async ({ page }) => {
+  await page.goto('/pulzus');
+  await page.getByRole('textbox', { name: 'Életkor (év)' }).fill('35');
+  await page.locator('label', { hasText: 'Karvonen' }).click();
+  await page.getByRole('textbox', { name: /Nyugalmi pulzus/ }).fill('55');
+  await expect(page.locator('main')).toContainText('184');
+  await expect(page.locator('li', { hasText: '2. zóna' })).toContainText('132–145');
+  expect(page.url()).not.toContain('?');
+  expect(await page.evaluate(() => Object.keys(localStorage))).toEqual([]);
+});
+
+test('weather: 25 °C and 60 % gives a 2–3 % slowdown range', async ({ page }) => {
+  await page.goto('/idojaras');
+  await page.getByRole('textbox', { name: 'Hőmérséklet (°C)' }).fill('25');
+  await page.getByRole('textbox', { name: 'Relatív páratartalom (%)' }).fill('60');
+  await page.getByRole('textbox', { name: 'Tervezett tempó (/km)' }).fill('5:00');
+  await expect(page.locator('main')).toContainText('16,7');
+  await expect(page.locator('main')).toContainText('2–3');
+  await expect(page.locator('main')).toContainText('5:06–5:09');
+});
+
+test('calories: Keytel man 150 bpm, 70 kg, 35 y, 60 min', async ({ page }) => {
+  await page.goto('/kaloria');
+  await page.locator('label', { hasText: 'Pulzus alapján' }).click();
+  await page.getByRole('textbox', { name: 'Testsúly (kg)' }).fill('70');
+  await page.getByRole('textbox', { name: 'Életkor (év)' }).fill('35');
+  await page.getByRole('textbox', { name: 'Átlagpulzus' }).fill('150');
+  await page.getByRole('textbox', { name: 'Időtartam' }).fill('1:00:00');
+  await expect(page.locator('main')).toContainText('798');
+  await expect(page.locator('main')).toContainText('868');
+  await expect(page.locator('main')).toContainText('14,46');
+});

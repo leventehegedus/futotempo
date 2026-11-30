@@ -28,7 +28,10 @@ function initialState() {
   const invalidLink = fromUrl === 'invalid';
   const url = invalidLink ? null : fromUrl;
   const zones = url?.tool === 'zones' ? url : invalidLink ? null : loadStored('zones');
-  const pace = url?.tool === 'pace' ? url : invalidLink ? null : loadStored('pace');
+  // A bare "?tool=tempo" (menu link) opens the tab with the remembered inputs.
+  const bareTool = url?.tool === 'pace' && Object.keys(url.given).length === 0;
+  const pace =
+    url?.tool === 'pace' && !bareTool ? url : invalidLink ? null : (loadStored('pace') ?? url);
   const tool: Tool = url?.tool ?? 'zones';
   const n = url?.n ?? (tool === 'zones' ? zones?.n : pace?.n) ?? RIEGEL.default;
   return {
