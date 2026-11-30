@@ -42,6 +42,16 @@ Decisions made while building, with reasons. Items marked **Open** need the owne
 - **Tool switch** uses Radix Tabs; both forms stay mounted (hidden) so switching keeps entered values.
 - **shadcn CLI quirk**: every `shadcn add` re-adds a stray `cn` npm package and imports from it; remove the package and point imports to `@/lib/utils` after each add.
 
+## Sharing and remembered inputs
+
+- **URL keys**: zones tool `?d=<metres>&t=<seconds>`; pace tool `?tool=tempo&calc=<time|pace|distance>&km=&t=&p=&split=&partial=`; `n` only when it is not the default 1.06. Only given inputs and settings; a value sent for the calculated field is ignored. Parsed with Zod in `src/state/url.ts`.
+- **A zones link whose result is outside the app limits counts as broken**: the empty form opens with a message, the same as for malformed parameters.
+- **The URL follows the open tool** via `history.replaceState`, so the address bar is always the share link. No history entries are added while typing.
+- **Remembered inputs** reuse the URL format in `localStorage` (`tempozona:zones`, `tempozona:pace`), so they go through the same validation when read. Saved only after a change, so opening a broken link never wipes them. "Törlés" removes that tool's entry.
+- **Share bar**: "Link másolása" always; "Megosztás" (Web Share API) only where the browser supports it; status is announced politely. Inline status text instead of the Sonner toast keeps one dependency out.
+- **Result card**: drawn on a 1080×1350 canvas (`src/components/share/renderCard.ts`, loaded on demand), waits for every font face with an ő/ű sample first. Shows the input, score, all five zone paces, four predictions, the word "becslés", the disclaimer and the site address (`location.host`). Verified in desktop Chromium (Playwright); **iOS Safari and Android Chrome are untested**.
+- **Playwright smoke tests** (`e2e/`) run against the production build (`vite preview`) and in CI.
+
 ## Content
 
 - **Zone explanations in `src/content/hu.ts` are a draft awaiting the owner's review as a coach.**

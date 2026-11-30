@@ -177,6 +177,27 @@ export const hu = {
     open: 'Megnyitás új lapon',
     notAffiliated: 'Ez az oldal nem áll kapcsolatban vele, és nem küld neki adatot.',
   },
+  share: {
+    heading: 'Megosztás',
+    copy: 'Link másolása',
+    share: 'Megosztás',
+    copied: 'A link a vágólapon van.',
+    copyFailed: 'Nem sikerült másolni. Jelöld ki és másold ki a böngésző címsorából.',
+    download: 'Kártya letöltése (PNG)',
+    downloading: 'Kártya készül…',
+    downloaded: 'A kártya letöltése elindult.',
+    downloadFailed: 'Nem sikerült elkészíteni a képet.',
+    note: 'A link csak a beírt értékeket tartalmazza, személyes adatot nem.',
+    invalidLink:
+      'A megnyitott link hibás vagy hiányos, ezért üres űrlappal kezdünk. Add meg újra az adatokat.',
+    shareTitle: 'Edzéstempóim',
+  },
+  card: {
+    title: 'Edzéstempóim',
+    basedOn: (race: string) => `${race} versenyeredmény alapján`,
+    estimate: 'becslés',
+    predictions: 'Várható idők',
+  },
   notFound: {
     title: 'Ez az oldal nem létezik.',
     back: 'Vissza a kalkulátorhoz',

@@ -4,7 +4,9 @@ import {
   computePaceTool,
   editField,
   formatCalculated,
+  givenFromPaceState,
   invalidFields,
+  paceStateFromGiven,
   setSolve,
 } from './state';
 
@@ -40,5 +42,14 @@ describe('pace tool state', () => {
     s = editField(s, 'pace', '5:75');
     expect(invalidFields(s)).toEqual(['distance', 'pace']);
     expect(computePaceTool(s)).toBeNull();
+  });
+});
+
+describe('pace tool sharing', () => {
+  it('round-trips given values', () => {
+    const s = paceStateFromGiven('time', { distanceKm: 21.0975, paceSec: 300 });
+    expect(s.values).toEqual({ distance: '21,0975', time: '', pace: '5:00' });
+    expect(givenFromPaceState(s)).toEqual({ distanceKm: 21.0975, paceSec: 300 });
+    expect(formatCalculated('time', computePaceTool(s)!)).toBe('1:45:29');
   });
 });
