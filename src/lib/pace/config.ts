@@ -8,10 +8,10 @@ export const ZONE_CONFIG = {
   easy: { fastFraction: 0.7, slowFraction: 0.62 },
   /** Marathon: predicted marathon race pace. */
   marathon: { raceDistance: 42195 },
-  /** Threshold: velocity at this fraction of the score. */
-  threshold: { fraction: 0.88 },
-  /** Interval: velocity at this fraction of the score. */
-  interval: { fraction: 0.975 },
+  /** Threshold range as fractions of the score: fast end, slow end. */
+  threshold: { fastFraction: 0.88, slowFraction: 0.83 },
+  /** Interval range as fractions of the score: fast end, slow end. */
+  interval: { fastFraction: 1.0, slowFraction: 0.95 },
   /** Repetition: predicted 1500 m race pace. */
   repetition: { raceDistance: 1500 },
 } as const;

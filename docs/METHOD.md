@@ -24,17 +24,21 @@ Implementation: `src/lib/pace/formulas.ts`.
 
 ## 2. Training zones (our choice)
 
-**The two equations above are published. The zone points below are our own choice**, single values inside intensity ranges commonly published for this kind of training system (easy about 59–74 %, threshold about 83–88 %, interval about 95–100 %, repetition above 100 %). They are not taken from any book or calculator.
+**The two equations above are published. The zone ranges below are our own choice**, inside intensity ranges commonly published for this kind of training system (easy about 59–74 %, threshold about 83–88 %, interval about 95–100 %, repetition above 100 %). They are not taken from any book or calculator.
 
-| Zone       | Rule                                                                    |
-| ---------- | ----------------------------------------------------------------------- |
-| Easy       | from `velocityAt(0.70·S)` (fast end) to `velocityAt(0.62·S)` (slow end) |
-| Marathon   | predicted marathon race pace: `predictTime(S, 42195) / 42.195`          |
-| Threshold  | `velocityAt(0.88·S)`                                                    |
-| Interval   | `velocityAt(0.975·S)`                                                   |
-| Repetition | predicted 1500 m race pace: `predictTime(S, 1500) / 1.5`                |
+Every zone is shown as a pace range.
 
-The same rules apply at every level. Tests check that paces get faster from easy to repetition, and that a higher score never gives a slower pace, for every score from 20.0 to 85.0 in steps of 0.1. Split times (threshold, interval, repetition) are derived from the unrounded pace.
+| Zone       | Fast end                                                                             | Slow end              |
+| ---------- | ------------------------------------------------------------------------------------ | --------------------- |
+| Easy       | `velocityAt(0.70·S)`                                                                 | `velocityAt(0.62·S)`  |
+| Marathon   | faster of: `predictTime(S, 42195) / 42.195` and the Riegel marathon pace (section 6) | the slower of the two |
+| Threshold  | `velocityAt(0.88·S)`                                                                 | `velocityAt(0.83·S)`  |
+| Interval   | `velocityAt(1.00·S)`                                                                 | `velocityAt(0.95·S)`  |
+| Repetition | faster of: `predictTime(S, 1500) / 1.5` and the Riegel 1500 m pace (section 6)       | the slower of the two |
+
+Marathon and repetition show two independent race-pace estimates as the two ends; they are never averaged. The Riegel end uses the same exponent as the predictions table.
+
+The same rules apply at every level. Tests check, for the score-based ranges, that range midpoints get faster from easy to repetition, and that a higher score never gives a slower pace, for every score from 20.0 to 85.0 in steps of 0.1. Neighbouring ranges can touch: below a score of about 22 the interval fast end reaches the score-based repetition pace, above about 69.5 the threshold slow end reaches the score-based marathon pace. Example distance times (three per zone) are pace × distance from the unrounded range ends.
 
 Constants: `src/lib/pace/config.ts` (`ZONE_CONFIG`).
 
@@ -70,7 +74,7 @@ halfway time    = time / 2
 
 `T2 = T1 × (D2 / D1)^n` (P. S. Riegel, "Athletic records and human endurance", _American Scientist_ 69, 1981). Exponent `n` defaults to 1.06 and is adjustable from 1.01 to 1.15 (our limits). A higher `n` is more cautious for longer distances. Flagged as less reliable when the known or predicted time is under about 4 minutes or over about 4 hours.
 
-Shown next to the score-based predictions in both tools. The two methods are never averaged or merged.
+Shown next to the score-based predictions in both tools, and as one end of the marathon and repetition zone ranges. The two methods are never averaged or merged.
 
 ## 7. McMillan
 

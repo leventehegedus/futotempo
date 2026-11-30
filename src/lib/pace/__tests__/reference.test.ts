@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { parseDuration } from '../format';
 import { score } from '../formulas';
-import { computeZones, predictRaces, type ZoneId } from '../zones';
+import { predictRaces, scoreZones, type Zone, type ZoneId } from '../zones';
 import { REFERENCE_CASES } from './fixtures/reference';
 
 function sec(text: string): number {
@@ -16,10 +16,7 @@ function within1s(actual: number, expected: string) {
 
 describe.each(REFERENCE_CASES)('reference: $label', (c) => {
   const s = score(c.metres, sec(c.time) / 60);
-  const zones = Object.fromEntries(computeZones(s).map((z) => [z.id, z])) as Record<
-    ZoneId,
-    ReturnType<typeof computeZones>[number]
-  >;
+  const zones = Object.fromEntries(scoreZones(s).map((z) => [z.id, z])) as Record<ZoneId, Zone>;
 
   it('score matches at 1 decimal', () => {
     expect(s.toFixed(1)).toBe(c.score);
@@ -30,7 +27,9 @@ describe.each(REFERENCE_CASES)('reference: $label', (c) => {
     within1s(zones.easy.paceSlow, c.easy[1]);
     within1s(zones.marathon.paceFast, c.marathon);
     within1s(zones.threshold.paceFast, c.threshold);
-    within1s(zones.interval.paceFast, c.interval);
+    // The interval zone is now a 95-100 % range; the fixture's single point (97.5 %) lies inside it.
+    expect(sec(c.interval)).toBeGreaterThanOrEqual(Math.round(zones.interval.paceFast));
+    expect(sec(c.interval)).toBeLessThanOrEqual(Math.round(zones.interval.paceSlow));
     within1s(zones.repetition.paceFast, c.repetition);
   });
 

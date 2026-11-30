@@ -22,6 +22,7 @@ const CARD_PREDICTIONS = ['5k', '10k', 'half', 'marathon'];
 export function cardModel(
   race: { metres: number; seconds: number },
   score: number,
+  n: number,
   disclaimer: string,
   site: string,
 ): CardModel {
@@ -32,7 +33,7 @@ export function cardModel(
     estimate: hu.card.estimate,
     scoreLabel: hu.results.scoreLabel,
     score: formatScore(score),
-    zones: computeZones(score).map((z, i) => ({
+    zones: computeZones(score, race, n).map((z, i) => ({
       index: String(i + 1).padStart(2, '0'),
       name: zoneCopy[z.id].name,
       pace:

@@ -12,10 +12,10 @@ test('zones: enter a result, see paces, open the shared link, download the card'
   await expect(page.getByText('49,8', { exact: true })).toBeVisible();
   for (const [zone, pace] of [
     ['Könnyű', '5:08–5:39'],
-    ['Maraton', '4:32'],
-    ['Küszöb', '4:16'],
-    ['Intervall', '3:56'],
-    ['Ismétlő', '3:37'],
+    ['Maraton', '4:32–4:33'],
+    ['Küszöb', '4:16–4:28'],
+    ['Intervall', '3:51–4:01'],
+    ['Ismétlő', '3:37–3:43'],
   ] as const) {
     const card = page.getByRole('article', { name: zone });
     await expect(card).toBeVisible();

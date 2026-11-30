@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { PREDICTION_DISTANCES, SCORE_LIMITS } from '../config';
 import { oxygenCost, predictTime, score, velocityAt } from '../formulas';
-import { computeZones, predictRaces } from '../zones';
+import { riegel } from '../riegel';
+import { computeZones, predictRaces, scoreZones } from '../zones';
 
 const scores: number[] = [];
 for (let i = SCORE_LIMITS.min * 10; i <= SCORE_LIMITS.max * 10; i++) scores.push(i / 10);
@@ -23,25 +24,17 @@ describe('formulas', () => {
 });
 
 describe('zones', () => {
-  it('get steadily faster from easy to repetition, for every score 20.0-85.0', () => {
+  it('get steadily faster from easy to repetition (range midpoints), for every score 20.0-85.0', () => {
     for (const s of scores) {
-      const [easy, marathon, threshold, interval, repetition] = computeZones(s);
-      const order = [
-        easy!.paceSlow,
-        easy!.paceFast,
-        marathon!.paceFast,
-        threshold!.paceFast,
-        interval!.paceFast,
-        repetition!.paceFast,
-      ];
-      for (let i = 1; i < order.length; i++) expect(order[i]!).toBeLessThan(order[i - 1]!);
+      const mids = scoreZones(s).map((z) => (z.paceFast + z.paceSlow) / 2);
+      for (let i = 1; i < mids.length; i++) expect(mids[i]!).toBeLessThan(mids[i - 1]!);
     }
   });
 
   it('a higher score never gives a slower pace or prediction', () => {
     for (let i = 1; i < scores.length; i++) {
-      const prev = computeZones(scores[i - 1]!);
-      const next = computeZones(scores[i]!);
+      const prev = scoreZones(scores[i - 1]!);
+      const next = scoreZones(scores[i]!);
       next.forEach((z, j) => {
         expect(z.paceFast).toBeLessThan(prev[j]!.paceFast);
         expect(z.paceSlow).toBeLessThan(prev[j]!.paceSlow);
@@ -52,15 +45,31 @@ describe('zones', () => {
   });
 
   it('every zone has three example distances; easy gives a time range', () => {
-    const zones = computeZones(49.8);
+    const zones = scoreZones(49.8);
     zones.forEach((z) => expect(z.splits).toHaveLength(3));
     const easy = zones[0]!.splits[0]!;
     expect(easy.seconds).toBeCloseTo((zones[0]!.paceFast * easy.metres) / 1000, 12);
     expect(easy.secondsSlow).toBeCloseTo((zones[0]!.paceSlow * easy.metres) / 1000, 12);
   });
 
+  it('marathon and repetition span the score-based and the Riegel race pace', () => {
+    const race = { metres: 5000, seconds: 1200 };
+    const s = 49.8;
+    const zones = computeZones(s, race, 1.06);
+    const base = scoreZones(s);
+    for (const [i, d] of [
+      [1, 42195],
+      [4, 1500],
+    ] as const) {
+      const r = (riegel(5000, 1200, d, 1.06) * 1000) / d;
+      expect(zones[i]!.paceFast).toBe(Math.min(base[i]!.paceFast, r));
+      expect(zones[i]!.paceSlow).toBe(Math.max(base[i]!.paceFast, r));
+    }
+    [0, 2, 3].forEach((i) => expect(zones[i]).toEqual(base[i]));
+  });
+
   it('splits derive from the unrounded pace', () => {
-    const interval = computeZones(49.8)[3]!;
+    const interval = scoreZones(49.8)[3]!;
     const k = interval.splits.find((x) => x.metres === 1000)!;
     expect(k.seconds).toBe(interval.paceFast);
     expect(interval.splits.find((x) => x.metres === 400)!.seconds).toBeCloseTo(
