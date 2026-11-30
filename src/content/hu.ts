@@ -76,7 +76,7 @@ export const hu = {
     perKm: '/km',
     zonesHeading: 'Öt edzészóna',
     zonesIntro:
-      'Lassútól a gyorsig. Mind az öt egyformán fontos: a jó edzéshét több zónát is használ. Minden tempó sáv: a maraton- és az ismétlőtempó két vége két becslés (edzettségi pontszám és Riegel-képlet), a többi zóna az intenzitássáv két szélét mutatja.',
+      'Lassútól a gyorsig. Mind az öt egyformán fontos: a jó edzéshét több zónát is használ. Minden tempó sáv: a maraton- és a gyorsasági tempó két vége két becslés (edzettségi pontszám és Riegel-képlet), a többi zóna az intenzitássáv két szélét mutatja.',
     effortNote:
       'A tempók iránymutatások. Melegben, szélben, emelkedőn vagy fáradtan az érzésre hallgass, ne a számra: ilyenkor a lassabb futás a helyes.',
     splits: 'Idő példatávokon',
@@ -217,7 +217,7 @@ export const hu = {
       },
       {
         title: 'Az öt zóna a mi választásunk',
-        body: 'Az egyenletek publikáltak, a zónák pontos helye viszont a mi döntésünk: az ilyen edzésrendszerekben szokásos intenzitástartományokon belül választottunk egy-egy értéket. A maratoni tempó a becsült maratoni versenytempó, az ismétlő tempó a becsült 1500 m-es versenytempó.',
+        body: 'Az egyenletek publikáltak, a zónák pontos helye viszont a mi döntésünk: az ilyen edzésrendszerekben szokásos intenzitástartományokon belül választottunk sávokat. A maratoni tempó a becsült maratoni, a gyorsasági tempó a becsült 1500 m-es versenytempó; mindkettőnél a sáv két vége az edzettségi pontszám és a Riegel-képlet becslése.',
       },
       {
         title: 'Várható idők',
@@ -304,13 +304,13 @@ export const zoneCopy: Record<ZoneId, ZoneCopy> = {
       'Bemelegítés után 5 × 800 m intervalltempóban, köztük 2–3 perc kocogással, majd levezetés. Kezdetnek 3–4 ismétlés is elég; a mennyiség a mostani terhelésedtől függ.',
   },
   repetition: {
-    name: 'Ismétlő',
+    name: 'Gyorsasági',
     purpose:
       'Rövid, gyors szakaszok a sebességedért és a futótechnikádért. Megtanulsz nagy tempónál is lazán és gazdaságosan futni. Nagyjából az 1500 m-es versenytempód.',
     feel: 'Gyors és dinamikus, de nem görcsös. A szakaszok rövidek, ezért a légzésed még nem szalad el teljesen. Laza váll, gyors láb: a tempó a lazaságból jöjjön, ne az erőlködésből.',
     commonMistake:
       'Kevés pihenő. Itt a minőség a cél, ezért a következő szakaszt csak akkor kezdd, ha újra frissnek érzed magad. Ha a szakaszok egyre lassabbak, hosszabb pihenő kell.',
     exampleWorkout:
-      'Bemelegítés után 6 × 200 m ismétlőtempóban, köztük 200 m nyugodt kocogással vagy sétával. A szakaszok száma a felkészültségedtől függ, kezdd kevesebbel.',
+      'Bemelegítés után 6 × 200 m gyorsasági tempóban, köztük 200 m nyugodt kocogással vagy sétával. A szakaszok száma a felkészültségedtől függ, kezdd kevesebbel.',
   },
 };

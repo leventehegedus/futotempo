@@ -18,6 +18,7 @@ Decisions made while building, with reasons. Items marked **Open** need the owne
 - **Fixtures match exactly**: all section 4 reference values reproduce with 0 s difference after display rounding.
 
 - **Zone constants approved as proposed** at the review checkpoint (2026-11-30): easy 0.62–0.70, threshold 0.88, interval 0.975, marathon and repetition as predicted race paces. Noted for the owner: interval and repetition paces sit within about 10 s/km of each other below a score of about 23.
+- **Zone 5 is shown as "Gyorsasági"** (owner choice, 2026-11-30); code id stays `repetition`. Not "VO2max": the 95–100 % interval zone is the VO2max zone, and zone 5 (1500 m race pace) is faster. Not "Max": the copy asks for relaxed, not all-out running.
 - **Every zone is a range** (owner request, 2026-11-30): threshold 0.83–0.88 and interval 0.95–1.00 (the documented intensity bands); marathon and repetition span the score-based and the Riegel race pace. The reference fixtures keep their single interval point (0.975), which now lies inside the range; the reference test checks that instead of an exact match. Fixtures were not edited.
 
 ## UI

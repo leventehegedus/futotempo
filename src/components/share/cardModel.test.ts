@@ -13,7 +13,7 @@ describe('cardModel', () => {
       'Maraton',
       'Küszöb',
       'Intervall',
-      'Ismétlő',
+      'Gyorsasági',
     ]);
     expect(m.zones[0]!.pace).toBe('5:08–5:39');
     expect(m.zones[0]!.index).toBe('1-es zóna');
