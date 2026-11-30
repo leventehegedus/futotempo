@@ -1,7 +1,7 @@
-import { useEffect, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { CoachBlock } from '@/components/coach/CoachBlock';
 import { Button } from '@/components/ui/button';
-import { DISCLAIMER } from '@/content/hu';
+import { DISCLAIMER, hu } from '@/content/hu';
 import { common } from '@/content/tools';
 
 interface Props {
@@ -9,8 +9,9 @@ interface Props {
   titleLine1: string;
   titleLine2: string;
   lead: string;
-  form: ReactNode;
-  onClear: () => void;
+  /** Hero form. Without it the page has no hero card and no "Számold ki" step. */
+  form?: ReactNode;
+  onClear?: () => void;
   children?: ReactNode;
   help: readonly string[];
   /** Short summary announced to screen readers when it changes. */
@@ -20,6 +21,9 @@ interface Props {
 
 /** Shared layout for the release 2 tool pages: hero with form, results, help, sources, coach. */
 export function ToolPage(p: Props) {
+  // Results stay hidden until the first "Számold ki"; after that they follow the inputs.
+  const [shown, setShown] = useState(false);
+  const resultsRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const previous = document.title;
     document.title = p.title;
@@ -41,22 +45,47 @@ export function ToolPage(p: Props) {
             <p className="max-w-xl text-base leading-relaxed md:text-lg">{p.lead}</p>
             <p className="max-w-xl text-sm text-muted">{common.notStored}</p>
           </div>
-          <div className="flex flex-col gap-5 rounded-[var(--radius-block)] bg-card p-5 sm:p-7 lg:col-span-5">
-            {p.form}
-            <div>
-              <Button type="button" variant="ghost" size="sm" onClick={p.onClear}>
-                {common.clear}
-              </Button>
-            </div>
-          </div>
+          {p.form && (
+            <form
+              noValidate
+              onSubmit={(e) => {
+                e.preventDefault();
+                setShown(true);
+                requestAnimationFrame(() => resultsRef.current?.scrollIntoView({ block: 'start' }));
+              }}
+              className="flex flex-col gap-5 rounded-[var(--radius-block)] bg-card p-5 sm:p-7 lg:col-span-5"
+            >
+              {p.form}
+              <div className="flex flex-wrap items-center gap-3">
+                <Button type="submit" className="grow sm:grow-0">
+                  {hu.form.submit}
+                </Button>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => {
+                    setShown(false);
+                    p.onClear?.();
+                  }}
+                >
+                  {common.clear}
+                </Button>
+              </div>
+            </form>
+          )}
         </div>
       </section>
 
       <div className="container-page flex flex-col gap-16 pb-20 md:gap-24 md:pb-32">
         <div aria-live="polite" className="sr-only">
-          {p.announce}
+          {(shown || !p.form) && p.announce}
         </div>
-        {p.children}
+        {(shown || !p.form) && (
+          <div ref={resultsRef} className="flex scroll-mt-6 flex-col gap-16 md:gap-24">
+            {p.children}
+          </div>
+        )}
         <p className="font-medium">{DISCLAIMER}</p>
         <section aria-labelledby="tool-help" className="grid gap-10 lg:grid-cols-12">
           <h2 id="tool-help" className="h2-display lg:col-span-4">

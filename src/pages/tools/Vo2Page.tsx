@@ -3,6 +3,8 @@ import { RaceForm } from '@/components/calculator/RaceForm';
 import { EMPTY_FORM, type Race } from '@/components/calculator/schema';
 import { Field } from '@/components/tools/Field';
 import { ToolPage } from '@/components/tools/ToolPage';
+import { Button } from '@/components/ui/button';
+import { hu } from '@/content/hu';
 import { common, vo2Copy as t } from '@/content/tools';
 import { assessResult, formatScore } from '@/lib/pace';
 import { parseNumber } from '@/lib/parse';
@@ -16,8 +18,6 @@ const fmt = (v: number) => v.toFixed(1).replace('.', ',');
 export default function Vo2Page() {
   const [v, setV] = useState(EMPTY);
   const [race, setRace] = useState<Race | null>(null);
-  // Remount the race form on "Törlés" so its own fields clear too.
-  const [raceKey, setRaceKey] = useState(0);
   const set = (patch: Partial<typeof EMPTY>) => setV((s) => ({ ...s, ...patch }));
 
   const metres = parseNumber(v.cooper);
@@ -42,17 +42,11 @@ export default function Vo2Page() {
       lead={t.lead}
       help={t.help}
       sources={t.sources}
-      onClear={() => {
-        setV(EMPTY);
-        setRace(null);
-        setRaceKey((k) => k + 1);
-      }}
-      form={<p className="text-[15px] leading-relaxed">{t.separate}</p>}
     >
-      <div className="grid gap-3 lg:grid-cols-3">
+      <div className="grid gap-3 lg:grid-flow-col lg:grid-cols-3 lg:grid-rows-[auto_1fr_auto_auto]">
         <MethodCard
-          index="01"
           heading={t.cooper.heading}
+          onClear={() => set({ cooper: '' })}
           intro={t.cooper.intro}
           limits={[t.cooper.limits]}
           result={cooper}
@@ -67,8 +61,8 @@ export default function Vo2Page() {
         </MethodCard>
 
         <MethodCard
-          index="02"
           heading={t.uth.heading}
+          onClear={() => set({ max: '', rest: '' })}
           intro={t.uth.intro}
           limits={[t.uth.limits, t.uth.safety]}
           result={uth}
@@ -90,7 +84,6 @@ export default function Vo2Page() {
         </MethodCard>
 
         <MethodCard
-          index="03"
           heading={t.race.heading}
           intro={t.race.intro}
           limits={[t.race.limits]}
@@ -98,44 +91,73 @@ export default function Vo2Page() {
           resultLabel={t.race.label}
           formatResult={formatScore}
         >
-          <RaceForm
-            key={raceKey}
-            initial={EMPTY_FORM}
-            onResult={setRace}
-            onClear={() => setRace(null)}
-          />
+          <RaceForm initial={EMPTY_FORM} onResult={setRace} onClear={() => setRace(null)} />
         </MethodCard>
       </div>
     </ToolPage>
   );
 }
 
+/**
+ * One method. Rows (header, inputs, result, limits) share the parent grid on wide screens,
+ * so the three cards line up. With onClear the card has its own "Számold ki" form;
+ * without it the children bring their own (the race form).
+ */
 function MethodCard(p: {
-  index: string;
   heading: string;
   intro: string;
   limits: string[];
   result: number | null;
   resultLabel?: string;
   formatResult?: (v: number) => string;
+  onClear?: () => void;
   children: ReactNode;
 }) {
+  const [shown, setShown] = useState(!p.onClear);
   return (
     <section
       aria-label={p.heading}
-      className="flex flex-col gap-5 rounded-[var(--radius-block)] bg-card p-6 md:p-7"
+      className="flex flex-col gap-5 rounded-[var(--radius-block)] bg-card p-6 md:p-7 lg:row-span-4 lg:grid lg:grid-rows-subgrid"
     >
       <header className="flex flex-col gap-2">
-        <span className="font-mono text-sm text-muted">{p.index}</span>
         <h2 className="text-3xl">{p.heading}</h2>
         <p className="text-[15px] leading-relaxed">{p.intro}</p>
       </header>
-      {p.children}
+      {p.onClear ? (
+        <form
+          noValidate
+          onSubmit={(e) => {
+            e.preventDefault();
+            setShown(true);
+          }}
+          className="flex flex-col gap-5"
+        >
+          {p.children}
+          <div className="flex flex-wrap items-center gap-3">
+            <Button type="submit" className="grow sm:grow-0">
+              {hu.form.submit}
+            </Button>
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              onClick={() => {
+                setShown(false);
+                p.onClear?.();
+              }}
+            >
+              {common.clear}
+            </Button>
+          </div>
+        </form>
+      ) : (
+        <div>{p.children}</div>
+      )}
       <div
         aria-live="polite"
         className="flex min-h-24 flex-col justify-end gap-1 border-t border-ink/30 pt-4"
       >
-        {p.result !== null && (
+        {shown && p.result !== null && (
           <>
             {p.resultLabel && <span className="text-sm font-medium">{p.resultLabel}</span>}
             <span className="font-serif text-6xl leading-none tracking-[-0.02em] tabular-nums">

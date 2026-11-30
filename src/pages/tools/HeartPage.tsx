@@ -40,7 +40,7 @@ export default function HeartPage() {
         zones ? `${t.resultsHeading}: ${zones.map((z) => `${z.low}–${z.high}`).join(', ')}` : ''
       }
       form={
-        <form onSubmit={(e) => e.preventDefault()} noValidate className="flex flex-col gap-5">
+        <div className="flex flex-col gap-5">
           <Segmented
             legend={t.method}
             options={[
@@ -82,7 +82,7 @@ export default function HeartPage() {
             hint={t.measuredMaxHint}
             error={errors.includes('max') ? t.errors.max : null}
           />
-        </form>
+        </div>
       }
     >
       {resolved?.ok && zones && (

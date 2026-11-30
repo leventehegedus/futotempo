@@ -52,6 +52,7 @@ export function HomePage() {
   const [race, setRace] = useState<Race | null>(init.race);
   const [announcement, setAnnouncement] = useState('');
   const headingRef = useRef<HTMLHeadingElement>(null);
+  const paceResultsRef = useRef<HTMLDivElement>(null);
 
   const [paceState, setPaceState] = useState(() =>
     init.pace ? paceStateFromGiven(init.pace.solve, init.pace.given) : INITIAL_PACE_TOOL,
@@ -142,6 +143,7 @@ export function HomePage() {
                 state={paceState}
                 result={paceResult}
                 onChange={setPaceState}
+                onSubmit={() => paceResultsRef.current?.scrollIntoView({ block: 'start' })}
                 onClear={() => {
                   setPaceState(INITIAL_PACE_TOOL);
                   setSplitKm(1);
@@ -169,17 +171,19 @@ export function HomePage() {
           />
         )}
         {tool === 'pace' && (
-          <Suspense fallback={null}>
-            <PaceToolSection
-              result={paceResult}
-              splitKm={splitKm}
-              showPartial={showPartial}
-              n={n}
-              onSplitKm={setSplitKm}
-              onShowPartial={setShowPartial}
-              onNChange={setN}
-            />
-          </Suspense>
+          <div ref={paceResultsRef} className="flex scroll-mt-6 flex-col gap-16 md:gap-24">
+            <Suspense fallback={null}>
+              <PaceToolSection
+                result={paceResult}
+                splitKm={splitKm}
+                showPartial={showPartial}
+                n={n}
+                onSplitKm={setSplitKm}
+                onShowPartial={setShowPartial}
+                onNChange={setN}
+              />
+            </Suspense>
+          </div>
         )}
       </div>
 
