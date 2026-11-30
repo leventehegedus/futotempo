@@ -86,12 +86,17 @@ export default function Vo2Page() {
         <MethodCard
           heading={t.race.heading}
           intro={t.race.intro}
-          limits={[t.race.limits]}
+          limits={[t.race.limits, hu.form.advice]}
           result={raceScore ?? null}
           resultLabel={t.race.label}
           formatResult={formatScore}
         >
-          <RaceForm initial={EMPTY_FORM} onResult={setRace} onClear={() => setRace(null)} />
+          <RaceForm
+            advice={false}
+            initial={EMPTY_FORM}
+            onResult={setRace}
+            onClear={() => setRace(null)}
+          />
         </MethodCard>
       </div>
     </ToolPage>
@@ -130,10 +135,10 @@ function MethodCard(p: {
             e.preventDefault();
             setShown(true);
           }}
-          className="flex flex-col gap-5"
+          className="flex h-full flex-col gap-5"
         >
           {p.children}
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="mt-auto flex flex-wrap items-center gap-3">
             <Button type="submit" className="grow sm:grow-0">
               {hu.form.submit}
             </Button>
@@ -151,7 +156,7 @@ function MethodCard(p: {
           </div>
         </form>
       ) : (
-        <div>{p.children}</div>
+        <div className="h-full">{p.children}</div>
       )}
       <div
         aria-live="polite"
