@@ -64,12 +64,12 @@ export function PaceToolResults(p: Props) {
               <span aria-hidden="true" className="text-sm font-medium">
                 {hu.paceTool.splitLength}
               </span>
-              <div className="flex gap-1 rounded-full border border-input p-1">
+              <div className="flex gap-1 rounded-none border border-input p-1">
                 {SPLIT_LENGTHS.map((k) => (
                   <label
                     key={k}
                     className={cn(
-                      'cursor-pointer rounded-full px-4 py-1.5 text-sm font-medium has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink',
+                      'cursor-pointer rounded-none px-4 py-1.5 text-sm font-medium has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink',
                       p.splitKm === k ? 'bg-ink text-white' : 'hover:bg-card',
                     )}
                   >
@@ -171,7 +171,7 @@ function Stat({
 }) {
   return (
     <div className="flex flex-col gap-2 rounded-[var(--radius-block)] bg-card p-5 md:p-6">
-      <dt className="text-sm font-medium">{label}</dt>
+      <dt className="label-mono">{label}</dt>
       <dd className="font-display text-3xl leading-tight tracking-[-0.02em] tabular-nums md:text-4xl">
         {children}
         {unit && <span className="ml-1 font-sans text-sm text-muted">{unit}</span>}

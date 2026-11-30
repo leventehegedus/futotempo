@@ -34,7 +34,7 @@ function DropdownMenuItem({
     <DropdownMenuPrimitive.Item
       data-slot="dropdown-menu-item"
       className={cn(
-        'flex cursor-pointer items-center rounded-full px-4 py-2.5 text-[15px] outline-none select-none focus:bg-card data-[highlighted]:bg-card',
+        'flex cursor-pointer items-center rounded-none px-4 py-2.5 text-[15px] outline-none select-none focus:bg-card data-[highlighted]:bg-card',
         className,
       )}
       {...props}

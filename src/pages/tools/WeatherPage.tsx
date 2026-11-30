@@ -154,14 +154,14 @@ export default function WeatherPage() {
               {t.slippery}
             </label>
             <div className="flex flex-col gap-2">
-              <label htmlFor={`${id}-eaqi`} className="text-sm font-medium">
+              <label htmlFor={`${id}-eaqi`} className="label-mono">
                 {t.eaqi}
               </label>
               <select
                 id={`${id}-eaqi`}
                 value={v.eaqi}
                 onChange={(e) => set({ eaqi: e.target.value })}
-                className="h-12 w-full cursor-pointer rounded-full border border-input bg-transparent px-5 text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                className="h-12 w-full cursor-pointer rounded-none border border-input bg-transparent px-5 text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
               >
                 <option value="">{t.eaqiNone}</option>
                 {t.eaqiLevels.map((name, i) => (

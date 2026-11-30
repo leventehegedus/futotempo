@@ -112,7 +112,7 @@ export default function HeartPage() {
                   <span className="text-sm text-muted">
                     {t.zone(z.index)} · {z.lowPct}–{z.highPct}%
                   </span>
-                  <span className="font-display text-xl font-bold tracking-[-0.06em] uppercase md:text-2xl">
+                  <span className="font-display text-2xl font-medium tracking-[-0.04em] md:text-3xl">
                     {t.zoneInfo[z.index - 1]?.name}
                   </span>
                   <span className="text-[15px] leading-relaxed">

@@ -21,10 +21,10 @@ export function ZoneCard({ zone }: { zone: Zone }) {
   const range = zone.paceFast !== zone.paceSlow;
   return (
     <article
-      className="flex flex-col gap-6 rounded-[var(--radius-block)] bg-card p-6 md:p-7"
+      className="plus-corners flex flex-col gap-6 rounded-[var(--radius-block)] bg-card p-6 md:p-7"
       aria-labelledby={`zone-${zone.id}`}
     >
-      <header className="flex flex-wrap items-baseline gap-x-6 gap-y-1 font-display text-2xl font-bold tracking-[-0.06em] uppercase lg:grid lg:grid-cols-4">
+      <header className="flex flex-wrap items-baseline gap-x-6 gap-y-1 font-display text-3xl font-medium tracking-[-0.04em] lg:grid lg:grid-cols-4">
         <h3 id={`zone-${zone.id}`} className="text-[length:inherit]">
           {copy.name}
         </h3>
@@ -48,7 +48,7 @@ export function ZoneCard({ zone }: { zone: Zone }) {
       >
         {zone.splits.map((s) => (
           <div key={s.metres} className="flex flex-col gap-1">
-            <dt className="text-sm font-medium">{distance(s.metres)}</dt>
+            <dt className="label-mono text-muted">{distance(s.metres)}</dt>
             <dd className="font-sans text-[15px] tabular-nums">{time(s)}</dd>
           </div>
         ))}
@@ -57,7 +57,7 @@ export function ZoneCard({ zone }: { zone: Zone }) {
       <dl className="grid gap-x-6 gap-y-4 border-t border-border pt-5 sm:grid-cols-2 lg:grid-cols-4">
         {FIELDS.map((f) => (
           <div key={f} className="flex flex-col gap-1">
-            <dt className="text-sm font-medium">{hu.results.fields[f]}</dt>
+            <dt className="label-mono text-muted">{hu.results.fields[f]}</dt>
             <dd className="text-sm leading-relaxed">{copy[f]}</dd>
           </div>
         ))}

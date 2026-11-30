@@ -22,7 +22,7 @@ export type Tool = UrlState['tool'];
 // The pace tool's results are only needed once that tab is open.
 /** Tab look on the dark hero band. */
 const HERO_TAB =
-  'text-paper hover:bg-paper/10 data-[state=active]:bg-stone data-[state=active]:text-ink';
+  'text-paper hover:bg-paper/10 data-[state=active]:bg-orange data-[state=active]:text-ink';
 
 const PaceToolSection = lazy(() => import('@/components/pace-tool/PaceToolSection'));
 
@@ -110,10 +110,10 @@ export function HomePage() {
       <section id="kalkulator" className="surface-dark scroll-mt-4 bg-ink text-paper">
         <div className="container-page grid items-start gap-8 py-10 md:py-20 lg:grid-cols-12 lg:gap-12">
           <div className="flex flex-col gap-5 lg:col-span-7 lg:pt-6">
-            <h1 className="h1-display text-stone">
+            <h1 className="h1-display text-paper">
               {hu.hero.titleLine1}
               <br />
-              <em className="text-paper">{hu.hero.titleLine2}</em>
+              <em className="text-orange">{hu.hero.titleLine2}</em>
             </h1>
             <p className="max-w-xl text-base leading-relaxed md:text-lg">
               {tool === 'zones' ? hu.tools.leadZones : hu.tools.leadPaceTool}
@@ -135,7 +135,7 @@ export function HomePage() {
               </p>
             )}
           </div>
-          <div className="surface-light rounded-[var(--radius-block)] bg-paper p-5 text-ink sm:p-7 lg:col-span-5">
+          <div className="surface-light plus-corners rounded-[var(--radius-block)] bg-paper p-5 text-ink sm:p-7 lg:col-span-5">
             <TabsContent value="zones" forceMount className="data-[state=inactive]:hidden">
               <RaceForm
                 initial={init.race ? raceToForm(init.race) : EMPTY_FORM}

@@ -1,20 +1,45 @@
+import { Link } from 'react-router';
 import { DISCLAIMER, SITE_NAME, hu } from '@/content/hu';
-import { Marquee } from './Marquee';
+import { toolsMenu } from '@/content/tools';
 
 export function Footer() {
   return (
-    <footer className="surface-dark bg-ink text-paper">
-      <Marquee />
-      <div className="container-page flex flex-col gap-10 py-16 md:py-24">
-        <p className="h1-display font-display font-bold tracking-[-0.06em] text-stone uppercase">
-          {hu.footer.signOffLine1}
-          <br />
-          <span className="text-paper">{hu.footer.signOffLine2}</span>
-        </p>
-        <div className="flex flex-col gap-2 border-t border-paper/25 pt-6 text-sm text-paper/75">
-          <p className="font-medium text-paper">{DISCLAIMER}</p>
-          <p>{hu.footer.independent}</p>
-          <p>
+    <footer className="bg-paper text-ink">
+      <div className="container-page py-10 md:py-16">
+        <div className="flex flex-col gap-12 bg-card p-6 md:p-10">
+          <div className="grid gap-10 md:grid-cols-2">
+            <div className="flex flex-col gap-3 text-sm leading-relaxed">
+              <p className="font-medium">{DISCLAIMER}</p>
+              <p className="text-muted">{hu.footer.independent}</p>
+            </div>
+            <nav aria-label={toolsMenu.label} className="flex flex-col gap-3">
+              <span className="label-mono text-muted">{toolsMenu.label}</span>
+              <ul className="flex flex-wrap gap-x-5 gap-y-2 text-xl font-medium tracking-[-0.03em] md:text-2xl">
+                {toolsMenu.items.map((item) => (
+                  <li key={item.to}>
+                    <Link
+                      to={item.to}
+                      reloadDocument={item.to === '/' || item.to.startsWith('/?')}
+                      className="underline decoration-1 underline-offset-4 hover:text-orange"
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </div>
+
+          {/* Framed sign-off with "+" marks on the corners. */}
+          <div className="plus-corners border-y-2 border-ink py-6 md:py-10">
+            <p className="h1-display font-display font-medium uppercase">
+              {hu.footer.signOffLine1}
+              <br />
+              <span className="text-orange">{hu.footer.signOffLine2}</span>
+            </p>
+          </div>
+
+          <p className="label-mono text-muted">
             © {new Date().getFullYear()} {SITE_NAME}
           </p>
         </div>

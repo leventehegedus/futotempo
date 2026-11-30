@@ -17,7 +17,7 @@ export function Field({ label, value, onChange, hint, error, optional, ...rest }
   const describedBy = [hint && `${id}-hint`, error && `${id}-err`].filter(Boolean).join(' ');
   return (
     <div className="flex flex-col gap-2">
-      <label htmlFor={id} className="text-sm font-medium">
+      <label htmlFor={id} className="label-mono">
         {label}
         {optional && <span className="font-normal text-muted"> ({common.optional})</span>}
       </label>

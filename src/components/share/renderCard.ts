@@ -3,35 +3,35 @@ import type { CardModel } from './cardModel';
 export const CARD_WIDTH = 1080;
 export const CARD_HEIGHT = 1350;
 
-const INK = '#200603';
-const PAPER = '#F4F2EA';
-const CARD = '#E9E3D4';
-const PINK = '#FEABDA';
-const ORANGE = '#FE6B41';
-const MUTED = '#634640';
+const INK = '#171717';
+const PAPER = '#FFFFFF';
+const CARD = '#F2F2F2';
+const ORANGE = '#FF350D';
+const MUTED = '#606060';
 
-const DISPLAY = 'Syncopate';
+const DISPLAY = '"Inter Tight"';
 const SANS = '"Inter Tight"';
+const MONO = '"Fragment Mono"';
 
 /** Load every face the card uses, including the latin-ext subset for ő and ű. */
 async function loadFonts(): Promise<void> {
   const sample = 'őűŐŰáéíóöúüÁÉÍÓÖÚÜ0123456789';
   await Promise.all(
-    [`700 40px ${DISPLAY}`, `400 40px ${SANS}`, `500 40px ${SANS}`].map((f) =>
+    [`500 40px ${DISPLAY}`, `400 40px ${SANS}`, `400 40px ${MONO}`].map((f) =>
       document.fonts.load(f, sample),
     ),
   );
   await document.fonts.ready;
 }
 
-/** Display type: uppercase Syncopate, shrunk from `size` until it fits `maxWidth`. */
+/** Display type: uppercase tight grotesk, shrunk from `size` until it fits `maxWidth`. */
 function display(ctx: CanvasRenderingContext2D, text: string, size: number, maxWidth: number) {
   const upper = text.toLocaleUpperCase('hu');
   let px = size;
-  ctx.font = `700 ${px}px ${DISPLAY}`;
+  ctx.font = `500 ${px}px ${DISPLAY}`;
   while (px > 12 && ctx.measureText(upper).width > maxWidth) {
     px -= 2;
-    ctx.font = `700 ${px}px ${DISPLAY}`;
+    ctx.font = `500 ${px}px ${DISPLAY}`;
   }
   return upper;
 }
@@ -53,22 +53,20 @@ export async function renderCard(m: CardModel): Promise<Blob> {
   // Dark top band: wordmark, "becslés" pill, title and input.
   ctx.fillStyle = INK;
   ctx.fillRect(0, 0, CARD_WIDTH, 360);
-  ctx.fillStyle = PINK;
+  ctx.fillStyle = ORANGE;
   ctx.fillText(display(ctx, m.siteName, 34, W / 2), X, 118);
-  ctx.font = `500 24px ${SANS}`;
+  ctx.font = `400 22px ${MONO}`;
   const estimate = m.estimate.toLocaleUpperCase('hu');
   const pillW = ctx.measureText(estimate).width + 48;
-  ctx.beginPath();
-  ctx.roundRect(right - pillW, 84, pillW, 48, 24);
-  ctx.fill();
+  ctx.fillRect(right - pillW, 84, pillW, 48);
   ctx.fillStyle = INK;
   ctx.textAlign = 'center';
   ctx.fillText(estimate, right - pillW / 2, 116);
   ctx.textAlign = 'left';
   ctx.fillStyle = PAPER;
-  ctx.fillText(display(ctx, m.title, 76, W), X, 248);
+  ctx.fillText(display(ctx, m.title, 96, W), X, 250);
   ctx.font = `400 32px ${SANS}`;
-  ctx.fillStyle = PINK;
+  ctx.fillStyle = ORANGE;
   ctx.fillText(m.basedOn, X, 306);
 
   // Paper body.

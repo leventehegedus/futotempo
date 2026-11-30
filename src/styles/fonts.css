@@ -3,6 +3,6 @@
  * download what a page uses; latin-ext carries ő ű Ő Ű. (The per-subset files lack
  * unicode-range and must not be used.)
  */
-@import '@fontsource/syncopate/700.css';
 @import '@fontsource/inter-tight/400.css';
 @import '@fontsource/inter-tight/500.css';
+@import '@fontsource/fragment-mono/400.css';

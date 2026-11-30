@@ -78,7 +78,7 @@ export function RaceForm({ initial, onResult, onClear, advice = true }: Props) {
       aria-label="Versenyeredmény"
     >
       <div className="flex flex-col gap-2">
-        <label htmlFor={`${id}-distance`} className="text-sm font-medium">
+        <label htmlFor={`${id}-distance`} className="label-mono">
           {hu.form.distance}
         </label>
         <Select value={values.presetId} onValueChange={(presetId) => set({ presetId })}>
@@ -95,7 +95,7 @@ export function RaceForm({ initial, onResult, onClear, advice = true }: Props) {
         </Select>
         {values.presetId === CUSTOM && (
           <div className="flex flex-col gap-2">
-            <label htmlFor={`${id}-km`} className="text-sm font-medium">
+            <label htmlFor={`${id}-km`} className="label-mono">
               {hu.form.customDistance}
             </label>
             <Input
@@ -118,7 +118,7 @@ export function RaceForm({ initial, onResult, onClear, advice = true }: Props) {
       </div>
 
       <fieldset className="flex flex-col gap-2">
-        <legend className="mb-2 text-sm font-medium">{hu.form.time}</legend>
+        <legend className="label-mono mb-2">{hu.form.time}</legend>
         <div className="grid grid-cols-3 gap-2">
           {TIME_FIELDS.map((field) => (
             <label key={field} className="relative block">

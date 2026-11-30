@@ -120,7 +120,7 @@ export function Predictions({ metres, seconds, n, onNChange }: Props) {
 
         <div className="flex flex-col gap-3 lg:col-span-4">
           <div className="flex flex-col gap-3 rounded-[var(--radius-block)] bg-card p-6">
-            <label htmlFor={`${id}-n`} className="text-sm font-medium">
+            <label htmlFor={`${id}-n`} className="label-mono">
               {hu.riegel.exponent}:{' '}
               <output htmlFor={`${id}-n`} className="font-sans">
                 {n.toFixed(2).replace('.', ',')}

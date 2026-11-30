@@ -4,22 +4,24 @@
 @import './fonts.css';
 
 /*
- * Design tokens (2026-11-30 redesign). Visual direction only: wide uppercase display type,
- * deep brown on cream, pink and orange accents, square blocks, pill buttons. Colours and type
- * follow the owner's reference demo; no text, images or branding taken from it.
- * muted chosen for WCAG AA (>= 4.8:1 on paper, card and stone).
+ * Design tokens (2026-11-30 redesign, second reference). Visual direction only: near-black
+ * and white with light grey panels, one red-orange accent, tight grotesk display type, small
+ * uppercase mono labels, square blocks, hairline grids with "+" corner marks. Colours and type
+ * follow the owner's reference site; no text, images, logos or branding taken from it.
+ * Contrast: ink on orange 4.9:1, orange on ink 4.9:1, muted on paper/card >= 5.1:1.
  */
 @theme {
-  --color-ink: #200603;
-  --color-paper: #f4f2ea;
-  --color-card: #e9e3d4;
-  --color-stone: #feabda;
-  --color-orange: #fe6b41;
-  --color-muted: #634640;
-  --color-alert: #a3260b;
+  --color-ink: #171717;
+  --color-paper: #ffffff;
+  --color-card: #f2f2f2;
+  --color-stone: #e8e8e8;
+  --color-orange: #ff350d;
+  --color-muted: #606060;
+  --color-alert: #c42a0a;
 
-  --font-display: 'Syncopate', 'Arial Black', sans-serif;
+  --font-display: 'Inter Tight', system-ui, sans-serif;
   --font-sans: 'Inter Tight', system-ui, sans-serif;
+  --font-mono: 'Fragment Mono', ui-monospace, monospace;
 
   --radius-block: 0;
 
@@ -35,8 +37,8 @@
   --color-accent-foreground: var(--color-ink);
   --color-popover: var(--color-paper);
   --color-popover-foreground: var(--color-ink);
-  --color-border: rgb(32 6 3 / 0.18);
-  --color-input: rgb(32 6 3 / 0.4);
+  --color-border: rgb(23 23 23 / 0.14);
+  --color-input: rgb(23 23 23 / 0.35);
   --color-ring: var(--color-ink);
   --color-destructive: var(--color-alert);
 }
@@ -52,11 +54,14 @@
   h1,
   h2,
   h3 {
-    @apply font-display font-bold tracking-[-0.06em] uppercase;
+    @apply font-display font-medium tracking-[-0.04em];
     text-wrap: balance;
     overflow-wrap: break-word;
   }
-  /* Syncopate has no italic: emphasis in display titles is not slanted. */
+  h1 {
+    @apply uppercase;
+  }
+  /* Emphasis in display titles is the accent colour, not a slant. */
   h1 em,
   h2 em {
     font-style: normal;
@@ -89,19 +94,51 @@
   }
 }
 
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
 @utility h1-display {
-  font-size: clamp(1.9rem, 1rem + 3.6vw, 4.2rem);
-  line-height: 0.95;
+  font-size: clamp(2.6rem, 1rem + 6vw, 6.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.05em;
 }
 @utility h2-display {
-  font-size: clamp(1.6rem, 1.1rem + 2.2vw, 2.9rem);
-  line-height: 0.98;
+  font-size: clamp(1.9rem, 1.2rem + 2.6vw, 3.4rem);
+  line-height: 1;
+}
+/* Small uppercase mono label: eyebrows, field labels, table heads, buttons. */
+@utility label-mono {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+/* Arrow cell after the primary button label; empty alt text keeps it out of the name. */
+@utility btn-arrow {
+  &::after {
+    content: '→' / '';
+    margin-left: 0.75rem;
+    padding-left: 0.75rem;
+    border-left: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+  }
+}
+/* Orange "+" marks on the two top corners of a block. */
+@utility plus-corners {
+  position: relative;
+  &::before,
+  &::after {
+    content: '+';
+    position: absolute;
+    top: -0.8rem;
+    color: var(--color-orange);
+    font: 500 1.25rem/1 var(--font-sans);
+  }
+  &::before {
+    left: -0.4rem;
+  }
+  &::after {
+    right: -0.4rem;
+  }
 }
 @utility container-page {
   margin-inline: auto;

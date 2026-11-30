@@ -43,7 +43,7 @@ export default function Vo2Page() {
       help={t.help}
       sources={t.sources}
     >
-      <div className="grid gap-3 lg:grid-flow-col lg:grid-cols-3 lg:grid-rows-[auto_1fr_auto_auto]">
+      <div className="grid gap-8 lg:grid-flow-col lg:grid-cols-3 lg:grid-rows-[auto_1fr_auto_auto]">
         <MethodCard
           heading={t.cooper.heading}
           onClear={() => set({ cooper: '' })}
@@ -122,7 +122,7 @@ function MethodCard(p: {
   return (
     <section
       aria-label={p.heading}
-      className="flex min-w-0 flex-col gap-5 rounded-[var(--radius-block)] bg-card p-6 md:p-7 lg:row-span-4 lg:grid lg:grid-rows-subgrid"
+      className="plus-corners flex min-w-0 flex-col gap-5 rounded-[var(--radius-block)] bg-card p-6 md:p-7 lg:row-span-4 lg:grid lg:grid-rows-subgrid"
     >
       <header className="flex flex-col gap-2">
         <h2 className="text-2xl hyphens-auto">{p.heading}</h2>
@@ -164,7 +164,7 @@ function MethodCard(p: {
       >
         {shown && p.result !== null && (
           <>
-            {p.resultLabel && <span className="text-sm font-medium">{p.resultLabel}</span>}
+            {p.resultLabel && <span className="label-mono">{p.resultLabel}</span>}
             <span className="font-display text-6xl leading-none tracking-[-0.02em] tabular-nums">
               {(p.formatResult ?? fmt)(p.result)}
               <span className="ml-1.5 font-sans text-sm tracking-normal text-muted">{t.unit}</span>
