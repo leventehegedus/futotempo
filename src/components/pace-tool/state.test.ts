@@ -22,8 +22,9 @@ describe('pace tool state', () => {
   it('the calculated field is read-only and comes last', () => {
     const s = editField(INITIAL_PACE_TOOL, 'pace', '5:00');
     expect(s).toBe(INITIAL_PACE_TOOL);
-    expect(fieldOrder('pace')).toEqual(['time', 'distance', 'pace']);
-    expect(fieldOrder('time')).toEqual(['pace', 'distance', 'time']);
+    expect(fieldOrder('pace')).toEqual(['distance', 'time', 'pace']);
+    expect(fieldOrder('time')).toEqual(['distance', 'pace', 'time']);
+    expect(fieldOrder('distance')).toEqual(['time', 'pace', 'distance']);
   });
 
   it('setSolve picks the calculated field explicitly', () => {

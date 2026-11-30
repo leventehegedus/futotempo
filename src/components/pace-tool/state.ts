@@ -9,14 +9,21 @@ import {
 } from '@/lib/pace';
 
 export type Field = Solve;
-/** Input order in the form: pace, time, distance; the calculated one is moved last. */
 export const FIELDS: readonly Field[] = ['pace', 'time', 'distance'];
 /** Order of the "Mit számoljunk?" choices. */
 export const SOLVE_ORDER: readonly Field[] = ['time', 'pace', 'distance'];
 
-/** Fields in display order: the two given ones, then the calculated one. */
+/**
+ * Fields in display order: the two given ones, then the calculated one. Distance leads when
+ * it is given; when distance is calculated, time leads.
+ */
+const FIELD_ORDER: Record<Field, Field[]> = {
+  pace: ['distance', 'time', 'pace'],
+  time: ['distance', 'pace', 'time'],
+  distance: ['time', 'pace', 'distance'],
+};
 export function fieldOrder(solve: Field): Field[] {
-  return [...FIELDS.filter((f) => f !== solve), solve];
+  return FIELD_ORDER[solve];
 }
 
 export interface PaceToolState {
