@@ -134,7 +134,7 @@ export function RaceForm({ initial, onResult, onClear, advice = true }: Props) {
                 onPaste={paste}
                 aria-invalid={timeError ? true : undefined}
                 aria-describedby={`${id}-time-hint${timeError ? ` ${id}-time-error` : ''}`}
-                className="pr-11 pl-4 font-mono tabular-nums"
+                className="pr-11 pl-4 font-sans tabular-nums"
               />
               <span
                 aria-hidden="true"

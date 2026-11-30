@@ -112,14 +112,14 @@ export default function HeartPage() {
                   <span className="text-sm text-muted">
                     {t.zone(z.index)} · {z.lowPct}–{z.highPct}%
                   </span>
-                  <span className="font-serif text-2xl md:text-3xl">
+                  <span className="font-display text-xl font-bold tracking-[-0.06em] uppercase md:text-2xl">
                     {t.zoneInfo[z.index - 1]?.name}
                   </span>
                   <span className="text-[15px] leading-relaxed">
                     {t.zoneInfo[z.index - 1]?.goal}
                   </span>
                 </span>
-                <span className="font-serif text-3xl whitespace-nowrap tabular-nums md:text-4xl">
+                <span className="font-display text-3xl whitespace-nowrap tabular-nums md:text-4xl">
                   {z.low}–{z.high}
                   <span className="ml-1 block text-right font-sans text-xs text-muted sm:inline sm:text-sm">
                     {common.bpm}

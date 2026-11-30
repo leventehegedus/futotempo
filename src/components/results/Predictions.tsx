@@ -88,7 +88,7 @@ export function Predictions({ metres, seconds, n, onNChange }: Props) {
               <tbody>
                 {PREDICTION_DISTANCES.map((row, i) => (
                   <tr key={row.id} className="border-b border-border">
-                    <th scope="row" className="py-4 pr-4 font-light">
+                    <th scope="row" className="py-4 pr-4 font-normal">
                       {hu.distances[row.id]}
                     </th>
                     {methods.map((m) => {
@@ -97,11 +97,11 @@ export function Predictions({ metres, seconds, n, onNChange }: Props) {
                         <td key={m.id} className="py-4 pl-4 text-right">
                           {v && (
                             <>
-                              <span className="block font-serif text-2xl tabular-nums md:text-3xl">
+                              <span className="block font-display text-2xl tabular-nums md:text-3xl">
                                 {formatDuration(v.seconds)}
                                 {v.flagged && <span aria-label=" (kevésbé megbízható)">*</span>}
                               </span>
-                              <span className="font-mono text-xs text-muted tabular-nums">
+                              <span className="font-sans text-xs text-muted tabular-nums">
                                 {formatPace(v.pace)} {hu.results.perKm}
                               </span>
                             </>
@@ -122,7 +122,7 @@ export function Predictions({ metres, seconds, n, onNChange }: Props) {
           <div className="flex flex-col gap-3 rounded-[var(--radius-block)] bg-card p-6">
             <label htmlFor={`${id}-n`} className="text-sm font-medium">
               {hu.riegel.exponent}:{' '}
-              <output htmlFor={`${id}-n`} className="font-mono">
+              <output htmlFor={`${id}-n`} className="font-sans">
                 {n.toFixed(2).replace('.', ',')}
               </output>
             </label>
@@ -152,7 +152,7 @@ export function Predictions({ metres, seconds, n, onNChange }: Props) {
             <p className="text-sm leading-relaxed">{hu.mcmillan.body}</p>
             <p className="text-sm">
               {hu.mcmillan.yourInput}{' '}
-              <strong className="font-mono font-normal select-all">
+              <strong className="font-sans font-normal select-all">
                 {raceLabel(metres)} · {formatDuration(seconds)}
               </strong>
             </p>

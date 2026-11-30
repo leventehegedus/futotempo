@@ -24,11 +24,11 @@ export function ZoneCard({ zone }: { zone: Zone }) {
       className="flex flex-col gap-6 rounded-[var(--radius-block)] bg-card p-6 md:p-7"
       aria-labelledby={`zone-${zone.id}`}
     >
-      <header className="flex flex-wrap items-baseline gap-x-6 gap-y-1 font-serif text-3xl md:text-4xl lg:grid lg:grid-cols-4">
+      <header className="flex flex-wrap items-baseline gap-x-6 gap-y-1 font-display text-2xl font-bold tracking-[-0.06em] uppercase lg:grid lg:grid-cols-4">
         <h3 id={`zone-${zone.id}`} className="text-[length:inherit]">
           {copy.name}
         </h3>
-        <p className="tabular-nums">
+        <p className="whitespace-nowrap tabular-nums">
           {range ? (
             <>
               {formatPace(zone.paceFast)} - {formatPace(zone.paceSlow)}
@@ -36,7 +36,7 @@ export function ZoneCard({ zone }: { zone: Zone }) {
           ) : (
             formatPace(zone.paceFast)
           )}
-          <span className="ml-1.5 font-sans text-base font-light text-muted">
+          <span className="ml-1.5 font-sans text-base font-normal tracking-normal normal-case text-muted">
             {hu.results.perKm}
           </span>
         </p>
@@ -49,7 +49,7 @@ export function ZoneCard({ zone }: { zone: Zone }) {
         {zone.splits.map((s) => (
           <div key={s.metres} className="flex flex-col gap-1">
             <dt className="text-sm font-medium">{distance(s.metres)}</dt>
-            <dd className="font-mono text-[15px] tabular-nums">{time(s)}</dd>
+            <dd className="font-sans text-[15px] tabular-nums">{time(s)}</dd>
           </div>
         ))}
       </dl>

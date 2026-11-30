@@ -4,23 +4,24 @@
 @import './fonts.css';
 
 /*
- * Design tokens. Visual direction only: warm monochrome, editorial, calm.
- * ink/paper/card/stone measured from the reference demo (2026-11-30); muted chosen for
- * WCAG AA (>= 4.8:1 on paper, card and stone).
+ * Design tokens (2026-11-30 redesign). Visual direction only: wide uppercase display type,
+ * deep brown on cream, pink and orange accents, square blocks, pill buttons. Colours and type
+ * follow the owner's reference demo; no text, images or branding taken from it.
+ * muted chosen for WCAG AA (>= 4.8:1 on paper, card and stone).
  */
 @theme {
-  --color-ink: #302922;
-  --color-paper: #f6f3ec;
-  --color-card: #ebe7da;
-  --color-stone: #cdc8ba;
-  --color-muted: #584f45;
-  --color-alert: #8a2a14;
+  --color-ink: #200603;
+  --color-paper: #f4f2ea;
+  --color-card: #e9e3d4;
+  --color-stone: #feabda;
+  --color-orange: #fe6b41;
+  --color-muted: #634640;
+  --color-alert: #a3260b;
 
-  --font-serif: 'Instrument Serif', 'Times New Roman', serif;
-  --font-sans: 'Figtree', system-ui, sans-serif;
-  --font-mono: 'Fragment Mono', ui-monospace, monospace;
+  --font-display: 'Syncopate', 'Arial Black', sans-serif;
+  --font-sans: 'Inter Tight', system-ui, sans-serif;
 
-  --radius-block: 1.25rem;
+  --radius-block: 0;
 
   /* shadcn semantic aliases, mapped onto our tokens */
   --color-background: var(--color-paper);
@@ -34,8 +35,8 @@
   --color-accent-foreground: var(--color-ink);
   --color-popover: var(--color-paper);
   --color-popover-foreground: var(--color-ink);
-  --color-border: rgb(48 41 34 / 0.18);
-  --color-input: rgb(48 41 34 / 0.35);
+  --color-border: rgb(32 6 3 / 0.18);
+  --color-input: rgb(32 6 3 / 0.4);
   --color-ring: var(--color-ink);
   --color-destructive: var(--color-alert);
 }
@@ -46,13 +47,19 @@
     -webkit-text-size-adjust: 100%;
   }
   body {
-    @apply bg-paper font-sans font-light text-ink antialiased;
+    @apply bg-paper font-sans font-normal text-ink antialiased;
   }
   h1,
   h2,
   h3 {
-    @apply font-serif font-normal tracking-[-0.02em];
+    @apply font-display font-bold tracking-[-0.06em] uppercase;
     text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+  /* Syncopate has no italic: emphasis in display titles is not slanted. */
+  h1 em,
+  h2 em {
+    font-style: normal;
   }
   strong,
   b {
@@ -60,6 +67,13 @@
   }
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-ink;
+  }
+  /* Dark bands (header, hero, footer) and light cards inside them. */
+  .surface-dark :focus-visible {
+    @apply outline-paper;
+  }
+  .surface-dark .surface-light :focus-visible {
+    @apply outline-ink;
   }
   @media (prefers-reduced-motion: reduce) {
     *,
@@ -75,13 +89,19 @@
   }
 }
 
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
 @utility h1-display {
-  font-size: clamp(2.75rem, 1.6rem + 5.2vw, 5.8rem);
-  line-height: 0.98;
+  font-size: clamp(1.9rem, 1rem + 3.6vw, 4.2rem);
+  line-height: 0.95;
 }
 @utility h2-display {
-  font-size: clamp(2.1rem, 1.5rem + 2.6vw, 3.4rem);
-  line-height: 1.04;
+  font-size: clamp(1.6rem, 1.1rem + 2.2vw, 2.9rem);
+  line-height: 0.98;
 }
 @utility container-page {
   margin-inline: auto;

@@ -86,7 +86,7 @@ export function PaceToolForm({ state, result, onChange, onClear, onSubmit }: Pro
               aria-invalid={bad ? true : undefined}
               aria-describedby={bad ? `${id}-${f}-err` : calculated ? `${id}-calc-hint` : undefined}
               className={cn(
-                'font-mono tabular-nums',
+                'font-sans tabular-nums',
                 calculated && 'border-dashed border-ink/50 bg-paper',
               )}
             />

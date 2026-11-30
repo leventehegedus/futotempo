@@ -122,10 +122,10 @@ function MethodCard(p: {
   return (
     <section
       aria-label={p.heading}
-      className="flex flex-col gap-5 rounded-[var(--radius-block)] bg-card p-6 md:p-7 lg:row-span-4 lg:grid lg:grid-rows-subgrid"
+      className="flex min-w-0 flex-col gap-5 rounded-[var(--radius-block)] bg-card p-6 md:p-7 lg:row-span-4 lg:grid lg:grid-rows-subgrid"
     >
       <header className="flex flex-col gap-2">
-        <h2 className="text-3xl">{p.heading}</h2>
+        <h2 className="text-2xl hyphens-auto">{p.heading}</h2>
         <p className="text-[15px] leading-relaxed">{p.intro}</p>
       </header>
       {p.onClear ? (
@@ -165,7 +165,7 @@ function MethodCard(p: {
         {shown && p.result !== null && (
           <>
             {p.resultLabel && <span className="text-sm font-medium">{p.resultLabel}</span>}
-            <span className="font-serif text-6xl leading-none tracking-[-0.02em] tabular-nums">
+            <span className="font-display text-6xl leading-none tracking-[-0.02em] tabular-nums">
               {(p.formatResult ?? fmt)(p.result)}
               <span className="ml-1.5 font-sans text-sm tracking-normal text-muted">{t.unit}</span>
             </span>

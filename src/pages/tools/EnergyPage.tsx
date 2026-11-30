@@ -147,7 +147,7 @@ export default function EnergyPage() {
             value={v.duration}
             onChange={(x) => set({ duration: x })}
             error={err.duration ? t.errors.duration : null}
-            className="font-mono"
+            className="font-sans"
           />
         </div>
       }

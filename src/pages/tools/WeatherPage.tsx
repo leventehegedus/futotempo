@@ -102,7 +102,7 @@ export default function WeatherPage() {
               value={v.pace}
               onChange={(x) => set({ pace: x })}
               error={err.pace ? t.errors.pace : null}
-              className="font-mono"
+              className="font-sans"
             />
             <Field
               label={t.distance}

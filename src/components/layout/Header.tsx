@@ -17,7 +17,7 @@ export function Header() {
   const anchor = (hash: string) => (home ? `#${hash}` : `/#${hash}`);
 
   return (
-    <header className="border-b border-border">
+    <header className="surface-dark bg-ink text-paper">
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded-full focus:bg-ink focus:px-5 focus:py-2.5 focus:text-white"
@@ -25,12 +25,15 @@ export function Header() {
         {hu.nav.skip}
       </a>
       <div className="container-page flex h-16 items-center justify-between gap-3">
-        <Link to="/" className="font-serif text-2xl tracking-[-0.02em]">
+        <Link
+          to="/"
+          className="font-display text-xl font-bold tracking-[-0.06em] text-stone uppercase"
+        >
           {SITE_NAME}
         </Link>
         <nav
           aria-label="Fő navigáció"
-          className="flex items-center gap-4 text-sm font-medium sm:gap-5"
+          className="flex items-center gap-4 text-xs font-medium tracking-[0.02em] uppercase sm:gap-5"
         >
           <a
             href={anchor('modszer')}
@@ -60,7 +63,7 @@ export function Header() {
             );
           })}
           <DropdownMenu>
-            <DropdownMenuTrigger className="flex cursor-pointer xl:hidden items-center gap-1 rounded-full px-2 py-2 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">
+            <DropdownMenuTrigger className="flex cursor-pointer uppercase xl:hidden items-center gap-1 rounded-full px-2 py-2 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">
               {toolsMenu.label}
               <ChevronDownIcon aria-hidden="true" className="size-4" />
             </DropdownMenuTrigger>

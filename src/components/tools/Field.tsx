@@ -19,7 +19,7 @@ export function Field({ label, value, onChange, hint, error, optional, ...rest }
     <div className="flex flex-col gap-2">
       <label htmlFor={id} className="text-sm font-medium">
         {label}
-        {optional && <span className="font-light text-muted"> ({common.optional})</span>}
+        {optional && <span className="font-normal text-muted"> ({common.optional})</span>}
       </label>
       <Input
         id={id}

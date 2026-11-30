@@ -109,10 +109,10 @@ export function PaceToolResults(p: Props) {
                 </th>
               </tr>
             </thead>
-            <tbody className="font-mono text-sm tabular-nums">
+            <tbody className="font-sans text-sm tabular-nums">
               {rows.map((row) => (
                 <tr key={row.toKm} className="border-b border-border">
-                  <th scope="row" className="py-2.5 pr-2 font-sans font-light">
+                  <th scope="row" className="py-2.5 pr-2 font-sans font-normal">
                     {km(row.toKm)}
                     {row.partial && <span className="text-muted"> (+{km(row.lengthKm)})</span>}
                   </th>
@@ -127,7 +127,7 @@ export function PaceToolResults(p: Props) {
                   {hu.paceTool.finish} ({km(r.distanceKm)})
                 </th>
                 <td />
-                <td className="py-3 pl-2 text-right font-serif text-2xl tabular-nums">
+                <td className="py-3 pl-2 text-right font-display text-2xl tabular-nums">
                   {formatDuration(totalSec)}
                 </td>
               </tr>
@@ -148,7 +148,7 @@ export function PaceToolResults(p: Props) {
                 className="flex items-baseline justify-between border-b border-border py-3"
               >
                 <dt>{hu.distances[f.id]}</dt>
-                <dd className="font-serif text-2xl tabular-nums">{formatDuration(f.seconds)}</dd>
+                <dd className="font-display text-2xl tabular-nums">{formatDuration(f.seconds)}</dd>
               </div>
             ))}
           </dl>
@@ -172,7 +172,7 @@ function Stat({
   return (
     <div className="flex flex-col gap-2 rounded-[var(--radius-block)] bg-card p-5 md:p-6">
       <dt className="text-sm font-medium">{label}</dt>
-      <dd className="font-serif text-3xl leading-tight tracking-[-0.02em] tabular-nums md:text-4xl">
+      <dd className="font-display text-3xl leading-tight tracking-[-0.02em] tabular-nums md:text-4xl">
         {children}
         {unit && <span className="ml-1 font-sans text-sm text-muted">{unit}</span>}
       </dd>
@@ -198,7 +198,7 @@ export function PaceToolHelp() {
       <ol className="border-t border-ink/40">
         {hu.paceTool.help.items.map((item, i) => (
           <li key={i} className="flex gap-6 border-b border-border py-4">
-            <span className="font-mono text-sm text-muted">{String(i + 1).padStart(2, '0')}</span>
+            <span className="font-sans text-sm text-muted">{String(i + 1).padStart(2, '0')}</span>
             <span className="max-w-2xl text-[15px] leading-relaxed">{item}</span>
           </li>
         ))}
