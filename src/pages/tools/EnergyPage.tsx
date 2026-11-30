@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Field } from '@/components/tools/Field';
+import { photos } from '@/assets/photos';
 import { StatTile, ToolPage } from '@/components/tools/ToolPage';
 import { Segmented } from '@/components/ui/segmented';
 import { energyCopy as t } from '@/content/tools';
@@ -74,6 +75,7 @@ export default function EnergyPage() {
 
   return (
     <ToolPage
+      photo={photos.shoe}
       title={t.title}
       titleLine1={t.titleLine1}
       titleLine2={t.titleLine2}
@@ -147,7 +149,7 @@ export default function EnergyPage() {
             value={v.duration}
             onChange={(x) => set({ duration: x })}
             error={err.duration ? t.errors.duration : null}
-            className="font-mono"
+            className="font-sans"
           />
         </div>
       }

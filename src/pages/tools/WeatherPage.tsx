@@ -1,5 +1,6 @@
 import { useId, useState } from 'react';
 import { Field } from '@/components/tools/Field';
+import { photos } from '@/assets/photos';
 import { StatTile, ToolPage } from '@/components/tools/ToolPage';
 import { Segmented } from '@/components/ui/segmented';
 import { weatherCopy as t } from '@/content/tools';
@@ -68,6 +69,7 @@ export default function WeatherPage() {
 
   return (
     <ToolPage
+      photo={photos.crowd}
       title={t.title}
       titleLine1={t.titleLine1}
       titleLine2={t.titleLine2}
@@ -102,7 +104,7 @@ export default function WeatherPage() {
               value={v.pace}
               onChange={(x) => set({ pace: x })}
               error={err.pace ? t.errors.pace : null}
-              className="font-mono"
+              className="font-sans"
             />
             <Field
               label={t.distance}
@@ -154,14 +156,14 @@ export default function WeatherPage() {
               {t.slippery}
             </label>
             <div className="flex flex-col gap-2">
-              <label htmlFor={`${id}-eaqi`} className="text-sm font-medium">
+              <label htmlFor={`${id}-eaqi`} className="label-mono">
                 {t.eaqi}
               </label>
               <select
                 id={`${id}-eaqi`}
                 value={v.eaqi}
                 onChange={(e) => set({ eaqi: e.target.value })}
-                className="h-12 w-full cursor-pointer rounded-full border border-input bg-transparent px-5 text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                className="h-12 w-full cursor-pointer rounded-none border border-input bg-transparent px-5 text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
               >
                 <option value="">{t.eaqiNone}</option>
                 {t.eaqiLevels.map((name, i) => (

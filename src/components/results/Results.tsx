@@ -32,8 +32,8 @@ export const Results = forwardRef<HTMLHeadingElement, Props>(function Results(
 
         <div className="grid gap-3 md:grid-cols-3">
           <div className="flex flex-col gap-3 rounded-[var(--radius-block)] bg-ink p-6 text-paper md:row-span-2 md:p-8">
-            <span className="text-sm font-medium">{hu.results.scoreLabel}</span>
-            <span className="font-serif text-7xl leading-none tracking-[-0.02em] md:text-8xl">
+            <span className="label-mono">{hu.results.scoreLabel}</span>
+            <span className="font-display text-7xl leading-none tracking-[-0.02em] md:text-8xl">
               {formatScore(score)}
             </span>
             <p className="mt-auto text-sm leading-relaxed text-stone">{hu.results.scoreNote}</p>
@@ -64,7 +64,7 @@ export const Results = forwardRef<HTMLHeadingElement, Props>(function Results(
           </h2>
           <p className="text-[15px] leading-relaxed">{hu.results.zonesIntro}</p>
         </div>
-        <div className="flex flex-col gap-3">
+        <div className="flex flex-col gap-8">
           {zones.map((z) => (
             <ZoneCard key={z.id} zone={z} />
           ))}
@@ -88,9 +88,9 @@ export const Results = forwardRef<HTMLHeadingElement, Props>(function Results(
 
 function Tile({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="flex flex-col gap-2 rounded-[var(--radius-block)] bg-card p-6">
-      <span className="text-sm font-medium">{label}</span>
-      <span className="font-serif text-4xl leading-tight tracking-[-0.02em] tabular-nums">
+    <div className="reveal flex flex-col gap-2 rounded-[var(--radius-block)] bg-card p-6">
+      <span className="label-mono">{label}</span>
+      <span className="font-display text-4xl leading-tight tracking-[-0.02em] tabular-nums">
         {children}
       </span>
     </div>

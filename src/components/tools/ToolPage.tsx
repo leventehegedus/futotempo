@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { CoachBlock } from '@/components/coach/CoachBlock';
 import { Button } from '@/components/ui/button';
+import { HeroPhoto } from '@/components/layout/Photo';
 import { DISCLAIMER, hu } from '@/content/hu';
 import { common } from '@/content/tools';
 
@@ -17,6 +18,8 @@ interface Props {
   /** Short summary announced to screen readers when it changes. */
   announce?: string;
   sources: readonly { label: string; href: string | null }[];
+  /** Decorative hero background photo. */
+  photo?: string;
 }
 
 /** Shared layout for the release 2 tool pages: hero with form, results, help, sources, coach. */
@@ -34,16 +37,20 @@ export function ToolPage(p: Props) {
 
   return (
     <>
-      <section className="container-page py-8 md:py-16">
-        <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-12">
+      <section className="surface-dark relative isolate bg-ink text-paper">
+        {p.photo && <HeroPhoto src={p.photo} />}
+        <div className="container-page grid items-start gap-8 py-10 md:py-20 lg:grid-cols-12 lg:gap-12">
           <div className="flex flex-col gap-5 lg:col-span-7 lg:pt-6">
-            <h1 className="h1-display">
-              {p.titleLine1}
-              <br />
-              <em>{p.titleLine2}</em>
+            <h1 className="h1-display text-paper">
+              <span className="hero-line block overflow-hidden pt-[0.14em]">
+                <span>{p.titleLine1}</span>
+              </span>
+              <span className="hero-line block overflow-hidden pt-[0.14em]">
+                <em className="text-orange">{p.titleLine2}</em>
+              </span>
             </h1>
             <p className="max-w-xl text-base leading-relaxed md:text-lg">{p.lead}</p>
-            <p className="max-w-xl text-sm text-muted">{common.notStored}</p>
+            <p className="max-w-xl text-sm text-paper/75">{common.notStored}</p>
           </div>
           {p.form && (
             <form
@@ -53,7 +60,7 @@ export function ToolPage(p: Props) {
                 setShown(true);
                 requestAnimationFrame(() => resultsRef.current?.scrollIntoView({ block: 'start' }));
               }}
-              className="flex flex-col gap-5 rounded-[var(--radius-block)] bg-card p-5 sm:p-7 lg:col-span-5"
+              className="surface-light plus-corners flex flex-col gap-5 rounded-[var(--radius-block)] bg-paper p-5 text-ink sm:p-7 lg:col-span-5"
             >
               {p.form}
               <div className="flex flex-wrap items-center gap-3">
@@ -77,7 +84,7 @@ export function ToolPage(p: Props) {
         </div>
       </section>
 
-      <div className="container-page flex flex-col gap-16 pb-20 md:gap-24 md:pb-32">
+      <div className="container-page flex flex-col gap-16 pt-16 pb-20 md:gap-24 md:pt-24 md:pb-32">
         <div aria-live="polite" className="sr-only">
           {(shown || !p.form) && p.announce}
         </div>
@@ -95,7 +102,7 @@ export function ToolPage(p: Props) {
             <ol className="border-t border-ink/40">
               {p.help.map((item, i) => (
                 <li key={i} className="flex gap-6 border-b border-border py-4">
-                  <span className="font-mono text-sm text-muted">
+                  <span className="font-sans text-sm text-muted">
                     {String(i + 1).padStart(2, '0')}
                   </span>
                   <span className="max-w-2xl text-[15px] leading-relaxed">{item}</span>
@@ -103,9 +110,7 @@ export function ToolPage(p: Props) {
               ))}
             </ol>
             <div className="flex flex-col gap-2 text-sm">
-              <h3 className="font-sans text-sm font-medium tracking-normal">
-                {common.sourcesLabel}
-              </h3>
+              <h3 className="label-mono text-muted">{common.sourcesLabel}</h3>
               <ul className="flex flex-col gap-1.5">
                 {p.sources.map((s) => (
                   <li key={s.label}>
@@ -145,9 +150,9 @@ export function StatTile({
   note?: string;
 }) {
   return (
-    <div className="flex flex-col gap-2 rounded-[var(--radius-block)] bg-card p-5 md:p-6">
-      <span className="text-sm font-medium">{label}</span>
-      <span className="font-serif text-4xl leading-tight tracking-[-0.02em] tabular-nums md:text-5xl">
+    <div className="reveal flex flex-col gap-2 rounded-[var(--radius-block)] bg-card p-5 md:p-6">
+      <span className="label-mono">{label}</span>
+      <span className="font-display text-3xl leading-tight tracking-[-0.04em] tabular-nums lg:text-4xl">
         {children}
         {unit && (
           <span className="ml-1.5 font-sans text-sm tracking-normal text-muted">{unit}</span>

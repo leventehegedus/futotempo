@@ -37,13 +37,13 @@ export function PaceToolForm({ state, result, onChange, onClear, onSubmit }: Pro
       aria-label={hu.tools.paceTool}
     >
       <fieldset className="flex flex-col gap-2">
-        <legend className="mb-2 text-sm font-medium">{hu.paceTool.solveLabel}</legend>
-        <div className="grid grid-cols-3 gap-1 rounded-full border border-input p-1">
+        <legend className="label-mono mb-2">{hu.paceTool.solveLabel}</legend>
+        <div className="grid grid-cols-3 gap-1 rounded-none border border-input p-1">
           {FIELDS.map((f) => (
             <label
               key={f}
               className={cn(
-                'cursor-pointer rounded-full py-2 text-center text-sm font-medium transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink',
+                'cursor-pointer rounded-none py-2 text-center text-sm font-medium transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink',
                 state.solve === f ? 'bg-ink text-white' : 'hover:bg-paper',
               )}
             >
@@ -67,10 +67,10 @@ export function PaceToolForm({ state, result, onChange, onClear, onSubmit }: Pro
         const value = calculated ? (result ? formatCalculated(f, result) : '') : state.values[f];
         return (
           <div key={f} className="flex flex-col gap-2">
-            <label htmlFor={`${id}-${f}`} className="flex items-center gap-2 text-sm font-medium">
+            <label htmlFor={`${id}-${f}`} className="label-mono flex items-center gap-2">
               {hu.paceTool.fields[f]}
               {calculated && (
-                <span className="rounded-full bg-ink px-2.5 py-0.5 text-xs text-white">
+                <span className="rounded-none bg-ink px-2.5 py-0.5 text-xs text-white">
                   {hu.paceTool.calculated}
                 </span>
               )}
@@ -86,7 +86,7 @@ export function PaceToolForm({ state, result, onChange, onClear, onSubmit }: Pro
               aria-invalid={bad ? true : undefined}
               aria-describedby={bad ? `${id}-${f}-err` : calculated ? `${id}-calc-hint` : undefined}
               className={cn(
-                'font-mono tabular-nums',
+                'font-sans tabular-nums',
                 calculated && 'border-dashed border-ink/50 bg-paper',
               )}
             />
@@ -107,7 +107,7 @@ export function PaceToolForm({ state, result, onChange, onClear, onSubmit }: Pro
                     key={d.id}
                     type="button"
                     onClick={() => onChange(editField(state, 'distance', formatKm(d.km)))}
-                    className="cursor-pointer rounded-full border border-input px-3 py-1.5 text-xs font-medium hover:bg-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                    className="cursor-pointer rounded-none border border-input px-3 py-1.5 text-xs font-medium hover:bg-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
                   >
                     {hu.distances[d.id]}
                   </button>

@@ -3,38 +3,37 @@ import type { CardModel } from './cardModel';
 export const CARD_WIDTH = 1080;
 export const CARD_HEIGHT = 1350;
 
-const INK = '#302922';
-const PAPER = '#F6F3EC';
-const CARD = '#EBE7DA';
-const STONE = '#CDC8BA';
-const MUTED = '#584F45';
+const INK = '#171717';
+const PAPER = '#FFFFFF';
+const CARD = '#F2F2F2';
+const ORANGE = '#FF350D';
+const MUTED = '#606060';
 
-const SERIF = '"Instrument Serif"';
-const SANS = 'Figtree';
+const DISPLAY = '"Inter Tight"';
+const SANS = '"Inter Tight"';
 const MONO = '"Fragment Mono"';
 
 /** Load every face the card uses, including the latin-ext subset for ő and ű. */
 async function loadFonts(): Promise<void> {
-  const sample = 'őűŐŰáéíóöúü0123456789';
+  const sample = 'őűŐŰáéíóöúüÁÉÍÓÖÚÜ0123456789';
   await Promise.all(
-    [`400 40px ${SERIF}`, `300 40px ${SANS}`, `500 40px ${SANS}`, `400 40px ${MONO}`].map((f) =>
+    [`500 40px ${DISPLAY}`, `400 40px ${SANS}`, `400 40px ${MONO}`].map((f) =>
       document.fonts.load(f, sample),
     ),
   );
   await document.fonts.ready;
 }
 
-function roundRect(
-  ctx: CanvasRenderingContext2D,
-  x: number,
-  y: number,
-  w: number,
-  h: number,
-  r: number,
-) {
-  ctx.beginPath();
-  ctx.roundRect(x, y, w, h, r);
-  ctx.fill();
+/** Display type: uppercase tight grotesk, shrunk from `size` until it fits `maxWidth`. */
+function display(ctx: CanvasRenderingContext2D, text: string, size: number, maxWidth: number) {
+  const upper = text.toLocaleUpperCase('hu');
+  let px = size;
+  ctx.font = `500 ${px}px ${DISPLAY}`;
+  while (px > 12 && ctx.measureText(upper).width > maxWidth) {
+    px -= 2;
+    ctx.font = `500 ${px}px ${DISPLAY}`;
+  }
+  return upper;
 }
 
 /** Draw the 1080x1350 result card fully client-side and return it as PNG. */
@@ -49,90 +48,86 @@ export async function renderCard(m: CardModel): Promise<Blob> {
   const X = 90;
   const W = CARD_WIDTH - 2 * X;
   const right = X + W;
-
-  ctx.fillStyle = PAPER;
-  ctx.fillRect(0, 0, CARD_WIDTH, CARD_HEIGHT);
   ctx.textBaseline = 'alphabetic';
 
-  // Header: wordmark and the "becslés" pill.
+  // Dark top band: wordmark, "becslés" pill, title and input.
   ctx.fillStyle = INK;
-  ctx.font = `400 46px ${SERIF}`;
-  ctx.fillText(m.siteName, X, 130);
-  ctx.font = `500 26px ${SANS}`;
-  const pillW = ctx.measureText(m.estimate).width + 48;
-  roundRect(ctx, right - pillW, 92, pillW, 52, 26);
-  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, CARD_WIDTH, 360);
+  ctx.fillStyle = ORANGE;
+  ctx.fillText(display(ctx, m.siteName, 34, W / 2), X, 118);
+  ctx.font = `400 22px ${MONO}`;
+  const estimate = m.estimate.toLocaleUpperCase('hu');
+  const pillW = ctx.measureText(estimate).width + 48;
+  ctx.fillRect(right - pillW, 84, pillW, 48);
+  ctx.fillStyle = INK;
   ctx.textAlign = 'center';
-  ctx.fillText(m.estimate, right - pillW / 2, 127);
+  ctx.fillText(estimate, right - pillW / 2, 116);
   ctx.textAlign = 'left';
-
-  // Title and input.
-  ctx.fillStyle = INK;
-  ctx.font = `400 104px ${SERIF}`;
-  ctx.fillText(m.title, X, 270);
-  ctx.font = `300 34px ${SANS}`;
-  ctx.fillText(m.basedOn, X, 325);
-
-  // Score tile.
-  ctx.fillStyle = INK;
-  roundRect(ctx, X, 365, W, 220, 28);
   ctx.fillStyle = PAPER;
+  ctx.fillText(display(ctx, m.title, 96, W), X, 250);
+  ctx.font = `400 32px ${SANS}`;
+  ctx.fillStyle = ORANGE;
+  ctx.fillText(m.basedOn, X, 306);
+
+  // Paper body.
+  ctx.fillStyle = PAPER;
+  ctx.fillRect(0, 360, CARD_WIDTH, CARD_HEIGHT - 360);
+
+  // Score row.
+  ctx.fillStyle = INK;
   ctx.font = `500 28px ${SANS}`;
-  ctx.fillText(m.scoreLabel, X + 44, 425);
-  ctx.font = `400 150px ${SERIF}`;
+  ctx.fillText(m.scoreLabel, X, 440);
   ctx.textAlign = 'right';
-  ctx.fillText(m.score, right - 44, 545);
+  ctx.fillText(display(ctx, m.score, 96, W / 2), right, 470);
   ctx.textAlign = 'left';
 
   // Five zones, thin-line rows.
-  let y = 625;
+  let y = 510;
   const rowH = 76;
-  ctx.fillStyle = STONE;
+  ctx.fillStyle = INK;
   ctx.fillRect(X, y, W, 2);
   for (const z of m.zones) {
-    ctx.font = `400 48px ${SERIF}`;
     ctx.fillStyle = INK;
-    ctx.fillText(z.name, X, y + 54);
+    ctx.fillText(display(ctx, z.name, 30, W * 0.45), X, y + 50);
     ctx.textAlign = 'right';
-    ctx.font = `300 24px ${SANS}`;
+    ctx.font = `400 24px ${SANS}`;
     ctx.fillStyle = MUTED;
-    ctx.fillText('/km', right, y + 52);
-    const unitW = ctx.measureText('/km').width + 10;
+    ctx.fillText('/km', right, y + 50);
+    const unitW = ctx.measureText('/km').width + 12;
     ctx.fillStyle = INK;
-    ctx.font = `400 54px ${SERIF}`;
-    ctx.fillText(z.pace, right - unitW, y + 55);
+    ctx.fillText(display(ctx, z.pace, 34, W * 0.5), right - unitW, y + 52);
     ctx.textAlign = 'left';
     y += rowH;
-    ctx.fillStyle = STONE;
+    ctx.fillStyle = 'rgba(32, 6, 3, 0.25)';
     ctx.fillRect(X, y, W, 2);
   }
 
   // Predictions tiles.
-  y += 36;
+  y += 50;
   ctx.fillStyle = MUTED;
   ctx.font = `500 26px ${SANS}`;
-  ctx.fillText(m.predictionsLabel, X, y + 10);
-  y += 32;
-  const gap = 16;
+  ctx.fillText(m.predictionsLabel, X, y);
+  y += 24;
+  const gap = 12;
   const tileW = (W - gap * (m.predictions.length - 1)) / m.predictions.length;
   m.predictions.forEach((p, i) => {
     const tx = X + i * (tileW + gap);
     ctx.fillStyle = CARD;
-    roundRect(ctx, tx, y, tileW, 130, 22);
+    ctx.fillRect(tx, y, tileW, 124);
     ctx.fillStyle = INK;
-    ctx.font = `500 24px ${SANS}`;
-    ctx.fillText(p.label, tx + 24, y + 46);
-    ctx.font = `400 46px ${SERIF}`;
-    ctx.fillText(p.time, tx + 24, y + 104);
+    ctx.font = `500 22px ${SANS}`;
+    ctx.fillText(p.label, tx + 22, y + 44);
+    ctx.fillText(display(ctx, p.time, 32, tileW - 44), tx + 22, y + 98);
   });
 
-  // Footer.
+  // Orange bottom band with the disclaimer and the site.
+  ctx.fillStyle = ORANGE;
+  ctx.fillRect(0, CARD_HEIGHT - 140, CARD_WIDTH, 140);
   ctx.fillStyle = INK;
   ctx.font = `500 24px ${SANS}`;
-  ctx.fillText(m.disclaimer, X, CARD_HEIGHT - 92);
-  ctx.fillStyle = MUTED;
-  ctx.font = `300 24px ${SANS}`;
-  ctx.fillText(m.site, X, CARD_HEIGHT - 56);
+  ctx.fillText(m.disclaimer, X, CARD_HEIGHT - 80);
+  ctx.font = `400 24px ${SANS}`;
+  ctx.fillText(m.site, X, CARD_HEIGHT - 44);
 
   return new Promise((resolve, reject) =>
     canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('toBlob failed'))), 'image/png'),

@@ -1,6 +1,8 @@
 import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { RaceForm } from '@/components/calculator/RaceForm';
 import { EMPTY_FORM, raceToForm, type Race } from '@/components/calculator/schema';
+import { photos } from '@/assets/photos';
+import { HeroPhoto, Photo } from '@/components/layout/Photo';
 import { PaceToolForm } from '@/components/pace-tool/PaceToolForm';
 import {
   INITIAL_PACE_TOOL,
@@ -20,6 +22,10 @@ import { parseUrlState, toSearch, type SplitKm, type UrlState } from '@/state/ur
 export type Tool = UrlState['tool'];
 
 // The pace tool's results are only needed once that tab is open.
+/** Tab look on the dark hero band. */
+const HERO_TAB =
+  'text-paper hover:bg-paper/10 data-[state=active]:bg-orange data-[state=active]:text-ink';
+
 const PaceToolSection = lazy(() => import('@/components/pace-tool/PaceToolSection'));
 
 /** Initial state: URL parameters first, then remembered inputs, then empty. */
@@ -103,31 +109,43 @@ export function HomePage() {
 
   return (
     <Tabs value={tool} onValueChange={(v) => setTool(v as Tool)}>
-      <section id="kalkulator" className="container-page scroll-mt-4 py-8 md:py-16">
-        <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-12">
+      <section
+        id="kalkulator"
+        className="surface-dark relative isolate scroll-mt-4 bg-ink text-paper"
+      >
+        <HeroPhoto src={photos.dusk} />
+        <div className="container-page grid items-start gap-8 py-10 md:py-20 lg:grid-cols-12 lg:gap-12">
           <div className="flex flex-col gap-5 lg:col-span-7 lg:pt-6">
-            <h1 className="h1-display">
-              {hu.hero.titleLine1}
-              <br />
-              <em>{hu.hero.titleLine2}</em>
+            <h1 className="h1-display text-paper">
+              {/* Each line slides up out of its own mask (see .hero-line). */}
+              <span className="hero-line block overflow-hidden pt-[0.14em]">
+                <span>{hu.hero.titleLine1}</span>
+              </span>
+              <span className="hero-line block overflow-hidden pt-[0.14em]">
+                <em className="text-orange">{hu.hero.titleLine2}</em>
+              </span>
             </h1>
             <p className="max-w-xl text-base leading-relaxed md:text-lg">
               {tool === 'zones' ? hu.tools.leadZones : hu.tools.leadPaceTool}
             </p>
-            <TabsList aria-label={hu.tools.label}>
-              <TabsTrigger value="zones">{hu.tools.zones}</TabsTrigger>
-              <TabsTrigger value="pace">{hu.tools.paceTool}</TabsTrigger>
+            <TabsList aria-label={hu.tools.label} className="border-paper/40">
+              <TabsTrigger value="zones" className={HERO_TAB}>
+                {hu.tools.zones}
+              </TabsTrigger>
+              <TabsTrigger value="pace" className={HERO_TAB}>
+                {hu.tools.paceTool}
+              </TabsTrigger>
             </TabsList>
             {invalidLink && (
               <p
                 role="status"
-                className="max-w-xl rounded-[var(--radius-block)] bg-stone p-4 text-sm font-medium"
+                className="max-w-xl rounded-[var(--radius-block)] bg-stone p-4 text-sm font-medium text-ink"
               >
                 {hu.share.invalidLink}
               </p>
             )}
           </div>
-          <div className="rounded-[var(--radius-block)] bg-card p-5 sm:p-7 lg:col-span-5">
+          <div className="surface-light plus-corners rounded-[var(--radius-block)] bg-paper p-5 text-ink sm:p-7 lg:col-span-5">
             <TabsContent value="zones" forceMount className="data-[state=inactive]:hidden">
               <RaceForm
                 initial={init.race ? raceToForm(init.race) : EMPTY_FORM}
@@ -159,7 +177,7 @@ export function HomePage() {
         {tool === 'zones' ? announcement : ''}
       </div>
 
-      <div className="container-page flex flex-col gap-16 pb-20 md:gap-24 md:pb-32">
+      <div className="container-page flex flex-col gap-16 pt-16 pb-20 md:gap-24 md:pt-24 md:pb-32">
         {tool === 'zones' && valid && race && (
           <Results
             ref={headingRef}
@@ -185,6 +203,12 @@ export function HomePage() {
             </Suspense>
           </div>
         )}
+      </div>
+
+      {/* Decorative photo pair between the calculator and the method section. */}
+      <div aria-hidden="true" className="container-page grid gap-3 pb-20 md:grid-cols-3 md:pb-32">
+        <Photo src={photos.street} className="aspect-[3/2] md:col-span-2" />
+        <Photo src={photos.shoe} className="aspect-[3/2] md:aspect-auto" />
       </div>
 
       <MethodSection />

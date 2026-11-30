@@ -22,7 +22,7 @@ export function MethodSection() {
                 key={item.title}
                 className="grid gap-2 border-b border-border py-6 sm:grid-cols-[4rem_1fr]"
               >
-                <span className="font-mono text-sm text-muted">
+                <span className="font-sans text-sm text-muted">
                   {String(i + 1).padStart(2, '0')}
                 </span>
                 <div className="flex flex-col gap-2">

@@ -4,7 +4,10 @@ test('header reaches the tools, and each tool page loads directly', async ({ pag
   // Wide screen: direct links, no menu.
   await page.goto('/');
   await expect(page.getByRole('button', { name: 'Eszközök' })).toBeHidden();
-  await page.getByRole('navigation').getByRole('link', { name: 'Pulzuszónák' }).click();
+  await page
+    .getByRole('navigation', { name: 'Fő navigáció' })
+    .getByRole('link', { name: 'Pulzuszónák' })
+    .click();
   await expect(page).toHaveURL(/\/pulzus$/);
   // Narrow screen: the menu.
   await page.setViewportSize({ width: 800, height: 900 });

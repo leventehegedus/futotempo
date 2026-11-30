@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Field } from '@/components/tools/Field';
+import { photos } from '@/assets/photos';
 import { StatTile, ToolPage } from '@/components/tools/ToolPage';
 import { Segmented } from '@/components/ui/segmented';
 import { common, heartCopy as t } from '@/content/tools';
@@ -29,6 +30,7 @@ export default function HeartPage() {
 
   return (
     <ToolPage
+      photo={photos.legs}
       title={t.title}
       titleLine1={t.titleLine1}
       titleLine2={t.titleLine2}
@@ -106,20 +108,20 @@ export default function HeartPage() {
             {zones.map((z) => (
               <li
                 key={z.index}
-                className="grid grid-cols-[1fr_auto] items-center gap-x-4 border-b border-border py-4"
+                className="reveal grid grid-cols-[1fr_auto] items-center gap-x-4 border-b border-border py-4"
               >
                 <span className="flex flex-col gap-1">
                   <span className="text-sm text-muted">
                     {t.zone(z.index)} · {z.lowPct}–{z.highPct}%
                   </span>
-                  <span className="font-serif text-2xl md:text-3xl">
+                  <span className="font-display text-2xl font-medium tracking-[-0.04em] md:text-3xl">
                     {t.zoneInfo[z.index - 1]?.name}
                   </span>
                   <span className="text-[15px] leading-relaxed">
                     {t.zoneInfo[z.index - 1]?.goal}
                   </span>
                 </span>
-                <span className="font-serif text-3xl whitespace-nowrap tabular-nums md:text-4xl">
+                <span className="font-display text-3xl whitespace-nowrap tabular-nums md:text-4xl">
                   {z.low}–{z.high}
                   <span className="ml-1 block text-right font-sans text-xs text-muted sm:inline sm:text-sm">
                     {common.bpm}
