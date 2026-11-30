@@ -61,7 +61,7 @@ Decisions made while building, with reasons. Items marked **Open** need the owne
 - **Static OG image** `public/og.png` (1200×630), rendered once from our own fonts and tokens. `og:image` is relative until the domain is known (open item in README).
 - **Zod mini** (`zod/mini`) instead of classic Zod: same checks, about 19 kB gzip less JavaScript.
 - **Pace tool results are lazy-loaded**; the result card renderer too.
-- **Lighthouse (local, production build)**: desktop 100/100/100/100. Mobile: accessibility, best practices and SEO 100; performance 86–93 across runs (total blocking time fluctuates on the local machine; FCP about 2.6 s on simulated slow 4G, as the page is client-rendered). Re-check on the deployed site. Prerendering the static shell is the next lever if needed.
+- **Lighthouse (local, production build)**: desktop 100/100/100/100. Mobile: accessibility, best practices and SEO 100; performance 86–93 across runs (total blocking time fluctuates on the local machine; FCP about 2.6 s on simulated slow 4G, as the page is client-rendered). On the deployed site (https://futotempo.vercel.app, 2026-11-30) mobile scores 97/100/100/100 for both `/` and a result link (LCP 1.7 s, CLS 0).
 - **Untested**: real iOS Safari and Android Chrome (card download, numeric keyboards, Web Share), screen readers other than the accessibility tree checks.
 
 ## Release 2: formulas

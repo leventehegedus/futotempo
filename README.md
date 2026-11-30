@@ -40,6 +40,8 @@ CI (`.github/workflows/ci.yml`) runs lint, format check, typecheck, unit tests, 
 
 ## Deploy
 
+Live: https://futotempo.vercel.app (Vercel GitHub integration: pushes to `main` deploy to production, other branches get preview URLs).
+
 Static hosting on Vercel. `vercel.json` sets the build, an SPA rewrite so every route loads directly, long-term caching for hashed assets, and a strict Content-Security-Policy (no third-party requests). Import the repository in Vercel, or run `vercel` / `vercel --prod` with the Vercel CLI.
 
 ## Structure
