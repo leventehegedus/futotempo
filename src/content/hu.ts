@@ -9,6 +9,13 @@ export const SITE_NAME = 'Tempózóna';
 
 export const DISCLAIMER = 'Az eredmény becslés, nem helyettesíti az edzői vagy orvosi tanácsot.';
 
+const ZONE_ORDINALS = ['1-es', '2-es', '3-as', '4-es', '5-ös'];
+
+/** "1-es zóna" … "5-ös zóna" (Hungarian suffix depends on the number). */
+export function zoneLabel(n: number): string {
+  return `${ZONE_ORDINALS[n - 1] ?? n} zóna`;
+}
+
 export const hu = {
   nav: {
     method: 'Hogyan számolunk?',
@@ -73,7 +80,7 @@ export const hu = {
     effortNote:
       'A tempók iránymutatások. Melegben, szélben, emelkedőn vagy fáradtan az érzésre hallgass, ne a számra: ilyenkor a lassabb futás a helyes.',
     splits: 'Idő példatávokon',
-    zoneLabel: (n: number) => `Zóna ${n}`,
+    zoneLabel: zoneLabel,
     fields: {
       purpose: 'Mire való?',
       feel: 'Milyen érzés?',

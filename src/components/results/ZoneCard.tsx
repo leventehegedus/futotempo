@@ -1,7 +1,10 @@
 import { hu, zoneCopy } from '@/content/hu';
-import { formatKm, formatPace, type Split, type Zone } from '@/lib/pace';
+import { PREDICTION_DISTANCES, formatKm, formatPace, type Split, type Zone } from '@/lib/pace';
 
 function distance(metres: number): string {
+  const id = PREDICTION_DISTANCES.find((d) => d.metres === metres)?.id;
+  const named = id === undefined ? undefined : hu.distances[id];
+  if (named) return named;
   return metres >= 1000 ? `${formatKm(metres / 1000)} km` : `${metres} m`;
 }
 
@@ -22,7 +25,7 @@ export function ZoneCard({ zone, index }: { zone: Zone; index: number }) {
       aria-labelledby={`zone-${zone.id}`}
     >
       <header className="flex flex-wrap items-baseline gap-x-6 gap-y-1 font-serif text-3xl md:text-4xl lg:grid lg:grid-cols-4">
-        <span className="text-muted">{index + 1}</span>
+        <span className="text-muted">{hu.results.zoneLabel(index + 1)}</span>
         <h3 id={`zone-${zone.id}`} className="text-[length:inherit]">
           {copy.name}
         </h3>
