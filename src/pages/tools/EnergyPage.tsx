@@ -83,7 +83,7 @@ export default function EnergyPage() {
       onClear={() => setV(EMPTY)}
       announce={announce}
       form={
-        <form onSubmit={(e) => e.preventDefault()} noValidate className="flex flex-col gap-5">
+        <div className="flex flex-col gap-5">
           <Segmented
             legend={t.mode}
             options={[
@@ -149,7 +149,7 @@ export default function EnergyPage() {
             error={err.duration ? t.errors.duration : null}
             className="font-mono"
           />
-        </form>
+        </div>
       }
     >
       {(distanceResult || hrResult) && (

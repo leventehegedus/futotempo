@@ -162,10 +162,8 @@ export const vo2Copy = {
   title: 'VO2max-becslések – Tempózóna',
   titleLine1: 'Három becslés',
   titleLine2: 'a VO2max-ra.',
-  lead: 'Három külön módszer, mindegyik a saját eredményével és korlátaival. Nem átlagoljuk őket.',
+  lead: 'A VO2max azt mutatja, hogy kemény terhelés közben a szervezeted percenként legfeljebb mennyi oxigént tud felhasználni, testsúlykilogrammonként. Az állóképesség egyik fő jellemzője: magasabb értékkel általában gyorsabb tempót tudsz tovább fenntartani. Ha időnként megbecsülöd, láthatod, hogyan fejlődik az edzettséged. Itt három egyszerű módon becsülheted meg, laborvizsgálat nélkül.',
   unit: 'ml/kg/perc',
-  separate:
-    'A három módszer más-más adatból indul, ezért eltérő számot adhat. Egyik sem laborban mért érték.',
   cooper: {
     heading: '12 perces (Cooper-) teszt',
     intro:

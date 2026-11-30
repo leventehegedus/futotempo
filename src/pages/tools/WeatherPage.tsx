@@ -77,7 +77,7 @@ export default function WeatherPage() {
       onClear={() => setV(EMPTY)}
       announce={announce}
       form={
-        <form onSubmit={(e) => e.preventDefault()} noValidate className="flex flex-col gap-5">
+        <div className="flex flex-col gap-5">
           <div className="grid grid-cols-2 gap-3">
             <Field
               label={t.temp}
@@ -172,7 +172,7 @@ export default function WeatherPage() {
               </select>
             </div>
           </fieldset>
-        </form>
+        </div>
       }
     >
       {r && (

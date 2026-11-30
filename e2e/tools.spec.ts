@@ -20,6 +20,8 @@ test('heart rate zones: Karvonen zone 2 for age 35, resting 55', async ({ page }
   await page.getByRole('textbox', { name: 'Életkor (év)' }).fill('35');
   await page.locator('label', { hasText: 'Karvonen' }).click();
   await page.getByRole('textbox', { name: /Nyugalmi pulzus/ }).fill('55');
+  await expect(page.locator('main')).not.toContainText('184');
+  await page.getByRole('button', { name: 'Számold ki' }).click();
   await expect(page.locator('main')).toContainText('184');
   await expect(page.locator('li', { hasText: '2-es zóna' })).toContainText('132–145');
   expect(page.url()).not.toContain('?');
@@ -31,9 +33,19 @@ test('weather: 25 °C and 60 % gives a 2–3 % slowdown range', async ({ page })
   await page.getByRole('textbox', { name: 'Hőmérséklet (°C)' }).fill('25');
   await page.getByRole('textbox', { name: 'Relatív páratartalom (%)' }).fill('60');
   await page.getByRole('textbox', { name: 'Tervezett tempó (/km)' }).fill('5:00');
+  await page.getByRole('button', { name: 'Számold ki' }).click();
   await expect(page.locator('main')).toContainText('16,7');
   await expect(page.locator('main')).toContainText('2–3');
   await expect(page.locator('main')).toContainText('5:06–5:09');
+});
+
+test('VO2max: the Cooper card shows its result after "Számold ki"', async ({ page }) => {
+  await page.goto('/vo2max');
+  const card = page.getByRole('region', { name: /Cooper/ });
+  await card.getByRole('textbox').fill('3000');
+  await expect(card).not.toContainText('55,8');
+  await card.getByRole('button', { name: 'Számold ki' }).click();
+  await expect(card).toContainText('55,8');
 });
 
 test('calories: Keytel man 150 bpm, 70 kg, 35 y, 60 min', async ({ page }) => {
@@ -43,6 +55,7 @@ test('calories: Keytel man 150 bpm, 70 kg, 35 y, 60 min', async ({ page }) => {
   await page.getByRole('textbox', { name: 'Életkor (év)' }).fill('35');
   await page.getByRole('textbox', { name: 'Átlagpulzus' }).fill('150');
   await page.getByRole('textbox', { name: 'Időtartam' }).fill('1:00:00');
+  await page.getByRole('button', { name: 'Számold ki' }).click();
   await expect(page.locator('main')).toContainText('798');
   await expect(page.locator('main')).toContainText('868');
   await expect(page.locator('main')).toContainText('14,46');

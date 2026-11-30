@@ -18,15 +18,20 @@ interface Props {
   result: PaceResult | null;
   onChange: (s: PaceToolState) => void;
   onClear: () => void;
+  /** "Számold ki": the result is already live, this only brings it into view. */
+  onSubmit: () => void;
 }
 
-export function PaceToolForm({ state, result, onChange, onClear }: Props) {
+export function PaceToolForm({ state, result, onChange, onClear, onSubmit }: Props) {
   const id = useId();
   const invalid = invalidFields(state);
 
   return (
     <form
-      onSubmit={(e) => e.preventDefault()}
+      onSubmit={(e) => {
+        e.preventDefault();
+        onSubmit();
+      }}
       noValidate
       className="flex flex-col gap-5"
       aria-label={hu.tools.paceTool}
@@ -113,7 +118,10 @@ export function PaceToolForm({ state, result, onChange, onClear }: Props) {
         );
       })}
 
-      <div>
+      <div className="flex flex-wrap items-center gap-3">
+        <Button type="submit" className="grow sm:grow-0">
+          {hu.form.submit}
+        </Button>
         <Button type="button" variant="ghost" size="sm" onClick={onClear}>
           {hu.paceTool.clear}
         </Button>

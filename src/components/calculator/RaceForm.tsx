@@ -23,11 +23,13 @@ interface Props {
   initial: RaceFormValues;
   onResult: (race: Race) => void;
   onClear: () => void;
+  /** Show the "recent all-out race" advice under the buttons (default true). */
+  advice?: boolean;
 }
 
 const TIME_FIELDS = ['hours', 'minutes', 'seconds'] as const;
 
-export function RaceForm({ initial, onResult, onClear }: Props) {
+export function RaceForm({ initial, onResult, onClear, advice = true }: Props) {
   const id = useId();
   const [values, setValues] = useState(initial);
   const [errors, setErrors] = useState<RaceFormError[]>([]);
@@ -69,7 +71,12 @@ export function RaceForm({ initial, onResult, onClear }: Props) {
   }
 
   return (
-    <form onSubmit={submit} noValidate className="flex flex-col gap-5" aria-label="Versenyeredmény">
+    <form
+      onSubmit={submit}
+      noValidate
+      className="flex h-full flex-col gap-5"
+      aria-label="Versenyeredmény"
+    >
       <div className="flex flex-col gap-2">
         <label htmlFor={`${id}-distance`} className="text-sm font-medium">
           {hu.form.distance}
@@ -157,7 +164,8 @@ export function RaceForm({ initial, onResult, onClear }: Props) {
         </p>
       )}
 
-      <div className="flex flex-wrap items-center gap-3">
+      {/* mt-auto: in a stretched card the buttons sit at the bottom, level with siblings. */}
+      <div className="mt-auto flex flex-wrap items-center gap-3">
         <Button type="submit" className="grow sm:grow-0">
           {hu.form.submit}
         </Button>
@@ -165,7 +173,7 @@ export function RaceForm({ initial, onResult, onClear }: Props) {
           {hu.form.clear}
         </Button>
       </div>
-      <p className="text-sm text-muted">{hu.form.advice}</p>
+      {advice && <p className="text-sm text-muted">{hu.form.advice}</p>}
     </form>
   );
 }

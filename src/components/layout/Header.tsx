@@ -1,5 +1,5 @@
 import { ChevronDownIcon } from 'lucide-react';
-import { Link, useLocation } from 'react-router';
+import { Link, NavLink, useLocation } from 'react-router';
 import { buttonVariants } from '@/components/ui/button';
 import {
   DropdownMenu,
@@ -41,6 +41,18 @@ export function Header() {
           <a href={anchor('edzo')} className="hidden underline-offset-4 hover:underline md:inline">
             {hu.nav.coach}
           </a>
+          {/* Wide screens: the stand-alone tool pages as direct links; the menu still lists all. */}
+          {toolsMenu.items
+            .filter((item) => !item.to.startsWith('/?') && item.to !== '/')
+            .map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                className="hidden underline-offset-4 hover:underline aria-[current=page]:underline xl:inline"
+              >
+                {item.label}
+              </NavLink>
+            ))}
           <DropdownMenu>
             <DropdownMenuTrigger className="flex cursor-pointer items-center gap-1 rounded-full px-2 py-2 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">
               {toolsMenu.label}
