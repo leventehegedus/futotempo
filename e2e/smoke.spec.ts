@@ -17,7 +17,7 @@ test('zones: enter a result, see paces, open the shared link, download the card'
     ['Intervall', '3:51–4:01'],
     ['Ismétlő', '3:37–3:43'],
   ] as const) {
-    const card = page.getByRole('article', { name: zone });
+    const card = page.getByRole('article', { name: new RegExp(zone) });
     await expect(card).toBeVisible();
     await expect(card).toContainText(pace);
   }
@@ -27,7 +27,7 @@ test('zones: enter a result, see paces, open the shared link, download the card'
   const shared = await page.context().newPage();
   await shared.goto('/?d=5000&t=1200');
   await expect(shared.getByText('49,8', { exact: true })).toBeVisible();
-  await expect(shared.getByRole('article', { name: 'Küszöb' })).toContainText('4:16');
+  await expect(shared.getByRole('article', { name: /Küszöb/ })).toContainText('4:16');
 
   const download = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Kártya letöltése (PNG)' }).click();

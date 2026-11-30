@@ -34,7 +34,7 @@ export function cardModel(
     scoreLabel: hu.results.scoreLabel,
     score: formatScore(score),
     zones: computeZones(score, race, n).map((z, i) => ({
-      index: String(i + 1).padStart(2, '0'),
+      index: hu.results.zoneLabel(i + 1),
       name: zoneCopy[z.id].name,
       pace:
         z.paceFast === z.paceSlow
