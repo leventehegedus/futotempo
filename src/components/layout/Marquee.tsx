@@ -1,9 +1,8 @@
-import { zoneCopy } from '@/content/hu';
-import { ZONE_IDS } from '@/lib/pace';
+import { hu } from '@/content/hu';
 
-const WORDS = ZONE_IDS.map((id) => zoneCopy[id].name);
+const WORDS = hu.marquee;
 
-/** Huge looping band of the five zone names; decorative, hidden from assistive tech. */
+/** Huge looping band of race distances; decorative, hidden from assistive tech. */
 export function Marquee() {
   // Two identical halves: the animation moves by exactly one half, so the loop is seamless.
   const half = (
