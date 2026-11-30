@@ -21,11 +21,12 @@ export function ZoneCard({ zone, index }: { zone: Zone; index: number }) {
       className="flex flex-col gap-6 rounded-[var(--radius-block)] bg-card p-6 md:p-7"
       aria-labelledby={`zone-${zone.id}`}
     >
-      <header className="flex flex-col gap-3">
-        <h3 id={`zone-${zone.id}`} className="text-3xl">
-          <span className="text-muted">{hu.results.zoneLabel(index + 1)}</span> {copy.name}
+      <header className="flex flex-wrap items-baseline gap-x-4 gap-y-1 font-serif text-3xl md:text-4xl">
+        <h3 id={`zone-${zone.id}`} className="text-[length:inherit]">
+          <span className="mr-2 text-muted">{index + 1}</span>
+          {copy.name}
         </h3>
-        <p className="font-serif text-5xl leading-none tracking-[-0.02em] tabular-nums md:text-6xl">
+        <p className="tabular-nums">
           {range ? (
             <>
               {formatPace(zone.paceFast)}–{formatPace(zone.paceSlow)}
@@ -33,7 +34,7 @@ export function ZoneCard({ zone, index }: { zone: Zone; index: number }) {
           ) : (
             formatPace(zone.paceFast)
           )}
-          <span className="ml-1.5 font-sans text-base font-light tracking-normal text-muted">
+          <span className="ml-1.5 font-sans text-base font-light text-muted">
             {hu.results.perKm}
           </span>
         </p>
