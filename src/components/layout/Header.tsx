@@ -16,11 +16,11 @@ export function Header() {
           {SITE_NAME}
         </Link>
         <nav aria-label="Fő navigáció" className="flex items-center gap-5 text-sm font-medium">
-          <a href="#eredmeny" className="hidden underline-offset-4 hover:underline sm:inline">
-            {hu.nav.results}
+          <a href="#modszer" className="hidden underline-offset-4 hover:underline sm:inline">
+            {hu.nav.method}
           </a>
-          <a href="#varhato-idok" className="hidden underline-offset-4 hover:underline sm:inline">
-            {hu.nav.predictions}
+          <a href="#edzo" className="hidden underline-offset-4 hover:underline sm:inline">
+            {hu.nav.coach}
           </a>
           <a href="#kalkulator" className={buttonVariants({ size: 'sm' })}>
             {hu.nav.cta}

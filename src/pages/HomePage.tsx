@@ -1,20 +1,16 @@
-import { useEffect, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { RaceForm } from '@/components/calculator/RaceForm';
 import { EMPTY_FORM, raceToForm, type Race } from '@/components/calculator/schema';
 import { PaceToolForm } from '@/components/pace-tool/PaceToolForm';
-import {
-  PaceToolEmpty,
-  PaceToolHelp,
-  PaceToolResults,
-} from '@/components/pace-tool/PaceToolResults';
 import {
   INITIAL_PACE_TOOL,
   computePaceTool,
   givenFromPaceState,
   paceStateFromGiven,
 } from '@/components/pace-tool/state';
+import { CoachBlock } from '@/components/coach/CoachBlock';
+import { MethodSection } from '@/components/method/MethodSection';
 import { Results } from '@/components/results/Results';
-import { ShareBar } from '@/components/share/ShareBar';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { hu } from '@/content/hu';
 import { RIEGEL, assessResult, formatScore } from '@/lib/pace';
@@ -22,6 +18,9 @@ import { loadStored, saveStored } from '@/state/storage';
 import { parseUrlState, toSearch, type SplitKm, type UrlState } from '@/state/url';
 
 export type Tool = UrlState['tool'];
+
+// The pace tool's results are only needed once that tab is open.
+const PaceToolSection = lazy(() => import('@/components/pace-tool/PaceToolSection'));
 
 /** Initial state: URL parameters first, then remembered inputs, then empty. */
 function initialState() {
@@ -167,27 +166,22 @@ export function HomePage() {
           />
         )}
         {tool === 'pace' && (
-          <>
-            {paceResult ? (
-              <>
-                <PaceToolResults
-                  result={paceResult}
-                  splitKm={splitKm}
-                  showPartial={showPartial}
-                  n={n}
-                  onSplitKm={setSplitKm}
-                  onShowPartial={setShowPartial}
-                  onNChange={setN}
-                />
-                <ShareBar />
-              </>
-            ) : (
-              <PaceToolEmpty />
-            )}
-            <PaceToolHelp />
-          </>
+          <Suspense fallback={null}>
+            <PaceToolSection
+              result={paceResult}
+              splitKm={splitKm}
+              showPartial={showPartial}
+              n={n}
+              onSplitKm={setSplitKm}
+              onShowPartial={setShowPartial}
+              onNChange={setN}
+            />
+          </Suspense>
         )}
       </div>
+
+      <MethodSection />
+      <CoachBlock />
     </Tabs>
   );
 }

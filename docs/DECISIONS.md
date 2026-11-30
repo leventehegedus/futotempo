@@ -52,6 +52,17 @@ Decisions made while building, with reasons. Items marked **Open** need the owne
 - **Result card**: drawn on a 1080×1350 canvas (`src/components/share/renderCard.ts`, loaded on demand), waits for every font face with an ő/ű sample first. Shows the input, score, all five zone paces, four predictions, the word "becslés", the disclaimer and the site address (`location.host`). Verified in desktop Chromium (Playwright); **iOS Safari and Android Chrome are untested**.
 - **Playwright smoke tests** (`e2e/`) run against the production build (`vite preview`) and in CI.
 
+## Release 1 polish
+
+- **Coaching block** on a stone band after the method section; text, contact and button only from `src/content/coach.ts`. Contact is the dummy `pelda@example.com` (TODO). An optional photo slot (`coach.photo`) is hidden while empty.
+- **Header anchors** point to sections that always exist ("Hogyan számolunk?", "Edzés", calculator). Plain hash links keep the share query string.
+- **`vercel.json` instead of `vercel.ts`**: static config needs no extra `@vercel/config` dependency. Includes a strict CSP; `geolocation=()` in Permissions-Policy must be relaxed if the weather tool's "Helyzetem" is ever enabled.
+- **Static OG image** `public/og.png` (1200×630), rendered once from our own fonts and tokens. `og:image` is relative until the domain is known (open item in README).
+- **Zod mini** (`zod/mini`) instead of classic Zod: same checks, about 19 kB gzip less JavaScript.
+- **Pace tool results are lazy-loaded**; the result card renderer too.
+- **Lighthouse (local, production build)**: desktop 100/100/100/100. Mobile: accessibility, best practices and SEO 100; performance 86–93 across runs (total blocking time fluctuates on the local machine; FCP about 2.6 s on simulated slow 4G, as the page is client-rendered). Re-check on the deployed site. Prerendering the static shell is the next lever if needed.
+- **Untested**: real iOS Safari and Android Chrome (card download, numeric keyboards, Web Share), screen readers other than the accessibility tree checks.
+
 ## Content
 
 - **Zone explanations in `src/content/hu.ts` are a draft awaiting the owner's review as a coach.**
