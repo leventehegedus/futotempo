@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import * as z from 'zod/mini';
 import { DISTANCE_LIMITS, RIEGEL, assessResult, type Solve } from '@/lib/pace';
 
 /**
@@ -26,29 +26,32 @@ export interface PaceUrlState {
 
 export type UrlState = ZonesUrlState | PaceUrlState;
 
-const num = z.coerce.number().finite();
-const positive = num.positive();
-const nSchema = num.min(RIEGEL.min).max(RIEGEL.max).optional();
+const num = (...checks: Parameters<ReturnType<typeof z.coerce.number>['check']>) =>
+  z.coerce.number().check(z.refine(Number.isFinite), ...checks);
+const positive = num(z.positive());
+const nSchema = z.optional(num(z.minimum(RIEGEL.min), z.maximum(RIEGEL.max)));
 
 const zonesSchema = z
   .object({
-    d: num.min(DISTANCE_LIMITS.min).max(DISTANCE_LIMITS.max),
-    t: num.int().positive(),
+    d: num(z.minimum(DISTANCE_LIMITS.min), z.maximum(DISTANCE_LIMITS.max)),
+    t: num(z.int(), z.positive()),
     n: nSchema,
   })
-  .refine(({ d, t }) => {
-    const s = assessResult(d, t).status;
-    return s === 'ok' || s === 'lowReliability';
-  });
+  .check(
+    z.refine(({ d, t }) => {
+      const s = assessResult(d, t).status;
+      return s === 'ok' || s === 'lowReliability';
+    }),
+  );
 
 const paceSchema = z.object({
   tool: z.literal('tempo'),
   calc: z.enum(['time', 'pace', 'distance']),
-  km: positive.optional(),
-  t: positive.optional(),
-  p: positive.optional(),
-  split: z.enum(['1', '2', '5']).optional(),
-  partial: z.enum(['0', '1']).optional(),
+  km: z.optional(positive),
+  t: z.optional(positive),
+  p: z.optional(positive),
+  split: z.optional(z.enum(['1', '2', '5'])),
+  partial: z.optional(z.enum(['0', '1'])),
   n: nSchema,
 });
 

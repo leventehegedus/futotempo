@@ -8,14 +8,21 @@ Hungarian running pace and training zone calculator. Static SPA (React 18 + Vite
 - `pnpm lint && pnpm typecheck && pnpm test && pnpm build` (must all pass before a commit)
 - `pnpm test:e2e` (Playwright smoke test)
 - `pnpm format` (Prettier)
+- After `pnpm dlx shadcn add`: remove the stray `cn` package it adds and import `cn` from `@/lib/utils`.
 
 ## Structure
 
 - `src/lib/` pure, dependency-free calculation functions with tests (`pace/`, later `heart/`, `weather/`, `energy/`)
 - `src/lib/pace/__tests__/fixtures/reference.ts` regression fixtures. Never edit a fixture to make a test pass; investigate and report.
 - `src/content/` all UI copy (`hu.ts`, `coach.ts`)
-- `src/components/` UI (`ui/`, `calculator/`, `results/`, `share/`, `coach/`)
+- `src/components/` UI (`ui/` restyled shadcn, `calculator/`, `pace-tool/`, `results/`, `share/`, `coach/`, `method/`, `layout/`)
+- `src/state/` URL parameters and remembered inputs (Zod mini)
+- `e2e/` Playwright smoke tests
 - `docs/METHOD.md` formulas and sources, `docs/DECISIONS.md` decisions and open items, `docs/PROVIDERS.md` external services
+
+## Workflow
+
+- One branch per block of work; push it, merge into `main` after CI passes.
 
 ## Hard rules
 

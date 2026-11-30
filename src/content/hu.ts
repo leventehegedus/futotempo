@@ -11,8 +11,8 @@ export const DISCLAIMER = 'Az eredmény becslés, nem helyettesíti az edzői va
 
 export const hu = {
   nav: {
-    results: 'Tempók',
-    predictions: 'Várható idők',
+    method: 'Hogyan számolunk?',
+    coach: 'Edzés',
     cta: 'Számolj',
     skip: 'Ugrás a kalkulátorhoz',
   },
@@ -197,6 +197,47 @@ export const hu = {
     basedOn: (race: string) => `${race} versenyeredmény alapján`,
     estimate: 'becslés',
     predictions: 'Várható idők',
+  },
+  method: {
+    heading: 'Hogyan számolunk?',
+    intro: 'Röviden arról, honnan jönnek a számok, és mire figyelj, amikor használod őket.',
+    sourcesLabel: 'Források',
+    items: [
+      {
+        title: 'Az edzettségi pontszám',
+        body: 'Két publikált regressziós egyenletet használunk (J. Daniels és J. Gilbert, Oxygen Power, 1979). Az egyik megadja, mennyi oxigénbe kerül egy adott sebességű futás, a másik azt, hogy a maximum hányad részét lehet tartani adott ideig. A kettő hányadosa a pontszám. Ez becslés, nem laborban mért érték.',
+      },
+      {
+        title: 'Az öt zóna a mi választásunk',
+        body: 'Az egyenletek publikáltak, a zónák pontos helye viszont a mi döntésünk: az ilyen edzésrendszerekben szokásos intenzitástartományokon belül választottunk egy-egy értéket. A maratoni tempó a becsült maratoni versenytempó, az ismétlő tempó a becsült 1500 m-es versenytempó.',
+      },
+      {
+        title: 'Várható idők',
+        body: 'A pontszámból visszaszámoljuk, milyen idő adná ugyanezt a pontszámot más távokon. Mellette a Riegel-képlet becslése áll, amely csak a távok arányából számol. A két módszer eltérhet, és egyik sem garancia.',
+      },
+      {
+        title: 'Mire nem figyel a számítás?',
+        body: 'Az egyenletek sok futó átlagát írják le, nem a te egyéni futógazdaságosságodat. Nem számolnak az időjárással, a terepszintkülönbséggel vagy azzal, mennyire készültél kifejezetten egy távra. Egyetlen verseny egyetlen adatpont.',
+      },
+      {
+        title: 'Független eszköz',
+        body: 'Ez az oldal független. Nem áll kapcsolatban a hivatkozott szerzőkkel vagy más kalkulátorokkal, és ők nem ajánlják. A beírt adataid nem hagyják el a készülékedet.',
+      },
+    ],
+    sources: [
+      {
+        label:
+          'Smyth, Lawlor, Berndsen, Feely: Recommendations for marathon runners, User Modeling and User-Adapted Interaction (nyílt hozzáférés, 7. és 8. egyenlet)',
+        href: 'https://doi.org/10.1007/s11257-021-09299-3',
+      },
+      {
+        label: 'Riegel, P. S.: Athletic records and human endurance, American Scientist 69 (1981)',
+        href: null,
+      },
+    ] as { label: string; href: string | null }[],
+  },
+  coach: {
+    emailLabel: 'E-mail:',
   },
   notFound: {
     title: 'Ez az oldal nem létezik.',

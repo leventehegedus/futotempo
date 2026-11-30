@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import * as z from 'zod/mini';
 import { DISTANCE_LIMITS, RACE_PRESETS, assessResult, parseKm } from '@/lib/pace';
 
 export const CUSTOM = 'custom';
@@ -28,12 +28,13 @@ export type RaceFormError =
   'customDistance' | 'distanceOutOfRange' | 'invalidTime' | 'tooSlow' | 'tooFast';
 
 const timeField = (max: number) =>
-  z
-    .string()
-    .trim()
-    .regex(/^\d*$/)
-    .transform((v) => (v === '' ? 0 : Number(v)))
-    .pipe(z.number().int().min(0).max(max));
+  z.pipe(
+    z.pipe(
+      z.string().check(z.trim(), z.regex(/^\d*$/)),
+      z.transform((v: string) => (v === '' ? 0 : Number(v))),
+    ),
+    z.number().check(z.int(), z.minimum(0), z.maximum(max)),
+  );
 
 const timeSchema = z.object({
   hours: timeField(99),
