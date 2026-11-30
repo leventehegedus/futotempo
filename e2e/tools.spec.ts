@@ -21,7 +21,7 @@ test('heart rate zones: Karvonen zone 2 for age 35, resting 55', async ({ page }
   await page.locator('label', { hasText: 'Karvonen' }).click();
   await page.getByRole('textbox', { name: /Nyugalmi pulzus/ }).fill('55');
   await expect(page.locator('main')).toContainText('184');
-  await expect(page.locator('li', { hasText: '2. zóna' })).toContainText('132–145');
+  await expect(page.locator('li', { hasText: 'Zóna 2' })).toContainText('132–145');
   expect(page.url()).not.toContain('?');
   expect(await page.evaluate(() => Object.keys(localStorage))).toEqual([]);
 });

@@ -46,7 +46,30 @@ export const heartCopy = {
   hrMaxEstimated: 'Maximális pulzus (becsült)',
   hrMaxEstimateNote:
     'Tanaka-képlettel becsülve (208 − 0,7 × életkor). Ez átlagos érték: egyénenként jelentősen eltérhet a valóditól.',
-  zone: (i: number) => `${i}. zóna`,
+  zone: (i: number) => `Zóna ${i}`,
+  /** One entry per heart rate zone, from lowest to highest. */
+  zoneInfo: [
+    {
+      name: 'Nagyon könnyű',
+      goal: 'Bemelegítés, levezetés és aktív pihenés. Alig érzed a terhelést.',
+    },
+    {
+      name: 'Könnyű, alapozó',
+      goal: 'Az alap-állóképesség építése. Ebben telik a hosszú, nyugodt futások nagy része.',
+    },
+    {
+      name: 'Közepes',
+      goal: 'Egyenletes, tempósabb aerob munka, amely a szívet és a keringést is jobban terheli.',
+    },
+    {
+      name: 'Kemény',
+      goal: 'A versenytempó környéke. Itt tanulod hosszabban tartani a kemény, de még kontrollált terhelést.',
+    },
+    {
+      name: 'Maximális',
+      goal: 'Rövid, nagyon kemény szakaszok a gyorsaságért és a maximális oxigénfelvételért.',
+    },
+  ],
   notPaceZones:
     'Ez az öt pulzuszóna nem ugyanaz, mint az edzéstempók öt zónája, és nem lehet egyiket a másikra fordítani.',
   influences:
