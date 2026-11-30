@@ -94,6 +94,8 @@
   }
   html {
     scroll-behavior: smooth;
+    /* Keep anchor targets and scrolled-to results clear of the sticky header (h-16). */
+    scroll-padding-top: 4.5rem;
   }
 }
 

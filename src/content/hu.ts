@@ -89,6 +89,8 @@ export const hu = {
     scoreColumn: 'Pontszám alapján',
     note: 'Ezek az idők azt feltételezik, hogy a céltávra megfelelően felkészültél. Rövid versenyből számolva a maratoni becslés általában túl optimista.',
   },
+  /** Words in the looping band above the footer (shown uppercase). */
+  marquee: ['5k', '10k', 'Félmaraton', 'Maraton'],
   footer: {
     signOffLine1: 'Jó edzést,',
     signOffLine2: 'és jó versenyt!',
