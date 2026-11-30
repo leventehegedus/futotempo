@@ -17,7 +17,7 @@ export function Header() {
   const anchor = (hash: string) => (home ? `#${hash}` : `/#${hash}`);
 
   return (
-    <header className="surface-dark bg-ink text-paper">
+    <header className="surface-dark sticky top-0 z-40 bg-ink text-paper">
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded-none focus:bg-ink focus:px-5 focus:py-2.5 focus:text-white"
