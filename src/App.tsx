@@ -9,6 +9,7 @@ const HeartPage = lazy(() => import('@/pages/tools/HeartPage'));
 const WeatherPage = lazy(() => import('@/pages/tools/WeatherPage'));
 const Vo2Page = lazy(() => import('@/pages/tools/Vo2Page'));
 const EnergyPage = lazy(() => import('@/pages/tools/EnergyPage'));
+const CoachPage = lazy(() => import('@/pages/CoachPage'));
 
 export function App() {
   return (
@@ -23,6 +24,7 @@ export function App() {
               <Route path="/idojaras" element={<WeatherPage />} />
               <Route path="/vo2max" element={<Vo2Page />} />
               <Route path="/kaloria" element={<EnergyPage />} />
+              <Route path="/edzestervezes" element={<CoachPage />} />
               <Route path="*" element={<NotFoundPage />} />
             </Routes>
           </Suspense>

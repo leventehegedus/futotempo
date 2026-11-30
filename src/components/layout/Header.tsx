@@ -1,5 +1,5 @@
 import { ChevronDownIcon } from 'lucide-react';
-import { Link, NavLink, useLocation } from 'react-router';
+import { Link, NavLink } from 'react-router';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -11,11 +11,6 @@ import { toolsMenu } from '@/content/tools';
 import { cn } from '@/lib/utils';
 
 export function Header() {
-  const { pathname } = useLocation();
-  const home = pathname === '/';
-  // On the home page, plain hash links keep the share query; elsewhere go home first.
-  const anchor = (hash: string) => (home ? `#${hash}` : `/#${hash}`);
-
   return (
     <header className="surface-dark sticky top-0 z-40 bg-ink text-paper">
       <a
@@ -29,15 +24,12 @@ export function Header() {
           {SITE_NAME}
         </Link>
         <nav aria-label="Fő navigáció" className="label-mono flex items-center gap-4 sm:gap-5">
-          <a
-            href={anchor('modszer')}
-            className="hidden underline-offset-4 hover:underline md:inline"
+          <NavLink
+            to="/edzestervezes"
+            className="underline-offset-4 hover:underline aria-[current=page]:underline"
           >
-            {hu.nav.method}
-          </a>
-          <a href={anchor('edzo')} className="hidden underline-offset-4 hover:underline md:inline">
             {hu.nav.coach}
-          </a>
+          </NavLink>
           {/* Wide screens: every tool as a direct link, no menu. Home items reload: the
               home page reads its tool from the URL on load. */}
           {toolsMenu.items.map((item) => {

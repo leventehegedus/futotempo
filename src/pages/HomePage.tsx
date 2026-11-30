@@ -8,7 +8,6 @@ import {
   givenFromPaceState,
   paceStateFromGiven,
 } from '@/components/pace-tool/state';
-import { CoachBlock } from '@/components/coach/CoachBlock';
 import { MethodSection } from '@/components/method/MethodSection';
 import { Predictions } from '@/components/results/Predictions';
 import { Results } from '@/components/results/Results';
@@ -179,7 +178,6 @@ export function HomePage() {
       </div>
 
       <MethodSection />
-      <CoachBlock />
     </>
   );
 }

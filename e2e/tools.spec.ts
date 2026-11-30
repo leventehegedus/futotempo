@@ -24,6 +24,18 @@ test('header reaches the tools, and each tool page loads directly', async ({ pag
   }
 });
 
+test('coaching page is in the menu; the coaching block sits under the band on other pages', async ({
+  page,
+}) => {
+  await page.goto('/pulzus');
+  await expect(page.getByRole('link', { name: 'Hogyan számolunk?' })).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'Segítsek a felkészülésben?' })).toBeVisible();
+  await page.getByRole('link', { name: 'Edzéstervezés' }).click();
+  await expect(page).toHaveURL(/\/edzestervezes$/);
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Edzéstervezés');
+  await expect(page.getByRole('heading', { name: 'Segítsek a felkészülésben?' })).toHaveCount(1);
+});
+
 test('heart rate zones: Karvonen zone 2 for age 35, resting 55', async ({ page }) => {
   await page.goto('/pulzus');
   await page.getByRole('textbox', { name: 'Életkor (év)' }).fill('35');
