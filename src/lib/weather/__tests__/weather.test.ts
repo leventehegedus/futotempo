@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { formatPace } from '../../pace/format';
 import { adjustPace, dewPointC, heatSumF, slowdown, weatherWarnings } from '..';
 
 describe('weather', () => {
@@ -16,6 +17,15 @@ describe('weather', () => {
     expect(slowdown(110.01, 'continuous')).toEqual({ ok: true, lowPct: 0.5, highPct: 1 });
     expect(slowdown(180, 'continuous')).toEqual({ ok: true, lowPct: 8, highPct: 10 });
     expect(slowdown(180.1, 'continuous')).toEqual({ ok: false, reason: 'tooHot' });
+  });
+
+  it("reproduces the source's worked example (74 °F + 71 °F, 7:00 per mile)", () => {
+    const s = slowdown(74 + 71, 'continuous');
+    expect(s).toEqual({ ok: true, lowPct: 3, highPct: 4.5 });
+    if (!s.ok) return;
+    expect(formatPace(420 * (1 + s.lowPct / 100))).toBe('7:13');
+    expect(formatPace(420 * (1 + s.highPct / 100))).toBe('7:19');
+    expect(slowdown(145, 'repetitions')).toEqual({ ok: true, lowPct: 1.5, highPct: 2.25 });
   });
 
   it('halves the percentage for repetitions', () => {

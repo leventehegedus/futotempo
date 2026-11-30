@@ -6,7 +6,7 @@ import { Segmented } from '@/components/ui/segmented';
 import { weatherCopy as t } from '@/content/tools';
 import { formatDuration, formatPace, parseClock, parseKm } from '@/lib/pace';
 import { parseNumber } from '@/lib/parse';
-import { WEATHER_LIMITS, adjustPace, cToF, weatherWarnings, type SessionType } from '@/lib/weather';
+import { WEATHER_LIMITS, adjustPace, weatherWarnings, type SessionType } from '@/lib/weather';
 
 const EMPTY = {
   temp: '',
@@ -23,7 +23,9 @@ const EMPTY = {
 const inRange = (v: number | null, r: { min: number; max: number }) =>
   v !== null && v >= r.min && v <= r.max;
 const pct = (v: number) => v.toString().replace('.', ',');
-const one = (v: number) => v.toFixed(1).replace('.', ',');
+/** "a–b", or a single value when both ends display the same (no slowdown). */
+const range = (fast: number, slow: number, fmt: (v: number) => string) =>
+  fmt(fast) === fmt(slow) ? fmt(fast) : `${fmt(fast)}–${fmt(slow)}`;
 
 export default function WeatherPage() {
   const id = useId();
@@ -63,7 +65,7 @@ export default function WeatherPage() {
 
   const announce = r
     ? r.slowdown.ok && r.pace
-      ? `${t.adjustedPace}: ${formatPace(r.pace.fast)}–${formatPace(r.pace.slow)} /km`
+      ? `${t.adjustedPace}: ${range(r.pace.fast, r.pace.slow, formatPace)} /km`
       : t.tooHot
     : '';
 
@@ -182,17 +184,7 @@ export default function WeatherPage() {
           <h2 id="w-results" className="h2-display">
             {t.resultsHeading}
           </h2>
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            <StatTile label={t.dewPoint} unit="°C">
-              {one(r.dewPointC)}
-            </StatTile>
-            <StatTile
-              label={t.sum}
-              unit="°F"
-              note={`${one(cToF(temp ?? 0))} + ${one(cToF(r.dewPointC))}`}
-            >
-              {one(r.sumF)}
-            </StatTile>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {r.slowdown.ok && r.pace ? (
               <>
                 <StatTile
@@ -205,11 +197,11 @@ export default function WeatherPage() {
                     : `${pct(r.slowdown.lowPct)}–${pct(r.slowdown.highPct)}`}
                 </StatTile>
                 <StatTile label={t.adjustedPace} unit="/km">
-                  {formatPace(r.pace.fast)}–{formatPace(r.pace.slow)}
+                  {range(r.pace.fast, r.pace.slow, formatPace)}
                 </StatTile>
                 {r.finish && (
                   <StatTile label={t.finish}>
-                    {formatDuration(r.finish.fast)}–{formatDuration(r.finish.slow)}
+                    {range(r.finish.fast, r.finish.slow, formatDuration)}
                   </StatTile>
                 )}
               </>
@@ -223,8 +215,11 @@ export default function WeatherPage() {
             )}
           </div>
           <div className="flex max-w-2xl flex-col gap-3 text-[15px] leading-relaxed">
-            {r.slowdown.ok && r.slowdown.highPct === 0 && <p>{t.noSlowdown}</p>}
-            <p>{t.rangeNote}</p>
+            {r.slowdown.ok && r.slowdown.highPct === 0 ? (
+              <p>{t.noSlowdown}</p>
+            ) : (
+              <p>{t.rangeNote}</p>
+            )}
             <p className="text-sm text-muted">{t.credit}</p>
           </div>
         </section>

@@ -121,8 +121,6 @@ export const weatherCopy = {
     wind: 'Adj meg 0 és 150 km/h közötti szélsebességet.',
   },
   resultsHeading: 'Becslés a mai körülményekre',
-  dewPoint: 'Harmatpont',
-  sum: 'Hőmérséklet + harmatpont',
   slowdown: 'Várható lassulás',
   adjustedPace: 'Igazított tempó',
   finish: 'Várható idő a távon',
