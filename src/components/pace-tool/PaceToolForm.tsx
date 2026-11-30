@@ -5,8 +5,9 @@ import { hu } from '@/content/hu';
 import { FINISH_DISTANCES, formatKm, type PaceResult } from '@/lib/pace';
 import { cn } from '@/lib/utils';
 import {
-  FIELDS,
+  SOLVE_ORDER,
   editField,
+  fieldOrder,
   formatCalculated,
   invalidFields,
   setSolve,
@@ -39,7 +40,7 @@ export function PaceToolForm({ state, result, onChange, onClear, onSubmit }: Pro
       <fieldset className="flex flex-col gap-2">
         <legend className="label-mono mb-2">{hu.paceTool.solveLabel}</legend>
         <div className="grid grid-cols-3 gap-1 rounded-none border border-input p-1">
-          {FIELDS.map((f) => (
+          {SOLVE_ORDER.map((f) => (
             <label
               key={f}
               className={cn(
@@ -61,7 +62,7 @@ export function PaceToolForm({ state, result, onChange, onClear, onSubmit }: Pro
         </div>
       </fieldset>
 
-      {FIELDS.map((f) => {
+      {fieldOrder(state.solve).map((f) => {
         const calculated = state.solve === f;
         const bad = invalid.includes(f);
         const value = calculated ? (result ? formatCalculated(f, result) : '') : state.values[f];
@@ -82,12 +83,13 @@ export function PaceToolForm({ state, result, onChange, onClear, onSubmit }: Pro
               autoComplete="off"
               placeholder={calculated ? '' : hu.paceTool.placeholders[f]}
               value={value}
+              readOnly={calculated}
               onChange={(e) => onChange(editField(state, f, e.target.value))}
               aria-invalid={bad ? true : undefined}
               aria-describedby={bad ? `${id}-${f}-err` : calculated ? `${id}-calc-hint` : undefined}
               className={cn(
                 'font-sans tabular-nums',
-                calculated && 'border-dashed border-ink/50 bg-paper',
+                calculated && 'cursor-default border-dashed border-ink/50 bg-card',
               )}
             />
             {calculated && (
@@ -100,7 +102,7 @@ export function PaceToolForm({ state, result, onChange, onClear, onSubmit }: Pro
                 {hu.paceTool.errors[f]}
               </p>
             )}
-            {f === 'distance' && (
+            {f === 'distance' && !calculated && (
               <div role="group" aria-label={hu.paceTool.presets} className="flex flex-wrap gap-1.5">
                 {FINISH_DISTANCES.map((d) => (
                   <button

@@ -1,5 +1,4 @@
 import { useId } from 'react';
-import { Predictions } from '@/components/results/Predictions';
 import { hu } from '@/content/hu';
 import {
   finishTimes,
@@ -18,10 +17,8 @@ interface Props {
   result: PaceResult;
   splitKm: SplitKm;
   showPartial: boolean;
-  n: number;
   onSplitKm: (k: SplitKm) => void;
   onShowPartial: (v: boolean) => void;
-  onNChange: (n: number) => void;
 }
 
 const km = (v: number) => `${formatKm(v, 4)} km`;
@@ -154,8 +151,6 @@ export function PaceToolResults(p: Props) {
           </dl>
         </section>
       </div>
-
-      <Predictions metres={r.metres} seconds={r.timeSec} n={p.n} onNChange={p.onNChange} />
     </div>
   );
 }

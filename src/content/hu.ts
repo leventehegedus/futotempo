@@ -59,16 +59,10 @@ export const hu = {
       'Ebben a tartományban a becslés kevésbé megbízható. Kezeld óvatosan a számokat, és hallgass inkább az érzéseidre.',
   },
   results: {
-    heading: 'A becsült tempóid',
-    scoreLabel: 'Edzettségi pontszám',
-    scoreNote:
-      'Egyetlen versenyeredményből számolt becslés az állóképességedről. Nem laborban mért érték.',
-    yourRace: 'A versenyed',
-    racePace: 'Átlagtempód',
     perKm: '/km',
     zonesHeading: 'Edzések',
     zonesIntro:
-      'Lassútól a gyorsig. Mind az öt egyformán fontos: a jó edzéshét több zónát is használ. Minden tempó sáv: a maraton- és a gyorsasági tempó két vége két becslés (edzettségi pontszám és Riegel-képlet), a többi zóna az intenzitássáv két szélét mutatja.',
+      'Lassútól a gyorsig. Mind az öt egyformán fontos: a jó edzéshét több zónát is használ. Minden tempó sáv: a maraton- és a gyorsasági tempó két vége két becslés (oxigénmodell és Riegel-képlet), a többi zóna az intenzitássáv két szélét mutatja.',
     effortNote:
       'A tempók iránymutatások. Melegben, szélben, emelkedőn vagy fáradtan az érzésre hallgass, ne a számra: ilyenkor a lassabb futás a helyes.',
     splits: 'Idő példatávokon',
@@ -78,15 +72,14 @@ export const hu = {
       commonMistake: 'Gyakori hiba',
       exampleWorkout: 'Példaedzés',
     },
-    announce: (score: string) =>
-      `Kész. Edzettségi pontszám: ${score}. A tempók és a várható idők lent olvashatók.`,
+    announce: 'Kész. Az eredmény, az edzéstempók és a várható idők lent olvashatók.',
   },
   predictions: {
     heading: 'Várható idők más távokon',
     distance: 'Táv',
     time: 'Idő',
     pace: 'Tempó',
-    scoreColumn: 'Pontszám alapján',
+    scoreColumn: 'Oxigénmodell alapján',
     note: 'Ezek az idők azt feltételezik, hogy a céltávra megfelelően felkészültél. Rövid versenyből számolva a maratoni becslés általában túl optimista.',
   },
   /** Words in the looping band above the footer (shown uppercase). */
@@ -98,25 +91,20 @@ export const hu = {
       'Független, ingyenes eszköz. Nem áll kapcsolatban más kalkulátorokkal vagy a hivatkozott szerzőkkel.',
   },
   tools: {
-    label: 'Válassz eszközt',
-    zones: 'Edzéstempók',
-    paceTool: 'Tempó–idő–táv',
-    leadZones:
-      'Add meg egy friss versenyed eredményét, és megmutatjuk a becsült edzéstempóidat öt zónában, a várható versenyidőkkel együtt.',
-    leadPaceTool:
-      'Add meg a három érték közül kettőt: a harmadikat kiszámoljuk, részidőkkel és befutóidőkkel együtt.',
+    paceTool: 'Tempó, idő, táv',
+    lead: 'Add meg a tempó, az idő és a táv közül kettőt, a harmadikat kiszámoljuk. Ha egy friss versenyed távját és idejét adod meg, a becsült edzéstempóidat is megmutatjuk öt zónában, a várható versenyidőkkel együtt.',
   },
   paceTool: {
     solveLabel: 'Mit számoljunk?',
     solve: { time: 'Időt', pace: 'Tempót', distance: 'Távot' },
-    fields: { distance: 'Táv (km)', time: 'Idő', pace: 'Tempó (/km)' },
+    fields: { pace: 'Tempó (perc/km)', time: 'Idő', distance: 'Táv (km)' },
     placeholders: {
       distance: 'pl. 10 vagy 21,0975',
       time: 'pl. 50:00 vagy 1:45:00',
       pace: 'pl. 5:00',
     },
     calculated: 'számolt',
-    calculatedHint: 'Ezt számoljuk. Ha átírod, a következő mezőt számoljuk helyette.',
+    calculatedHint: 'Ezt számoljuk. Ha mást számolnál, válts fent.',
     presets: 'Gyakori távok',
     errors: {
       distance: 'Kilométerben add meg, például 10 vagy 21,0975.',
@@ -144,7 +132,7 @@ export const hu = {
       'Egyenletes tempót feltételezünk. A valóságban az emelkedők, a szél, a meleg és a fáradás is módosítja a részidőket.',
     emptyHeading: 'Itt jelenik meg az eredmény',
     empty:
-      'Adj meg kettőt a három érték közül (táv, idő, tempó), és megmutatjuk a harmadikat, a részidőtáblázatot és a befutóidőket.',
+      'Adj meg kettőt a három érték közül (tempó, idő, táv), és megmutatjuk a harmadikat, a részidőtáblázatot és a befutóidőket. Versenytáv és idő esetén az edzéstempóidat is.',
     finishHeading: 'Befutóidők ezzel a tempóval',
     finishNote:
       'Egyszerű szorzás: ennyi idő alatt érnél célba, ha végig ezt a tempót tartanád. Nem a formádra vonatkozó előrejelzés.',
@@ -169,7 +157,7 @@ export const hu = {
     methodsNote:
       'A két módszer más elven számol, ezért eltérhetnek egymástól. Mindkettő becslés; egyik sem biztos előrejelzés.',
     scoreUnavailable:
-      'A pontszám alapú becsléshez 1,5 és 42,195 km közötti, értelmezhető versenyeredmény kell.',
+      'Az oxigénmodell becsléséhez és az edzéstempókhoz 1,5 és 42,195 km közötti, értelmezhető versenyeredmény kell.',
   },
   mcmillan: {
     heading: 'McMillan-kalkulátor',
@@ -205,16 +193,16 @@ export const hu = {
     sourcesLabel: 'Források',
     items: [
       {
-        title: 'Az edzettségi pontszám',
-        body: 'Két publikált regressziós egyenletet használunk (J. Daniels és J. Gilbert, Oxygen Power, 1979). Az egyik megadja, mennyi oxigénbe kerül egy adott sebességű futás, a másik azt, hogy a maximum hányad részét lehet tartani adott ideig. A kettő hányadosa a pontszám. Ez becslés, nem laborban mért érték.',
+        title: 'Az oxigénmodell',
+        body: 'Két publikált regressziós egyenletet használunk (J. Daniels és J. Gilbert, Oxygen Power, 1979). Az egyik megadja, mennyi oxigénbe kerül egy adott sebességű futás, a másik azt, hogy a maximum hányad részét lehet tartani adott ideig. A versenyeredményedből így egy belső teljesítményértéket kapunk; ezt nem mutatjuk, ebből számoljuk a zónákat és a várható időket. Ez becslés, nem laborban mért érték.',
       },
       {
         title: 'Az öt zóna a mi választásunk',
-        body: 'Az egyenletek publikáltak, a zónák pontos helye viszont a mi döntésünk: az ilyen edzésrendszerekben szokásos intenzitástartományokon belül választottunk sávokat. A maratoni tempó a becsült maratoni, a gyorsasági tempó a becsült 1500 m-es versenytempó; mindkettőnél a sáv két vége az edzettségi pontszám és a Riegel-képlet becslése.',
+        body: 'Az egyenletek publikáltak, a zónák pontos helye viszont a mi döntésünk: az ilyen edzésrendszerekben szokásos intenzitástartományokon belül választottunk sávokat. A maratoni tempó a becsült maratoni, a gyorsasági tempó a becsült 1500 m-es versenytempó; mindkettőnél a sáv két vége az oxigénmodell és a Riegel-képlet becslése.',
       },
       {
         title: 'Várható idők',
-        body: 'A pontszámból visszaszámoljuk, milyen idő adná ugyanezt a pontszámot más távokon. Mellette a Riegel-képlet becslése áll, amely csak a távok arányából számol. A két módszer eltérhet, és egyik sem garancia.',
+        body: 'Az oxigénmodellből visszaszámoljuk, milyen idő felelne meg ugyanannak a teljesítménynek más távokon. Mellette a Riegel-képlet becslése áll, amely csak a távok arányából számol. A két módszer eltérhet, és egyik sem garancia.',
       },
       {
         title: 'Mire nem figyel a számítás?',

@@ -9,7 +9,22 @@ import {
 } from '@/lib/pace';
 
 export type Field = Solve;
-export const FIELDS: readonly Field[] = ['distance', 'time', 'pace'];
+export const FIELDS: readonly Field[] = ['pace', 'time', 'distance'];
+/** Order of the "Mit számoljunk?" choices. */
+export const SOLVE_ORDER: readonly Field[] = ['time', 'pace', 'distance'];
+
+/**
+ * Fields in display order: the two given ones, then the calculated one. Distance leads when
+ * it is given; when distance is calculated, time leads.
+ */
+const FIELD_ORDER: Record<Field, Field[]> = {
+  pace: ['distance', 'time', 'pace'],
+  time: ['distance', 'pace', 'time'],
+  distance: ['time', 'pace', 'distance'],
+};
+export function fieldOrder(solve: Field): Field[] {
+  return FIELD_ORDER[solve];
+}
 
 export interface PaceToolState {
   solve: Field;
@@ -19,20 +34,16 @@ export interface PaceToolState {
 }
 
 export const INITIAL_PACE_TOOL: PaceToolState = {
-  solve: 'time',
+  solve: 'pace',
   values: { distance: '', time: '', pace: '' },
-  order: ['distance', 'pace', 'time'],
+  order: ['distance', 'time', 'pace'],
 };
 
-/**
- * The user typed into `field`. If it was the calculated field, the least recently edited
- * of the other two becomes the calculated one. The typed text is never replaced.
- */
+/** The user typed into a given field. The calculated field is read-only and never edited. */
 export function editField(state: PaceToolState, field: Field, text: string): PaceToolState {
+  if (field === state.solve) return state;
   const order = [field, ...state.order.filter((f) => f !== field)];
-  const solve =
-    field === state.solve ? (order.findLast((f) => f !== field) ?? state.solve) : state.solve;
-  return { solve, values: { ...state.values, [field]: text }, order };
+  return { ...state, values: { ...state.values, [field]: text }, order };
 }
 
 /** Choose the calculated field explicitly. */

@@ -2,7 +2,9 @@
 
 Every value the app shows is an **estimate**. This document lists every formula, its source and its limits.
 
-## 1. Fitness score ("edzettségi pontszám")
+## 1. Fitness score (internal, not shown)
+
+Since 2026-11-30 the score is not shown anywhere (owner: a bare number says little without context). It still drives the zones and the predictions; the UI calls the method "oxigénmodell".
 
 An estimate of aerobic running performance derived from one race result. It is **not** a measured VO2max.
 
@@ -68,7 +70,7 @@ halfway time    = time / 2
 
 **Split table.** Cumulative times come from the unrounded pace and are rounded to whole seconds; each split is the difference of two rounded cumulative times, so the rows always add up to the total. The final partial segment can be hidden; the finish total stays visible.
 
-**Finish times at this pace**: distance × pace for 5, 10, 15 km, half marathon, 30 km and marathon. Arithmetic, not a fitness prediction.
+**Finish times at this pace**: distance × pace for 5 km, 10 km, half marathon and marathon. Arithmetic, not a fitness prediction.
 
 ## 6. Riegel estimate
 
@@ -114,11 +116,10 @@ Band upper limits are the boundaries for decimals (100.4 falls in 101–110). Ad
 
 ## 10. VO2max estimates (`src/lib/vo2max`)
 
-Three separate methods, each with its own result and limits, never averaged. No rating tables.
+Two separate methods, each with its own result and limits, never averaged. No rating tables.
 
 1. **12-minute (Cooper) test**: `VO2max = (metres − 504.9) / 44.73` (K. H. Cooper, JAMA 1968).
 2. **Heart rate ratio**: `VO2max = 15.3 · HRmax / HRrest` (Uth, Sørensen, Overgaard, Pedersen, Eur J Appl Physiol 2004). Studied in a small group of well-trained men aged 21–51; needs a **measured** maximum, not an age estimate.
-3. **From a race result**: the fitness score of section 1, labelled "edzettségi pontszám". An effective value, not a lab measurement.
 
 ## 11. Running calorie estimate (`src/lib/energy`)
 

@@ -1,15 +1,20 @@
 import type { UrlState } from './url';
 import { parseUrlState, toSearch } from './url';
 
-/** Remembered inputs per tool. Stored in the same validated form as the URL; never leaves the device. */
-const KEY = { zones: 'tempozona:zones', pace: 'tempozona:pace' } as const;
+/** Remembered calculator inputs, in the same validated form as the URL; never leaves the device. */
+const KEY = 'tempozona:calc';
+/** Keys of the two former tools, read once as a fallback so nothing remembered is lost. */
+const LEGACY_KEYS = ['tempozona:pace', 'tempozona:zones'];
 
-export function loadStored(tool: UrlState['tool']): UrlState | null {
+export function loadStored(): UrlState | null {
   try {
-    const raw = localStorage.getItem(KEY[tool]);
-    if (raw === null) return null;
-    const parsed = parseUrlState(raw);
-    return parsed !== 'invalid' && parsed?.tool === tool ? parsed : null;
+    for (const key of [KEY, ...LEGACY_KEYS]) {
+      const raw = localStorage.getItem(key);
+      if (raw === null) continue;
+      const parsed = parseUrlState(raw);
+      if (parsed !== 'invalid' && parsed !== null) return parsed;
+    }
+    return null;
   } catch {
     return null;
   }
@@ -18,17 +23,10 @@ export function loadStored(tool: UrlState['tool']): UrlState | null {
 export function saveStored(state: UrlState): void {
   try {
     const search = toSearch(state);
-    if (search) localStorage.setItem(KEY[state.tool], search);
-    else localStorage.removeItem(KEY[state.tool]);
+    if (search) localStorage.setItem(KEY, search);
+    else localStorage.removeItem(KEY);
+    for (const key of LEGACY_KEYS) localStorage.removeItem(key);
   } catch {
     // Storage unavailable (private mode, quota): remembering is optional.
-  }
-}
-
-export function clearStored(tool: UrlState['tool']): void {
-  try {
-    localStorage.removeItem(KEY[tool]);
-  } catch {
-    // ignore
   }
 }
