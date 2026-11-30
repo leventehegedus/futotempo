@@ -96,7 +96,7 @@ export const hu = {
   },
   paceTool: {
     solveLabel: 'Mit számoljunk?',
-    solve: { pace: 'Tempót', time: 'Időt', distance: 'Távot' },
+    solve: { time: 'Időt', pace: 'Tempót', distance: 'Távot' },
     fields: { pace: 'Tempó (/km)', time: 'Idő', distance: 'Táv (km)' },
     placeholders: {
       distance: 'pl. 10 vagy 21,0975',
@@ -104,7 +104,7 @@ export const hu = {
       pace: 'pl. 5:00',
     },
     calculated: 'számolt',
-    calculatedHint: 'Ezt számoljuk. Ha átírod, a következő mezőt számoljuk helyette.',
+    calculatedHint: 'Ezt számoljuk. Ha mást számolnál, válts fent.',
     presets: 'Gyakori távok',
     errors: {
       distance: 'Kilométerben add meg, például 10 vagy 21,0975.',

@@ -3,6 +3,7 @@ import {
   INITIAL_PACE_TOOL,
   computePaceTool,
   editField,
+  fieldOrder,
   formatCalculated,
   givenFromPaceState,
   invalidFields,
@@ -18,16 +19,11 @@ describe('pace tool state', () => {
     expect(formatCalculated('pace', computePaceTool(s)!)).toBe('5:00');
   });
 
-  it('typing into the calculated field switches to the least recently edited other field', () => {
-    let s = editField(INITIAL_PACE_TOOL, 'distance', '10');
-    s = editField(s, 'time', '45:00');
-    s = editField(s, 'pace', '5:00');
-    expect(s.solve).toBe('distance');
-    expect(s.values.pace).toBe('5:00');
-    expect(formatCalculated('distance', computePaceTool(s)!)).toBe('9,00');
-    s = editField(s, 'distance', '12');
-    expect(s.solve).toBe('time');
-    expect(formatCalculated('time', computePaceTool(s)!)).toBe('1:00:00');
+  it('the calculated field is read-only and comes last', () => {
+    const s = editField(INITIAL_PACE_TOOL, 'pace', '5:00');
+    expect(s).toBe(INITIAL_PACE_TOOL);
+    expect(fieldOrder('pace')).toEqual(['time', 'distance', 'pace']);
+    expect(fieldOrder('time')).toEqual(['pace', 'distance', 'time']);
   });
 
   it('setSolve picks the calculated field explicitly', () => {
@@ -39,8 +35,8 @@ describe('pace tool state', () => {
 
   it('reports unparsable given fields only', () => {
     let s = editField(INITIAL_PACE_TOOL, 'distance', 'abc');
-    s = editField(s, 'pace', '5:75');
-    expect(invalidFields(s)).toEqual(['pace', 'distance']);
+    s = editField(s, 'time', '5:75');
+    expect(invalidFields(s)).toEqual(['time', 'distance']);
     expect(computePaceTool(s)).toBeNull();
   });
 });
