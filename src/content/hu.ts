@@ -67,7 +67,7 @@ export const hu = {
     yourRace: 'A versenyed',
     racePace: 'Átlagtempód',
     perKm: '/km',
-    zonesHeading: 'Edzészónák',
+    zonesHeading: 'Edzések',
     zonesIntro:
       'Lassútól a gyorsig. Mind az öt egyformán fontos: a jó edzéshét több zónát is használ. Minden tempó sáv: a maraton- és a gyorsasági tempó két vége két becslés (edzettségi pontszám és Riegel-képlet), a többi zóna az intenzitássáv két szélét mutatja.',
     effortNote:
