@@ -141,7 +141,7 @@ export default function EnergyPage() {
           )}
           <Field
             label={t.duration}
-            inputMode="numeric"
+            inputMode="text"
             placeholder={t.durationPlaceholder}
             optional={v.mode === 'distance'}
             value={v.duration}
