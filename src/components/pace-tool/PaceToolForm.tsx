@@ -72,7 +72,8 @@ export function PaceToolForm({ state, result, onChange, onClear }: Props) {
             </label>
             <Input
               id={`${id}-${f}`}
-              inputMode={f === 'distance' ? 'decimal' : 'numeric'}
+              // time and pace need ':', which numeric keypads lack
+              inputMode={f === 'distance' ? 'decimal' : 'text'}
               autoComplete="off"
               placeholder={calculated ? '' : hu.paceTool.placeholders[f]}
               value={value}
