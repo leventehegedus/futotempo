@@ -68,4 +68,10 @@ describe('weather', () => {
       weatherWarnings({ tempC: 0, windKmh: 0, fullSun: false, slippery: false, eaqi: 2 }),
     ).toEqual([]);
   });
+
+  it('warns without a temperature, e.g. wind only', () => {
+    expect(
+      weatherWarnings({ tempC: null, windKmh: 30, fullSun: false, slippery: false, eaqi: null }),
+    ).toEqual(['wind']);
+  });
 });

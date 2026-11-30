@@ -58,8 +58,9 @@ export default function WeatherPage() {
           session: v.session,
         })
       : null;
+  // Warnings need no temperature: wind, sun, surface or air quality alone are enough.
   const warnings =
-    temp !== null && !err.temp && !err.wind
+    !err.temp && !err.wind
       ? weatherWarnings({ tempC: temp, windKmh: wind, fullSun: v.sun, slippery: v.slippery, eaqi })
       : [];
 
@@ -67,7 +68,9 @@ export default function WeatherPage() {
     ? r.slowdown.ok && r.pace
       ? `${t.adjustedPace}: ${range(r.pace.fast, r.pace.slow, formatPace)} /km`
       : t.tooHot
-    : '';
+    : warnings.length > 0
+      ? t.warningsHeading
+      : '';
 
   return (
     <ToolPage
@@ -229,6 +232,7 @@ export default function WeatherPage() {
           <h2 id="w-warn" className="h2-display">
             {t.warningsHeading}
           </h2>
+          {!r && <p className="max-w-2xl text-[15px] leading-relaxed">{t.noHeatInput}</p>}
           <ul className="border-t border-ink/40">
             {warnings.map((w) => (
               <li

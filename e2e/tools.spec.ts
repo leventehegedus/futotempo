@@ -69,6 +69,15 @@ test('VO2max: the Cooper card shows its result after "Számold ki"', async ({ pa
   await expect(card).toContainText('55,8');
 });
 
+test('weather: wind alone gives a warning without temperature', async ({ page }) => {
+  await page.goto('/idojaras');
+  await page.getByRole('textbox', { name: /Szélsebesség/ }).fill('30');
+  await page.getByRole('button', { name: 'Számold ki' }).click();
+  await expect(page.getByRole('heading', { name: 'Amire még figyelj' })).toBeVisible();
+  await expect(page.locator('main')).toContainText('Szélben a tempó nem mérvadó');
+  await expect(page.getByRole('heading', { name: 'Becslés a mai körülményekre' })).toHaveCount(0);
+});
+
 test('calories: Keytel man 150 bpm, 70 kg, 35 y, 60 min', async ({ page }) => {
   await page.goto('/kaloria');
   await page.locator('label', { hasText: 'Pulzus alapján' }).click();
