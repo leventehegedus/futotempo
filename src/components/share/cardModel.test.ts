@@ -3,7 +3,7 @@ import { DISCLAIMER } from '@/content/hu';
 import { cardModel } from './cardModel';
 
 describe('cardModel', () => {
-  const m = cardModel({ metres: 5000, seconds: 1200 }, 49.8, DISCLAIMER, 'tempozona.hu');
+  const m = cardModel({ metres: 5000, seconds: 1200 }, 49.8, 1.06, DISCLAIMER, 'tempozona.hu');
 
   it('has the input, score, all five zones, predictions and the word "becslés"', () => {
     expect(m.basedOn).toBe('5 km · 20:00 versenyeredmény alapján');

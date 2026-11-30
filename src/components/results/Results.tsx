@@ -21,7 +21,7 @@ export const Results = forwardRef<HTMLHeadingElement, Props>(function Results(
   { race, score, lowReliability, n, onNChange },
   headingRef,
 ) {
-  const zones = computeZones(score);
+  const zones = computeZones(score, race, n);
 
   return (
     <div className="flex flex-col gap-16 md:gap-24">
@@ -76,7 +76,9 @@ export const Results = forwardRef<HTMLHeadingElement, Props>(function Results(
       <ShareBar
         makeCard={async () => {
           const { renderCard } = await import('@/components/share/renderCard');
-          const blob = await renderCard(cardModel(race, score, DISCLAIMER, window.location.host));
+          const blob = await renderCard(
+            cardModel(race, score, n, DISCLAIMER, window.location.host),
+          );
           return { blob, filename: 'tempozona-edzestempok.png' };
         }}
       />

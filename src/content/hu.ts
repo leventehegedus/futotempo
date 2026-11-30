@@ -69,10 +69,11 @@ export const hu = {
     perKm: '/km',
     zonesHeading: 'Öt edzészóna',
     zonesIntro:
-      'Lassútól a gyorsig. Mind az öt egyformán fontos: a jó edzéshét több zónát is használ.',
+      'Lassútól a gyorsig. Mind az öt egyformán fontos: a jó edzéshét több zónát is használ. Minden tempó sáv: a maraton- és az ismétlőtempó két vége két becslés (edzettségi pontszám és Riegel-képlet), a többi zóna az intenzitássáv két szélét mutatja.',
     effortNote:
       'A tempók iránymutatások. Melegben, szélben, emelkedőn vagy fáradtan az érzésre hallgass, ne a számra: ilyenkor a lassabb futás a helyes.',
     splits: 'Idő példatávokon',
+    zoneLabel: (n: number) => `Zóna ${n}`,
     fields: {
       purpose: 'Mire való?',
       feel: 'Milyen érzés?',

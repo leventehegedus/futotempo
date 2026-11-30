@@ -1,5 +1,6 @@
 import { PREDICTION_DISTANCES, ZONE_CONFIG, ZONE_SPLITS } from './config';
 import { predictTime, velocityAt } from './formulas';
+import { RIEGEL, riegel } from './riegel';
 
 export type ZoneId = 'easy' | 'marathon' | 'threshold' | 'interval' | 'repetition';
 
@@ -47,31 +48,71 @@ function splits(fast: number, slow: number, lengths: readonly number[]): Split[]
   }));
 }
 
-/** Single pace (s/km) for a zone that has one value. */
-function singlePace(id: Exclude<ZoneId, 'easy'>, s: number): number {
-  switch (id) {
-    case 'marathon':
-      return racePace(s, ZONE_CONFIG.marathon.raceDistance);
-    case 'threshold':
-      return paceFromVelocity(velocityAt(ZONE_CONFIG.threshold.fraction * s));
-    case 'interval':
-      return paceFromVelocity(velocityAt(ZONE_CONFIG.interval.fraction * s));
-    case 'repetition':
-      return racePace(s, ZONE_CONFIG.repetition.raceDistance);
-  }
+function zone(id: ZoneId, a: number, b: number, lengths: readonly number[]): Zone {
+  const paceFast = Math.min(a, b);
+  const paceSlow = Math.max(a, b);
+  return { id, paceFast, paceSlow, splits: splits(paceFast, paceSlow, lengths) };
 }
 
-/** All five training zones for score s, from the unrounded score. */
-export function computeZones(s: number): Zone[] {
-  return ZONE_IDS.map((id) => {
-    if (id === 'easy') {
-      const paceFast = paceFromVelocity(velocityAt(ZONE_CONFIG.easy.fastFraction * s));
-      const paceSlow = paceFromVelocity(velocityAt(ZONE_CONFIG.easy.slowFraction * s));
-      return { id, paceFast, paceSlow, splits: splits(paceFast, paceSlow, ZONE_SPLITS.easy) };
-    }
-    const pace = singlePace(id, s);
-    return { id, paceFast: pace, paceSlow: pace, splits: splits(pace, pace, ZONE_SPLITS[id]) };
-  });
+function fractionPace(fraction: number, s: number): number {
+  return paceFromVelocity(velocityAt(fraction * s));
+}
+
+/**
+ * The five zones from the score model alone. Easy, threshold and interval are ranges;
+ * marathon and repetition are the single score-based race paces.
+ */
+export function scoreZones(s: number): Zone[] {
+  const c = ZONE_CONFIG;
+  return [
+    zone(
+      'easy',
+      fractionPace(c.easy.fastFraction, s),
+      fractionPace(c.easy.slowFraction, s),
+      ZONE_SPLITS.easy,
+    ),
+    zone(
+      'marathon',
+      racePace(s, c.marathon.raceDistance),
+      racePace(s, c.marathon.raceDistance),
+      ZONE_SPLITS.marathon,
+    ),
+    zone(
+      'threshold',
+      fractionPace(c.threshold.fastFraction, s),
+      fractionPace(c.threshold.slowFraction, s),
+      ZONE_SPLITS.threshold,
+    ),
+    zone(
+      'interval',
+      fractionPace(c.interval.fastFraction, s),
+      fractionPace(c.interval.slowFraction, s),
+      ZONE_SPLITS.interval,
+    ),
+    zone(
+      'repetition',
+      racePace(s, c.repetition.raceDistance),
+      racePace(s, c.repetition.raceDistance),
+      ZONE_SPLITS.repetition,
+    ),
+  ];
+}
+
+/**
+ * All five zones shown to the user. Marathon and repetition span the score-based and the
+ * Riegel race pace for the same distance; the two estimates are shown as ends, never averaged.
+ */
+export function computeZones(
+  s: number,
+  race: { metres: number; seconds: number },
+  n: number = RIEGEL.default,
+): Zone[] {
+  const riegelPace = (d: number) => (riegel(race.metres, race.seconds, d, n) * 1000) / d;
+  return scoreZones(s).map((z) =>
+    z.id === 'marathon' || z.id === 'repetition'
+      ? zone(z.id, z.paceFast, riegelPace(ZONE_CONFIG[z.id].raceDistance), ZONE_SPLITS[z.id])
+      : z,
+  );
 }
 
 export interface Prediction {
