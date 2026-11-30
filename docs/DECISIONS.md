@@ -63,6 +63,16 @@ Decisions made while building, with reasons. Items marked **Open** need the owne
 - **Lighthouse (local, production build)**: desktop 100/100/100/100. Mobile: accessibility, best practices and SEO 100; performance 86–93 across runs (total blocking time fluctuates on the local machine; FCP about 2.6 s on simulated slow 4G, as the page is client-rendered). Re-check on the deployed site. Prerendering the static shell is the next lever if needed.
 - **Untested**: real iOS Safari and Android Chrome (card download, numeric keyboards, Web Share), screen readers other than the accessibility tree checks.
 
+## Release 2: formulas
+
+- **Modules**: `src/lib/heart`, `src/lib/weather`, `src/lib/vo2max`, `src/lib/energy`, all pure and tested against the section 3B.5 values (all match).
+- **Keytel coefficients unverified**: the PubMed abstract (fetched through NCBI E-utilities) gives the study population but not the equations; the full paper is paywalled. The coefficients from the build prompt are used as given, and the UI flags inputs outside the studied population (18–45 years, 47–120 kg).
+- **Keytel "out of range"** means a non-positive gross or net result; the app shows no number then. Inputs outside the study population still get a result, with a warning.
+- **Wind warning** turns on whenever a wind speed above 0 is entered. Any threshold would be invented.
+- **Air quality caution from EAQI level 3** ("moderate") upward; levels 1–2 get no caution. Our choice.
+- **Input limits** for the new tools (ages, bpm, kg, minutes) are ours, set to plausible adult ranges.
+- **Weather provider**: interface in `src/services/weather/provider.ts`, Open-Meteo adapter in `openMeteo.ts` (temperature, humidity, wind; sends only rounded coordinates). Off unless built with `VITE_WEATHER_PROVIDER=open-meteo`. Air quality is not fetched by the adapter; the index stays a manual input.
+
 ## Content
 
 - **Zone explanations in `src/content/hu.ts` are a draft awaiting the owner's review as a coach.**
@@ -70,6 +80,8 @@ Decisions made while building, with reasons. Items marked **Open** need the owne
 
 ## Open items
 
+- **Open: live weather.** Open-Meteo's free tier is non-commercial; needs your decision (commercial plan or keep manual entry).
+- **Open: Keytel coefficients.** Check against the full paper if you have access.
 - **Open: McMillan values.** Not computed. Add a column only with written permission or licensed, documented access. The predictions component already takes extra columns.
 
 - **Open: review zone copy** (`zoneCopy` in `src/content/hu.ts`).

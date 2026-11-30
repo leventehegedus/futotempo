@@ -1,6 +1,6 @@
 # Method
 
-Every value the app shows is an **estimate**. This document lists every formula, its source and its limits. Sections for the release 2 tools are added when those are built.
+Every value the app shows is an **estimate**. This document lists every formula, its source and its limits.
 
 ## 1. Fitness score ("edzettségi pontszám")
 
@@ -76,7 +76,58 @@ Shown next to the score-based predictions in both tools. The two methods are nev
 
 No published formula was found, and third-party pages describe the McMillan calculator's algorithm as proprietary. The app does not compute, estimate or imitate McMillan values. It only links to the official site in a new tab and shows the user's input for retyping; no data is sent.
 
-## 8. Limits of the method
+## 8. Heart rate zones (`src/lib/heart`)
+
+- **HRmax**: the measured value if given, otherwise Tanaka, Monahan, Seals 2001 (https://pubmed.ncbi.nlm.nih.gov/11153730/): `HRmax = 208 − 0.7 · age`. An estimate with large individual variation.
+- **% of max** (default): `p · HRmax`. **Karvonen / heart rate reserve**: `HRrest + p · (HRmax − HRrest)`.
+- Five zones, `p` = 50–60, 60–70, 70–80, 80–90, 90–100 %. Rounded to whole bpm from the unrounded HRmax.
+- These heart rate zones are **not** the five pace zones; the app does not map one onto the other. Heat, caffeine and dehydration change heart rate. Not medical advice.
+- App limits (ours): adults 18–100 years, resting 30–110 bpm, maximum 100–230 bpm, resting below maximum.
+
+## 9. Weather-adjusted pace (`src/lib/weather`)
+
+- **Dew point**, Magnus formula: `g = ln(RH/100) + a·T/(b+T)`, `Td = b·g/(a−g)`, `a = 17.62`, `b = 243.12 °C`.
+- **Heat sum**: temperature and dew point converted to °F and added. The source chart does not name its unit; Fahrenheit is inferred from the values.
+- **Slowdown** from coach Mark Hadley's temperature + dew point chart (https://maximumperformancerunning.blogspot.com/2013/07/temperature-dew-point.html), a coaching rule of thumb, not research:
+
+| Sum (°F) | Slowdown                                     |
+| -------- | -------------------------------------------- |
+| ≤ 100    | 0 %                                          |
+| ≤ 110    | 0–0.5 %                                      |
+| ≤ 120    | 0.5–1 %                                      |
+| ≤ 130    | 1–2 %                                        |
+| ≤ 140    | 2–3 %                                        |
+| ≤ 150    | 3–4.5 %                                      |
+| ≤ 160    | 4.5–6 %                                      |
+| ≤ 170    | 6–8 %                                        |
+| ≤ 180    | 8–10 %                                       |
+| > 180    | hard running not recommended, no target pace |
+
+Band upper limits are the boundaries for decimals (100.4 falls in 101–110). Adjusted pace = pace × (1 + slowdown); the app shows the **range** of paces and finish times. Repetition sessions use half the percentage.
+
+- **Wind, strong sun, slippery surface, cold (below 0 °C) and air quality**: qualitative warnings only, no percentages. Air quality uses the European air quality index levels 1–6; a caution is shown from level 3 ("moderate") up (our choice).
+- **Live weather**: manual entry is the default. An Open-Meteo adapter exists behind a build flag that is off (see `docs/PROVIDERS.md`).
+
+## 10. VO2max estimates (`src/lib/vo2max`)
+
+Three separate methods, each with its own result and limits, never averaged. No rating tables.
+
+1. **12-minute (Cooper) test**: `VO2max = (metres − 504.9) / 44.73` (K. H. Cooper, JAMA 1968).
+2. **Heart rate ratio**: `VO2max = 15.3 · HRmax / HRrest` (Uth, Sørensen, Overgaard, Pedersen, Eur J Appl Physiol 2004). Studied in a small group of well-trained men aged 21–51; needs a **measured** maximum, not an age estimate.
+3. **From a race result**: the fitness score of section 1, labelled "edzettségi pontszám". An effective value, not a lab measurement.
+
+## 11. Running calorie estimate (`src/lib/energy`)
+
+- **Distance mode** (flat ground): net kcal ≈ `1.0 · kg · km`. With a duration, gross = net + resting energy ≈ `1 kcal · kg · hours`.
+- **Heart rate mode**, Keytel et al. 2005 (https://pubmed.ncbi.nlm.nih.gov/15966347/), model without VO2max, in kJ/min (÷ 4.184 for kcal/min):
+  - men: `−55.0969 + 0.6309·HR + 0.1988·kg + 0.2017·age`
+  - women: `−20.4022 + 0.4472·HR − 0.1263·kg + 0.074·age`
+
+  This is gross; net = gross − resting estimate. Never shown negative: a non-positive result is reported as outside the formula's range. Studied population (abstract): 115 regularly exercising adults, 18–45 years, 47–120 kg, steady exercise at 57–90 % of maximal heart rate; inputs outside it are flagged. **The coefficients come from secondary sources and could not be checked against the paper**: the abstract does not print them and the full text is paywalled.
+
+- For steady, moderate effort in adults; individual error can be large. No weight-loss advice, no food or body-fat conversions.
+
+## 12. Limits of the method
 
 - Population-level regressions: they describe an average runner, not you.
 - They do not account for individual running economy, weather, terrain, or specific preparation for a distance.
