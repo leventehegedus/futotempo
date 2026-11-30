@@ -53,9 +53,11 @@ export const PREDICTION_DISTANCES = [
   { id: 'marathon', metres: 42195 },
 ] as const;
 
-/** Split lengths shown per fast zone, in metres. */
+/** Example distances shown per zone, in metres, three per zone. */
 export const ZONE_SPLITS = {
-  threshold: [1000, 400],
+  easy: [15000, 10000, 5000],
+  marathon: [20000, 10000, 5000],
+  threshold: [2000, 1000, 400],
   interval: [1000, 800, 400],
-  repetition: [400, 200],
+  repetition: [400, 300, 200],
 } as const;

@@ -64,7 +64,7 @@ export const Results = forwardRef<HTMLHeadingElement, Props>(function Results(
           </h2>
           <p className="text-[15px] leading-relaxed">{hu.results.zonesIntro}</p>
         </div>
-        <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+        <div className="flex flex-col gap-3">
           {zones.map((z, i) => (
             <ZoneCard key={z.id} zone={z} index={i} />
           ))}
