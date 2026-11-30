@@ -25,6 +25,9 @@
 
   --radius-block: 0;
 
+  /* One easing for all motion: fast start, long soft landing. */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
   /* shadcn semantic aliases, mapped onto our tokens */
   --color-background: var(--color-paper);
   --color-foreground: var(--color-ink);
@@ -95,7 +98,7 @@
 }
 
 @utility h1-display {
-  font-size: clamp(2.6rem, 1rem + 6vw, 6.5rem);
+  font-size: clamp(2.6rem, 1rem + 6vw, 5.8rem);
   line-height: 0.9;
   letter-spacing: -0.05em;
 }
@@ -115,11 +118,16 @@
 @utility btn-arrow {
   &::after {
     content: '→' / '';
+    display: inline-block;
     margin-left: 0.75rem;
     padding-left: 0.75rem;
     border-left: 1px solid color-mix(in srgb, currentColor 30%, transparent);
     font-family: var(--font-sans);
     font-size: 1rem;
+    transition: transform 0.5s var(--ease-out-expo);
+  }
+  &:hover::after {
+    transform: translateX(0.25rem);
   }
 }
 /* Orange "+" marks on the two top corners of a block. */
@@ -127,7 +135,7 @@
   position: relative;
   &::before,
   &::after {
-    content: '+';
+    content: '+' / '';
     position: absolute;
     top: -0.8rem;
     color: var(--color-orange);
@@ -147,5 +155,86 @@
   padding-inline: 1.25rem;
   @media (width >= 48rem) {
     padding-inline: 2rem;
+  }
+}
+
+/*
+ * Motion. Scroll-driven where the browser supports view timelines; elsewhere, and with
+ * reduced motion, everything is simply shown. No JavaScript, no scroll hijacking.
+ */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(2.5rem);
+  }
+}
+@keyframes clip-open {
+  from {
+    clip-path: inset(16% 6% 16% 6%);
+  }
+}
+@keyframes zoom-out {
+  from {
+    transform: scale(1.18);
+  }
+}
+@keyframes plus-spin {
+  from {
+    transform: rotate(-180deg);
+  }
+}
+@keyframes line-up {
+  from {
+    transform: translateY(105%);
+  }
+}
+@keyframes hero-settle {
+  from {
+    transform: scale(1.1);
+    opacity: 0;
+  }
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Hero: title lines slide up out of their masks, photo settles in. */
+  .hero-line > * {
+    display: inline-block;
+    animation: line-up 1.2s var(--ease-out-expo) both;
+  }
+  .hero-line + .hero-line > * {
+    animation-delay: 0.12s;
+  }
+  .hero-photo {
+    animation: hero-settle 1.8s var(--ease-out-expo) both;
+  }
+
+  @supports (animation-timeline: view()) {
+    .reveal,
+    main .h2-display {
+      animation: rise var(--ease-out-expo) both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+    .photo-reveal {
+      animation: clip-open var(--ease-out-expo) both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+    .photo-reveal > img {
+      animation: zoom-out linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+    .plus-corners::before,
+    .plus-corners::after {
+      animation: plus-spin var(--ease-out-expo) both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
   }
 }

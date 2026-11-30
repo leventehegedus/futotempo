@@ -88,7 +88,7 @@ export const Results = forwardRef<HTMLHeadingElement, Props>(function Results(
 
 function Tile({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="flex flex-col gap-2 rounded-[var(--radius-block)] bg-card p-6">
+    <div className="reveal flex flex-col gap-2 rounded-[var(--radius-block)] bg-card p-6">
       <span className="label-mono">{label}</span>
       <span className="font-display text-4xl leading-tight tracking-[-0.02em] tabular-nums">
         {children}

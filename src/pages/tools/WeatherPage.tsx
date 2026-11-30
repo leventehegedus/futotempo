@@ -1,5 +1,6 @@
 import { useId, useState } from 'react';
 import { Field } from '@/components/tools/Field';
+import { photos } from '@/assets/photos';
 import { StatTile, ToolPage } from '@/components/tools/ToolPage';
 import { Segmented } from '@/components/ui/segmented';
 import { weatherCopy as t } from '@/content/tools';
@@ -68,6 +69,7 @@ export default function WeatherPage() {
 
   return (
     <ToolPage
+      photo={photos.crowd}
       title={t.title}
       titleLine1={t.titleLine1}
       titleLine2={t.titleLine2}

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { CoachBlock } from '@/components/coach/CoachBlock';
 import { Button } from '@/components/ui/button';
+import { HeroPhoto } from '@/components/layout/Photo';
 import { DISCLAIMER, hu } from '@/content/hu';
 import { common } from '@/content/tools';
 
@@ -17,6 +18,8 @@ interface Props {
   /** Short summary announced to screen readers when it changes. */
   announce?: string;
   sources: readonly { label: string; href: string | null }[];
+  /** Decorative hero background photo. */
+  photo?: string;
 }
 
 /** Shared layout for the release 2 tool pages: hero with form, results, help, sources, coach. */
@@ -34,13 +37,17 @@ export function ToolPage(p: Props) {
 
   return (
     <>
-      <section className="surface-dark bg-ink text-paper">
+      <section className="surface-dark relative isolate bg-ink text-paper">
+        {p.photo && <HeroPhoto src={p.photo} />}
         <div className="container-page grid items-start gap-8 py-10 md:py-20 lg:grid-cols-12 lg:gap-12">
           <div className="flex flex-col gap-5 lg:col-span-7 lg:pt-6">
             <h1 className="h1-display text-paper">
-              {p.titleLine1}
-              <br />
-              <em className="text-orange">{p.titleLine2}</em>
+              <span className="hero-line block overflow-hidden pt-[0.14em]">
+                <span>{p.titleLine1}</span>
+              </span>
+              <span className="hero-line block overflow-hidden pt-[0.14em]">
+                <em className="text-orange">{p.titleLine2}</em>
+              </span>
             </h1>
             <p className="max-w-xl text-base leading-relaxed md:text-lg">{p.lead}</p>
             <p className="max-w-xl text-sm text-paper/75">{common.notStored}</p>
@@ -143,7 +150,7 @@ export function StatTile({
   note?: string;
 }) {
   return (
-    <div className="flex flex-col gap-2 rounded-[var(--radius-block)] bg-card p-5 md:p-6">
+    <div className="reveal flex flex-col gap-2 rounded-[var(--radius-block)] bg-card p-5 md:p-6">
       <span className="label-mono">{label}</span>
       <span className="font-display text-3xl leading-tight tracking-[-0.04em] tabular-nums lg:text-4xl">
         {children}

@@ -21,7 +21,7 @@ export function ZoneCard({ zone }: { zone: Zone }) {
   const range = zone.paceFast !== zone.paceSlow;
   return (
     <article
-      className="plus-corners flex flex-col gap-6 rounded-[var(--radius-block)] bg-card p-6 md:p-7"
+      className="plus-corners reveal flex flex-col gap-6 rounded-[var(--radius-block)] bg-card p-6 md:p-7"
       aria-labelledby={`zone-${zone.id}`}
     >
       <header className="flex flex-wrap items-baseline gap-x-6 gap-y-1 font-display text-3xl font-medium tracking-[-0.04em] lg:grid lg:grid-cols-4">

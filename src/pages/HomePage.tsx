@@ -1,6 +1,8 @@
 import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { RaceForm } from '@/components/calculator/RaceForm';
 import { EMPTY_FORM, raceToForm, type Race } from '@/components/calculator/schema';
+import { photos } from '@/assets/photos';
+import { HeroPhoto, Photo } from '@/components/layout/Photo';
 import { PaceToolForm } from '@/components/pace-tool/PaceToolForm';
 import {
   INITIAL_PACE_TOOL,
@@ -107,13 +109,21 @@ export function HomePage() {
 
   return (
     <Tabs value={tool} onValueChange={(v) => setTool(v as Tool)}>
-      <section id="kalkulator" className="surface-dark scroll-mt-4 bg-ink text-paper">
+      <section
+        id="kalkulator"
+        className="surface-dark relative isolate scroll-mt-4 bg-ink text-paper"
+      >
+        <HeroPhoto src={photos.dusk} />
         <div className="container-page grid items-start gap-8 py-10 md:py-20 lg:grid-cols-12 lg:gap-12">
           <div className="flex flex-col gap-5 lg:col-span-7 lg:pt-6">
             <h1 className="h1-display text-paper">
-              {hu.hero.titleLine1}
-              <br />
-              <em className="text-orange">{hu.hero.titleLine2}</em>
+              {/* Each line slides up out of its own mask (see .hero-line). */}
+              <span className="hero-line block overflow-hidden pt-[0.14em]">
+                <span>{hu.hero.titleLine1}</span>
+              </span>
+              <span className="hero-line block overflow-hidden pt-[0.14em]">
+                <em className="text-orange">{hu.hero.titleLine2}</em>
+              </span>
             </h1>
             <p className="max-w-xl text-base leading-relaxed md:text-lg">
               {tool === 'zones' ? hu.tools.leadZones : hu.tools.leadPaceTool}
@@ -193,6 +203,12 @@ export function HomePage() {
             </Suspense>
           </div>
         )}
+      </div>
+
+      {/* Decorative photo pair between the calculator and the method section. */}
+      <div aria-hidden="true" className="container-page grid gap-3 pb-20 md:grid-cols-3 md:pb-32">
+        <Photo src={photos.street} className="aspect-[3/2] md:col-span-2" />
+        <Photo src={photos.shoe} className="aspect-[3/2] md:aspect-auto" />
       </div>
 
       <MethodSection />

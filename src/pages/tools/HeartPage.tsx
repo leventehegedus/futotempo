@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Field } from '@/components/tools/Field';
+import { photos } from '@/assets/photos';
 import { StatTile, ToolPage } from '@/components/tools/ToolPage';
 import { Segmented } from '@/components/ui/segmented';
 import { common, heartCopy as t } from '@/content/tools';
@@ -29,6 +30,7 @@ export default function HeartPage() {
 
   return (
     <ToolPage
+      photo={photos.legs}
       title={t.title}
       titleLine1={t.titleLine1}
       titleLine2={t.titleLine2}
@@ -106,7 +108,7 @@ export default function HeartPage() {
             {zones.map((z) => (
               <li
                 key={z.index}
-                className="grid grid-cols-[1fr_auto] items-center gap-x-4 border-b border-border py-4"
+                className="reveal grid grid-cols-[1fr_auto] items-center gap-x-4 border-b border-border py-4"
               >
                 <span className="flex flex-col gap-1">
                   <span className="text-sm text-muted">

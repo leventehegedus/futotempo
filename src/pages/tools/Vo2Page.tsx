@@ -2,6 +2,7 @@ import { useState, type ReactNode } from 'react';
 import { RaceForm } from '@/components/calculator/RaceForm';
 import { EMPTY_FORM, type Race } from '@/components/calculator/schema';
 import { Field } from '@/components/tools/Field';
+import { photos } from '@/assets/photos';
 import { ToolPage } from '@/components/tools/ToolPage';
 import { Button } from '@/components/ui/button';
 import { hu } from '@/content/hu';
@@ -36,6 +37,7 @@ export default function Vo2Page() {
 
   return (
     <ToolPage
+      photo={photos.pair}
       title={t.title}
       titleLine1={t.titleLine1}
       titleLine2={t.titleLine2}
@@ -122,7 +124,7 @@ function MethodCard(p: {
   return (
     <section
       aria-label={p.heading}
-      className="plus-corners flex min-w-0 flex-col gap-5 rounded-[var(--radius-block)] bg-card p-6 md:p-7 lg:row-span-4 lg:grid lg:grid-rows-subgrid"
+      className="plus-corners reveal flex min-w-0 flex-col gap-5 rounded-[var(--radius-block)] bg-card p-6 md:p-7 lg:row-span-4 lg:grid lg:grid-rows-subgrid"
     >
       <header className="flex flex-col gap-2">
         <h2 className="text-2xl hyphens-auto">{p.heading}</h2>

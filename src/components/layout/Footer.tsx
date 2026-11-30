@@ -1,10 +1,12 @@
 import { Link } from 'react-router';
 import { DISCLAIMER, SITE_NAME, hu } from '@/content/hu';
 import { toolsMenu } from '@/content/tools';
+import { Marquee } from './Marquee';
 
 export function Footer() {
   return (
     <footer className="bg-paper text-ink">
+      <Marquee />
       <div className="container-page py-10 md:py-16">
         <div className="flex flex-col gap-12 bg-card p-6 md:p-10">
           <div className="grid gap-10 md:grid-cols-2">
