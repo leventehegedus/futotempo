@@ -41,7 +41,7 @@ test('weather: 25 °C and 60 % gives a 2–3 % slowdown range', async ({ page })
   await page.goto('/idojaras');
   await page.getByRole('textbox', { name: 'Hőmérséklet (°C)' }).fill('25');
   await page.getByRole('textbox', { name: 'Relatív páratartalom (%)' }).fill('60');
-  await page.getByRole('textbox', { name: 'Tervezett tempó (/km)' }).fill('5:00');
+  await page.getByRole('textbox', { name: 'Tervezett tempó (perc/km)' }).fill('5:00');
   await page.getByRole('button', { name: 'Számold ki' }).click();
   await expect(page.locator('main')).toContainText('16,7');
   await expect(page.locator('main')).toContainText('2–3');

@@ -101,7 +101,7 @@ export const weatherCopy = {
   lead: 'A hőmérsékletből és a páratartalomból megbecsüljük, mennyivel lassabban érdemes futnod.',
   temp: 'Hőmérséklet (°C)',
   rh: 'Relatív páratartalom (%)',
-  pace: 'Tervezett tempó (/km)',
+  pace: 'Tervezett tempó (perc/km)',
   pacePlaceholder: 'pl. 5:00',
   distance: 'Táv (km)',
   session: 'Edzés típusa',

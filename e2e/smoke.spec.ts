@@ -47,7 +47,7 @@ test('pace tool: calculate a time and check the split table', async ({ page }) =
   await page.goto('/');
   await page.locator('label', { hasText: /^Időt$/ }).click();
   await page.getByRole('button', { name: 'Félmaraton' }).click();
-  await page.getByRole('textbox', { name: 'Tempó (/km)' }).fill('5:00');
+  await page.getByRole('textbox', { name: 'Tempó (perc/km)' }).fill('5:00');
   await expect(page.getByRole('textbox', { name: /Idő/ })).toHaveValue('1:45:29');
 
   await page.locator('label', { hasText: /^5 km$/ }).click();

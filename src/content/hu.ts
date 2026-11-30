@@ -97,7 +97,7 @@ export const hu = {
   paceTool: {
     solveLabel: 'Mit számoljunk?',
     solve: { time: 'Időt', pace: 'Tempót', distance: 'Távot' },
-    fields: { pace: 'Tempó (/km)', time: 'Idő', distance: 'Táv (km)' },
+    fields: { pace: 'Tempó (perc/km)', time: 'Idő', distance: 'Táv (km)' },
     placeholders: {
       distance: 'pl. 10 vagy 21,0975',
       time: 'pl. 50:00 vagy 1:45:00',
