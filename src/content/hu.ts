@@ -13,7 +13,6 @@ export const hu = {
   nav: {
     method: 'Hogyan számolunk?',
     coach: 'Edzés',
-    cta: 'Számolj',
     skip: 'Ugrás a kalkulátorhoz',
   },
   hero: {

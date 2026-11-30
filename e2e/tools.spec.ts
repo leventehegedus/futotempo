@@ -1,10 +1,16 @@
 import { expect, test } from '@playwright/test';
 
-test('header menu reaches every tool, and each tool page loads directly', async ({ page }) => {
+test('header reaches the tools, and each tool page loads directly', async ({ page }) => {
+  // Wide screen: direct links, no menu.
   await page.goto('/');
-  await page.getByRole('button', { name: 'Eszközök' }).click();
-  await page.getByRole('menuitem', { name: 'Pulzuszónák' }).click();
+  await expect(page.getByRole('button', { name: 'Eszközök' })).toBeHidden();
+  await page.getByRole('navigation').getByRole('link', { name: 'Pulzuszónák' }).click();
   await expect(page).toHaveURL(/\/pulzus$/);
+  // Narrow screen: the menu.
+  await page.setViewportSize({ width: 800, height: 900 });
+  await page.getByRole('button', { name: 'Eszközök' }).click();
+  await page.getByRole('menuitem', { name: 'Kalóriabecslés' }).click();
+  await expect(page).toHaveURL(/\/kaloria$/);
   for (const [path, heading] of [
     ['/idojaras', 'Meleg van?'],
     ['/vo2max', 'Három becslés'],

@@ -1,6 +1,5 @@
 import { ChevronDownIcon } from 'lucide-react';
 import { Link, NavLink, useLocation } from 'react-router';
-import { buttonVariants } from '@/components/ui/button';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -9,6 +8,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { SITE_NAME, hu } from '@/content/hu';
 import { toolsMenu } from '@/content/tools';
+import { cn } from '@/lib/utils';
 
 export function Header() {
   const { pathname } = useLocation();
@@ -41,20 +41,26 @@ export function Header() {
           <a href={anchor('edzo')} className="hidden underline-offset-4 hover:underline md:inline">
             {hu.nav.coach}
           </a>
-          {/* Wide screens: the stand-alone tool pages as direct links; the menu still lists all. */}
-          {toolsMenu.items
-            .filter((item) => !item.to.startsWith('/?') && item.to !== '/')
-            .map((item) => (
+          {/* Wide screens: every tool as a direct link, no menu. Home items reload: the
+              home page reads its tool from the URL on load. */}
+          {toolsMenu.items.map((item) => {
+            const home = item.to === '/' || item.to.startsWith('/?');
+            return (
               <NavLink
                 key={item.to}
                 to={item.to}
-                className="hidden underline-offset-4 hover:underline aria-[current=page]:underline xl:inline"
+                reloadDocument={home}
+                className={cn(
+                  'hidden underline-offset-4 hover:underline xl:inline',
+                  !home && 'aria-[current=page]:underline',
+                )}
               >
                 {item.label}
               </NavLink>
-            ))}
+            );
+          })}
           <DropdownMenu>
-            <DropdownMenuTrigger className="flex cursor-pointer items-center gap-1 rounded-full px-2 py-2 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">
+            <DropdownMenuTrigger className="flex cursor-pointer xl:hidden items-center gap-1 rounded-full px-2 py-2 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">
               {toolsMenu.label}
               <ChevronDownIcon aria-hidden="true" className="size-4" />
             </DropdownMenuTrigger>
@@ -69,9 +75,6 @@ export function Header() {
               ))}
             </DropdownMenuContent>
           </DropdownMenu>
-          <a href={anchor('kalkulator')} className={buttonVariants({ size: 'sm' })}>
-            {hu.nav.cta}
-          </a>
         </nav>
       </div>
     </header>
