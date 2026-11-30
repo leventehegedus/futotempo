@@ -21,45 +21,35 @@ export function ZoneCard({ zone, index }: { zone: Zone; index: number }) {
       className="flex flex-col gap-6 rounded-[var(--radius-block)] bg-card p-6 md:p-7"
       aria-labelledby={`zone-${zone.id}`}
     >
-      <div className="grid gap-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-end md:gap-10">
-        <header className="flex flex-col gap-3">
-          <div className="flex items-baseline gap-3">
-            <span className="text-sm font-medium text-muted">
-              {hu.results.zoneLabel(index + 1)}
-            </span>
-            <h3 id={`zone-${zone.id}`} className="text-3xl">
-              {copy.name}
-            </h3>
-          </div>
-          <p className="font-serif text-5xl leading-none tracking-[-0.02em] tabular-nums md:text-6xl">
-            {range ? (
-              <>
-                {formatPace(zone.paceFast)}–{formatPace(zone.paceSlow)}
-              </>
-            ) : (
-              formatPace(zone.paceFast)
-            )}
-            <span className="ml-1.5 font-sans text-base font-light tracking-normal text-muted">
-              {hu.results.perKm}
-            </span>
-          </p>
-        </header>
+      <header className="flex flex-col gap-3">
+        <h3 id={`zone-${zone.id}`} className="text-3xl">
+          <span className="text-muted">{hu.results.zoneLabel(index + 1)}</span> {copy.name}
+        </h3>
+        <p className="font-serif text-5xl leading-none tracking-[-0.02em] tabular-nums md:text-6xl">
+          {range ? (
+            <>
+              {formatPace(zone.paceFast)}–{formatPace(zone.paceSlow)}
+            </>
+          ) : (
+            formatPace(zone.paceFast)
+          )}
+          <span className="ml-1.5 font-sans text-base font-light tracking-normal text-muted">
+            {hu.results.perKm}
+          </span>
+        </p>
+      </header>
 
-        <dl
-          aria-label={hu.results.splits}
-          className="grid border-t border-border sm:grid-cols-3 sm:gap-x-8 sm:border-t-0"
-        >
-          {zone.splits.map((s) => (
-            <div
-              key={s.metres}
-              className="flex justify-between border-b border-border py-2 text-sm last:border-b-0 sm:flex-col sm:gap-1 sm:border-b-0 sm:border-l sm:py-0 sm:pl-4"
-            >
-              <dt className="text-muted">{distance(s.metres)}</dt>
-              <dd className="font-mono tabular-nums">{time(s)}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
+      <dl
+        aria-label={hu.results.splits}
+        className="grid gap-x-6 gap-y-4 border-t border-border pt-5 sm:grid-cols-2 lg:grid-cols-4"
+      >
+        {zone.splits.map((s) => (
+          <div key={s.metres} className="flex flex-col gap-1">
+            <dt className="text-sm font-medium">{distance(s.metres)}</dt>
+            <dd className="font-mono text-[15px] tabular-nums">{time(s)}</dd>
+          </div>
+        ))}
+      </dl>
 
       <dl className="grid gap-x-6 gap-y-4 border-t border-border pt-5 sm:grid-cols-2 lg:grid-cols-4">
         {FIELDS.map((f) => (
