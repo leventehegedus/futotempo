@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { CoachBlock } from '@/components/coach/CoachBlock';
 import { Button } from '@/components/ui/button';
 import { HeroPhoto } from '@/components/layout/Photo';
 import { DISCLAIMER, hu } from '@/content/hu';
@@ -132,7 +131,6 @@ export function ToolPage(p: Props) {
           </div>
         </section>
       </div>
-      <CoachBlock />
     </>
   );
 }

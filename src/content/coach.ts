@@ -11,6 +11,12 @@ export const coach = {
   emailSubject: 'Edzői érdeklődés',
   // TODO: replace dummy email with the real contact before release
   contact: 'pelda@example.com',
+  /** The "Edzéstervezés" page. */
+  page: {
+    title: 'Edzéstervezés – Tempózóna',
+    titleLine1: 'Edzéstervezés',
+    titleLine2: 'a céljaidhoz.',
+  },
   /** Optional own running photo (path under /public). Hidden when null. */
   photo: null as { src: string; alt: string } | null,
 } as const;

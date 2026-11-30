@@ -11,8 +11,7 @@ export const DISCLAIMER = 'Az eredmény becslés, nem helyettesíti az edzői va
 
 export const hu = {
   nav: {
-    method: 'Hogyan számolunk?',
-    coach: 'Edzés',
+    coach: 'Edzéstervezés',
     skip: 'Ugrás a kalkulátorhoz',
   },
   hero: {

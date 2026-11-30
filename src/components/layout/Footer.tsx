@@ -1,12 +1,18 @@
-import { Link } from 'react-router';
+import { Link, useLocation } from 'react-router';
+import { CoachBlock } from '@/components/coach/CoachBlock';
 import { DISCLAIMER, SITE_NAME, hu } from '@/content/hu';
 import { toolsMenu } from '@/content/tools';
 import { Marquee } from './Marquee';
 
+const COACH_PATH = '/edzestervezes';
+
 export function Footer() {
+  const { pathname } = useLocation();
   return (
     <footer className="bg-paper text-ink">
       <Marquee />
+      {/* On every page, except the coaching page that already shows the same text. */}
+      {pathname !== COACH_PATH && <CoachBlock />}
       <div className="container-page py-10 md:py-16">
         <div className="flex flex-col gap-12 bg-card p-6 md:p-10">
           <div className="grid gap-10 md:grid-cols-2">
