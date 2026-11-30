@@ -1,6 +1,5 @@
 import { ChevronDownIcon } from 'lucide-react';
 import { Link, NavLink, useLocation } from 'react-router';
-import { buttonVariants } from '@/components/ui/button';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -69,9 +68,6 @@ export function Header() {
               ))}
             </DropdownMenuContent>
           </DropdownMenu>
-          <a href={anchor('kalkulator')} className={buttonVariants({ size: 'sm' })}>
-            {hu.nav.cta}
-          </a>
         </nav>
       </div>
     </header>
