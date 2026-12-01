@@ -1,17 +1,19 @@
-import { useState } from 'react';
-import { Field } from '@/components/tools/Field';
 import { photos } from '@/assets/photos';
-import { StatTile, ToolPage } from '@/components/tools/ToolPage';
+import { Section } from '@/components/layout/Section';
+import { Field } from '@/components/tools/Field';
+import { ToolPage } from '@/components/tools/ToolPage';
+import { Notice } from '@/components/ui/notice';
 import { Segmented } from '@/components/ui/segmented';
+import { StatTile } from '@/components/ui/stat-tile';
 import { common, heartCopy as t } from '@/content/tools';
 import { hrZones, resolveHrMax, type HrMethod } from '@/lib/heart';
 import { parseNumber } from '@/lib/parse';
+import { useFormState } from '@/hooks/useFormState';
 
 const EMPTY = { age: '', rest: '', max: '', method: 'percentMax' as HrMethod };
 
 export default function HeartPage() {
-  const [v, setV] = useState(EMPTY);
-  const set = (patch: Partial<typeof EMPTY>) => setV((s) => ({ ...s, ...patch }));
+  const [v, set, reset] = useFormState(EMPTY);
 
   const age = parseNumber(v.age);
   const rest = parseNumber(v.rest);
@@ -37,7 +39,7 @@ export default function HeartPage() {
       lead={t.lead}
       help={t.help}
       sources={t.sources}
-      onClear={() => setV(EMPTY)}
+      onClear={reset}
       announce={
         zones ? `${t.resultsHeading}: ${zones.map((z) => `${z.low}–${z.high}`).join(', ')}` : ''
       }
@@ -88,10 +90,7 @@ export default function HeartPage() {
       }
     >
       {resolved?.ok && zones && (
-        <section aria-labelledby="hr-results" className="flex flex-col gap-8">
-          <h2 id="hr-results" className="h2-display">
-            {t.resultsHeading}
-          </h2>
+        <Section heading={t.resultsHeading}>
           <div className="grid gap-3 md:grid-cols-3">
             <StatTile
               label={resolved.estimated ? t.hrMaxEstimated : t.hrMaxMeasured}
@@ -100,9 +99,9 @@ export default function HeartPage() {
             >
               {Math.round(resolved.hrMax)}
             </StatTile>
-            <p className="rounded-[var(--radius-block)] border border-ink/30 p-5 text-[15px] leading-relaxed md:col-span-2">
+            <Notice tone="outline" className="md:col-span-2">
               <strong>{t.notPaceZones}</strong> {t.influences} {common.noMedical}
-            </p>
+            </Notice>
           </div>
           <ol className="border-t border-ink/40">
             {zones.map((z) => (
@@ -130,7 +129,7 @@ export default function HeartPage() {
               </li>
             ))}
           </ol>
-        </section>
+        </Section>
       )}
     </ToolPage>
   );

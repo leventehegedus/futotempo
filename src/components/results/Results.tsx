@@ -1,3 +1,5 @@
+import { Section } from '@/components/layout/Section';
+import { Notice } from '@/components/ui/notice';
 import { DISCLAIMER, hu } from '@/content/hu';
 import { computeZones } from '@/lib/pace';
 import { Predictions } from './Predictions';
@@ -20,27 +22,21 @@ export function Results({ race, score, lowReliability, n, onNChange }: Props) {
 
   return (
     <div className="flex flex-col gap-16 md:gap-24">
-      <section aria-labelledby="zones-heading" id="eredmeny" className="flex flex-col gap-8">
-        <div className="flex max-w-2xl flex-col gap-3">
-          <h2 id="zones-heading" className="h2-display">
-            {hu.results.zonesHeading}
-          </h2>
-          <p className="text-[15px] leading-relaxed">{hu.results.zonesIntro}</p>
-        </div>
-        <p className="rounded-[var(--radius-block)] border border-ink/30 p-5 text-[15px] leading-relaxed">
+      <Section
+        heading={hu.results.zonesHeading}
+        intro={<p className="text-[15px] leading-relaxed">{hu.results.zonesIntro}</p>}
+        id="eredmeny"
+      >
+        <Notice tone="outline">
           <strong>{DISCLAIMER}</strong> {hu.results.effortNote}
-        </p>
-        {lowReliability && (
-          <p role="status" className="rounded-[var(--radius-block)] bg-stone p-5 font-medium">
-            {hu.warnings.lowReliability}
-          </p>
-        )}
+        </Notice>
+        {lowReliability && <Notice status>{hu.warnings.lowReliability}</Notice>}
         <div className="flex flex-col gap-8">
           {zones.map((z) => (
             <ZoneCard key={z.id} zone={z} />
           ))}
         </div>
-      </section>
+      </Section>
 
       <Predictions metres={race.metres} seconds={race.seconds} n={n} onNChange={onNChange} />
 

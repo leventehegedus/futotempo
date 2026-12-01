@@ -1,6 +1,7 @@
 import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { photos } from '@/assets/photos';
-import { HeroPhoto, Photo } from '@/components/layout/Photo';
+import { PageHero } from '@/components/layout/PageHero';
+import { Photo } from '@/components/layout/Photo';
 import { PaceToolForm } from '@/components/pace-tool/PaceToolForm';
 import {
   INITIAL_PACE_TOOL,
@@ -12,8 +13,9 @@ import { MethodSection } from '@/components/method/MethodSection';
 import { Predictions } from '@/components/results/Predictions';
 import { Results } from '@/components/results/Results';
 import { ShareBar } from '@/components/share/ShareBar';
+import { Notice } from '@/components/ui/notice';
 import { hu } from '@/content/hu';
-import { DISTANCE_LIMITS, RIEGEL, assessResult } from '@/lib/pace';
+import { RIEGEL, assessResult, isScored, raceFromPaceResult } from '@/lib/pace';
 import { loadStored, saveStored } from '@/state/storage';
 import { parseUrlState, toSearch, type SplitKm, type UrlState } from '@/state/url';
 
@@ -47,16 +49,9 @@ export function HomePage() {
   const paceResult = computePaceTool(paceState);
 
   // Distance and time inside the race limits also give the zones and the predictions.
-  const metres = paceResult ? paceResult.distanceKm * 1000 : 0;
-  const race =
-    paceResult && metres >= DISTANCE_LIMITS.min && metres <= DISTANCE_LIMITS.max
-      ? { metres, seconds: paceResult.timeSec }
-      : null;
+  const race = raceFromPaceResult(paceResult);
   const assessment = race ? assessResult(race.metres, race.seconds) : null;
-  const valid =
-    assessment && (assessment.status === 'ok' || assessment.status === 'lowReliability')
-      ? assessment
-      : null;
+  const valid = isScored(assessment) ? assessment : null;
 
   const urlState: UrlState = {
     solve: paceState.solve,
@@ -81,54 +76,40 @@ export function HomePage() {
 
   return (
     <>
-      <section
+      <PageHero
         id="kalkulator"
-        className="surface-dark relative isolate scroll-mt-4 bg-ink text-paper"
+        className="scroll-mt-4"
+        photo={photos.dusk}
+        titleLine1={hu.hero.titleLine1}
+        titleLine2={hu.hero.titleLine2}
+        card={
+          <PaceToolForm
+            state={paceState}
+            result={paceResult}
+            onChange={(s) => {
+              setInvalidLink(false);
+              setPaceState(s);
+            }}
+            onSubmit={() => {
+              if (paceResult) setAnnouncement(hu.results.announce);
+              resultsRef.current?.scrollIntoView({ block: 'start' });
+            }}
+            onClear={() => {
+              setPaceState(INITIAL_PACE_TOOL);
+              setSplitKm(1);
+              setShowPartial(true);
+              setAnnouncement('');
+            }}
+          />
+        }
       >
-        <HeroPhoto src={photos.dusk} />
-        <div className="container-page grid items-start gap-8 py-10 md:py-20 lg:grid-cols-12 lg:gap-12">
-          <div className="flex flex-col gap-5 lg:col-span-7 lg:pt-6">
-            <h1 className="h1-display text-paper">
-              {/* Each line slides up out of its own mask (see .hero-line). */}
-              <span className="hero-line block overflow-hidden pt-[0.14em]">
-                <span>{hu.hero.titleLine1}</span>
-              </span>
-              <span className="hero-line block overflow-hidden pt-[0.14em]">
-                <em className="text-orange">{hu.hero.titleLine2}</em>
-              </span>
-            </h1>
-            <p className="max-w-xl text-base leading-relaxed md:text-lg">{hu.tools.lead}</p>
-            {invalidLink && (
-              <p
-                role="status"
-                className="max-w-xl rounded-[var(--radius-block)] bg-stone p-4 text-sm font-medium text-ink"
-              >
-                {hu.share.invalidLink}
-              </p>
-            )}
-          </div>
-          <div className="surface-light plus-corners rounded-[var(--radius-block)] bg-paper p-5 text-ink sm:p-7 lg:col-span-5">
-            <PaceToolForm
-              state={paceState}
-              result={paceResult}
-              onChange={(s) => {
-                setInvalidLink(false);
-                setPaceState(s);
-              }}
-              onSubmit={() => {
-                if (paceResult) setAnnouncement(hu.results.announce);
-                resultsRef.current?.scrollIntoView({ block: 'start' });
-              }}
-              onClear={() => {
-                setPaceState(INITIAL_PACE_TOOL);
-                setSplitKm(1);
-                setShowPartial(true);
-                setAnnouncement('');
-              }}
-            />
-          </div>
-        </div>
-      </section>
+        <p className="max-w-xl text-base leading-relaxed md:text-lg">{hu.tools.lead}</p>
+        {invalidLink && (
+          <Notice status className="max-w-xl p-4 text-sm text-ink">
+            {hu.share.invalidLink}
+          </Notice>
+        )}
+      </PageHero>
 
       <div aria-live="polite" className="sr-only">
         {announcement}

@@ -1,9 +1,12 @@
-import { useState } from 'react';
-import { Field } from '@/components/tools/Field';
 import { photos } from '@/assets/photos';
-import { StatTile, ToolPage } from '@/components/tools/ToolPage';
+import { Section } from '@/components/layout/Section';
+import { Field } from '@/components/tools/Field';
+import { ToolPage } from '@/components/tools/ToolPage';
+import { Notice } from '@/components/ui/notice';
 import { Segmented } from '@/components/ui/segmented';
+import { StatTile } from '@/components/ui/stat-tile';
 import { energyCopy as t } from '@/content/tools';
+import { useFormState } from '@/hooks/useFormState';
 import {
   ENERGY_LIMITS,
   distanceEnergy,
@@ -11,8 +14,9 @@ import {
   outsideKeytelStudy,
   type Sex,
 } from '@/lib/energy';
+import { formatDecimal, formatInteger as kcal } from '@/lib/format';
 import { parseDuration } from '@/lib/pace';
-import { parseNumber } from '@/lib/parse';
+import { inRange, invalidInput, parseNumber } from '@/lib/parse';
 
 type Mode = 'distance' | 'heartRate';
 const EMPTY = {
@@ -25,13 +29,8 @@ const EMPTY = {
   hr: '',
 };
 
-const inRange = (v: number | null, r: { min: number; max: number }) =>
-  v !== null && v >= r.min && v <= r.max;
-const kcal = (v: number) => Math.round(v).toLocaleString('hu-HU');
-
 export default function EnergyPage() {
-  const [v, setV] = useState(EMPTY);
-  const set = (patch: Partial<typeof EMPTY>) => setV((s) => ({ ...s, ...patch }));
+  const [v, set, reset] = useFormState(EMPTY);
 
   const weight = parseNumber(v.weight);
   const distance = parseNumber(v.distance);
@@ -41,25 +40,26 @@ export default function EnergyPage() {
   const minutes = durationSec === null ? null : durationSec / 60;
 
   const err = {
-    weight: v.weight !== '' && !inRange(weight, ENERGY_LIMITS.kg),
-    distance: v.distance !== '' && !inRange(distance, ENERGY_LIMITS.km),
-    duration: v.duration !== '' && !inRange(minutes, ENERGY_LIMITS.minutes),
-    age: v.age !== '' && !inRange(age, ENERGY_LIMITS.age),
-    hr: v.hr !== '' && !inRange(hr, ENERGY_LIMITS.hr),
+    weight: invalidInput(v.weight, weight, ENERGY_LIMITS.kg),
+    distance: invalidInput(v.distance, distance, ENERGY_LIMITS.km),
+    duration: invalidInput(v.duration, minutes, ENERGY_LIMITS.minutes),
+    age: invalidInput(v.age, age, ENERGY_LIMITS.age),
+    hr: invalidInput(v.hr, hr, ENERGY_LIMITS.hr),
   };
-  const valid = (k: keyof typeof err, x: number | null): x is number => !err[k] && x !== null;
-  const hours = valid('duration', minutes) ? minutes / 60 : null;
+  const hours = inRange(minutes, ENERGY_LIMITS.minutes) ? minutes / 60 : null;
 
   const distanceResult =
-    v.mode === 'distance' && valid('weight', weight) && valid('distance', distance)
+    v.mode === 'distance' &&
+    inRange(weight, ENERGY_LIMITS.kg) &&
+    inRange(distance, ENERGY_LIMITS.km)
       ? distanceEnergy(weight, distance, hours)
       : null;
   const hrResult =
     v.mode === 'heartRate' &&
-    valid('weight', weight) &&
-    valid('age', age) &&
-    valid('hr', hr) &&
-    valid('duration', minutes)
+    inRange(weight, ENERGY_LIMITS.kg) &&
+    inRange(age, ENERGY_LIMITS.age) &&
+    inRange(hr, ENERGY_LIMITS.hr) &&
+    inRange(minutes, ENERGY_LIMITS.minutes)
       ? heartRateEnergy(v.sex, hr, weight, age, minutes)
       : null;
   const flagged =
@@ -82,7 +82,7 @@ export default function EnergyPage() {
       lead={t.lead}
       help={t.help}
       sources={t.sources}
-      onClear={() => setV(EMPTY)}
+      onClear={reset}
       announce={announce}
       form={
         <div className="flex flex-col gap-5">
@@ -155,10 +155,7 @@ export default function EnergyPage() {
       }
     >
       {(distanceResult || hrResult) && (
-        <section aria-labelledby="e-results" className="flex flex-col gap-8">
-          <h2 id="e-results" className="h2-display">
-            {t.resultsHeading}
-          </h2>
+        <Section heading={t.resultsHeading}>
           {distanceResult && (
             <div className="grid gap-3 sm:grid-cols-2">
               <StatTile label={t.net} unit={t.kcal} note={t.distanceNote}>
@@ -169,9 +166,9 @@ export default function EnergyPage() {
                   {kcal(distanceResult.gross)}
                 </StatTile>
               ) : (
-                <p className="rounded-[var(--radius-block)] border border-dashed border-ink/30 p-6 text-[15px]">
+                <Notice tone="dashed" className="p-6">
                   {t.grossNeedsDuration}
-                </p>
+                </Notice>
               )}
             </div>
           )}
@@ -185,21 +182,17 @@ export default function EnergyPage() {
                   {kcal(hrResult.gross)}
                 </StatTile>
                 <StatTile label={t.perMin} unit={`${t.kcal}/perc`}>
-                  {hrResult.kcalPerMin.toFixed(2).replace('.', ',')}
+                  {formatDecimal(hrResult.kcalPerMin, 2)}
                 </StatTile>
               </div>
             ) : (
-              <p role="status" className="rounded-[var(--radius-block)] bg-stone p-6 font-medium">
+              <Notice status className="p-6">
                 {t.outOfRange}
-              </p>
+              </Notice>
             ))}
-          {flagged && hrResult?.ok && (
-            <p role="status" className="rounded-[var(--radius-block)] bg-stone p-5 font-medium">
-              {t.outsideStudy}
-            </p>
-          )}
+          {flagged && hrResult?.ok && <Notice status>{t.outsideStudy}</Notice>}
           <p className="max-w-2xl text-[15px] leading-relaxed">{t.caveat}</p>
-        </section>
+        </Section>
       )}
     </ToolPage>
   );

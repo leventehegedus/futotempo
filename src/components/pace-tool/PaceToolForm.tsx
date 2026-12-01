@@ -1,5 +1,5 @@
 import { useId } from 'react';
-import { Button } from '@/components/ui/button';
+import { FormActions } from '@/components/ui/form-actions';
 import { Input } from '@/components/ui/input';
 import { hu } from '@/content/hu';
 import { FINISH_DISTANCES, formatKm, type PaceResult } from '@/lib/pace';
@@ -120,14 +120,7 @@ export function PaceToolForm({ state, result, onChange, onClear, onSubmit }: Pro
         );
       })}
 
-      <div className="flex flex-wrap items-center gap-3">
-        <Button type="submit" className="grow sm:grow-0">
-          {hu.form.submit}
-        </Button>
-        <Button type="button" variant="ghost" size="sm" onClick={onClear}>
-          {hu.paceTool.clear}
-        </Button>
-      </div>
+      <FormActions onClear={onClear} clearLabel={hu.paceTool.clear} />
     </form>
   );
 }

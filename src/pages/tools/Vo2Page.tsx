@@ -1,30 +1,27 @@
 import { useState, type ReactNode } from 'react';
-import { Field } from '@/components/tools/Field';
 import { photos } from '@/assets/photos';
+import { Field } from '@/components/tools/Field';
 import { ToolPage } from '@/components/tools/ToolPage';
-import { Button } from '@/components/ui/button';
-import { hu } from '@/content/hu';
+import { FormActions } from '@/components/ui/form-actions';
 import { common, vo2Copy as t } from '@/content/tools';
-import { parseNumber } from '@/lib/parse';
+import { useFormState } from '@/hooks/useFormState';
+import { formatDecimal } from '@/lib/format';
+import { invalidInput, parseNumber } from '@/lib/parse';
 import { VO2_LIMITS, cooperVo2, uthVo2 } from '@/lib/vo2max';
 
 const EMPTY = { cooper: '', max: '', rest: '' };
-const inRange = (v: number | null, r: { min: number; max: number }) =>
-  v !== null && v >= r.min && v <= r.max;
-const fmt = (v: number) => v.toFixed(1).replace('.', ',');
 
 export default function Vo2Page() {
-  const [v, setV] = useState(EMPTY);
-  const set = (patch: Partial<typeof EMPTY>) => setV((s) => ({ ...s, ...patch }));
+  const [v, set] = useFormState(EMPTY);
 
   const metres = parseNumber(v.cooper);
-  const cooperErr = v.cooper !== '' && !inRange(metres, VO2_LIMITS.cooperMetres);
+  const cooperErr = invalidInput(v.cooper, metres, VO2_LIMITS.cooperMetres);
   const cooper = v.cooper !== '' && !cooperErr && metres !== null ? cooperVo2(metres) : null;
 
   const max = parseNumber(v.max);
   const rest = parseNumber(v.rest);
-  const maxErr = v.max !== '' && !inRange(max, VO2_LIMITS.hrMax);
-  const restErr = v.rest !== '' && !inRange(rest, VO2_LIMITS.hrRest);
+  const maxErr = invalidInput(v.max, max, VO2_LIMITS.hrMax);
+  const restErr = invalidInput(v.rest, rest, VO2_LIMITS.hrRest);
   const orderErr = !maxErr && !restErr && max !== null && rest !== null && rest >= max;
   const uth =
     max !== null && rest !== null && !maxErr && !restErr && !orderErr ? uthVo2(max, rest) : null;
@@ -114,34 +111,23 @@ function MethodCard(p: {
         className="flex h-full flex-col gap-5"
       >
         {p.children}
-        <div className="mt-auto flex flex-wrap items-center gap-3">
-          <Button type="submit" className="grow sm:grow-0">
-            {hu.form.submit}
-          </Button>
-          <Button
-            type="button"
-            variant="ghost"
-            size="sm"
-            onClick={() => {
-              setShown(false);
-              p.onClear();
-            }}
-          >
-            {common.clear}
-          </Button>
-        </div>
+        <FormActions
+          className="mt-auto flex flex-wrap items-center gap-3"
+          onClear={() => {
+            setShown(false);
+            p.onClear();
+          }}
+        />
       </form>
       <div
         aria-live="polite"
         className="flex min-h-24 flex-col justify-end gap-1 border-t border-ink/30 pt-4"
       >
         {shown && p.result !== null && (
-          <>
-            <span className="font-display text-6xl leading-none tracking-[-0.02em] tabular-nums">
-              {fmt(p.result)}
-              <span className="ml-1.5 font-sans text-sm tracking-normal text-muted">{t.unit}</span>
-            </span>
-          </>
+          <span className="font-display text-6xl leading-none tracking-[-0.02em] tabular-nums">
+            {formatDecimal(p.result, 1)}
+            <span className="ml-1.5 font-sans text-sm tracking-normal text-muted">{t.unit}</span>
+          </span>
         )}
       </div>
       <div className="flex flex-col gap-2 text-sm leading-relaxed">

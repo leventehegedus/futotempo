@@ -1,11 +1,17 @@
-import { useId, useState } from 'react';
-import { Field } from '@/components/tools/Field';
+import { useId } from 'react';
 import { photos } from '@/assets/photos';
-import { StatTile, ToolPage } from '@/components/tools/ToolPage';
+import { Section } from '@/components/layout/Section';
+import { Field } from '@/components/tools/Field';
+import { ToolPage } from '@/components/tools/ToolPage';
+import { CheckboxField } from '@/components/ui/checkbox-field';
+import { Notice } from '@/components/ui/notice';
 import { Segmented } from '@/components/ui/segmented';
+import { StatTile } from '@/components/ui/stat-tile';
 import { weatherCopy as t } from '@/content/tools';
+import { useFormState } from '@/hooks/useFormState';
+import { formatNumber as pct, formatRange as range } from '@/lib/format';
 import { formatDuration, formatPace, parseClock, parseKm } from '@/lib/pace';
-import { parseNumber } from '@/lib/parse';
+import { invalidInput, parseNumber } from '@/lib/parse';
 import { WEATHER_LIMITS, adjustPace, weatherWarnings, type SessionType } from '@/lib/weather';
 
 const EMPTY = {
@@ -20,17 +26,9 @@ const EMPTY = {
   eaqi: '',
 };
 
-const inRange = (v: number | null, r: { min: number; max: number }) =>
-  v !== null && v >= r.min && v <= r.max;
-const pct = (v: number) => v.toString().replace('.', ',');
-/** "a–b", or a single value when both ends display the same (no slowdown). */
-const range = (fast: number, slow: number, fmt: (v: number) => string) =>
-  fmt(fast) === fmt(slow) ? fmt(fast) : `${fmt(fast)}–${fmt(slow)}`;
-
 export default function WeatherPage() {
   const id = useId();
-  const [v, setV] = useState(EMPTY);
-  const set = (patch: Partial<typeof EMPTY>) => setV((s) => ({ ...s, ...patch }));
+  const [v, set, reset] = useFormState(EMPTY);
 
   const temp = parseNumber(v.temp);
   const rh = parseNumber(v.rh);
@@ -40,11 +38,11 @@ export default function WeatherPage() {
   const eaqi = v.eaqi === '' ? null : Number(v.eaqi);
 
   const err = {
-    temp: v.temp !== '' && !inRange(temp, WEATHER_LIMITS.tempC),
-    rh: v.rh !== '' && !inRange(rh, WEATHER_LIMITS.rh),
+    temp: invalidInput(v.temp, temp, WEATHER_LIMITS.tempC),
+    rh: invalidInput(v.rh, rh, WEATHER_LIMITS.rh),
     pace: v.pace !== '' && !(pace !== null && pace > 0),
     distance: v.distance !== '' && distance === null,
-    wind: v.wind !== '' && !inRange(wind, WEATHER_LIMITS.windKmh),
+    wind: invalidInput(v.wind, wind, WEATHER_LIMITS.windKmh),
   };
   const ok =
     !Object.values(err).some(Boolean) && temp !== null && rh !== null && pace !== null && pace > 0;
@@ -81,7 +79,7 @@ export default function WeatherPage() {
       lead={t.lead}
       help={t.help}
       sources={t.sources}
-      onClear={() => setV(EMPTY)}
+      onClear={reset}
       announce={announce}
       form={
         <div className="flex flex-col gap-5">
@@ -142,24 +140,12 @@ export default function WeatherPage() {
               onChange={(x) => set({ wind: x })}
               error={err.wind ? t.errors.wind : null}
             />
-            <label className="flex cursor-pointer items-center gap-2 text-sm">
-              <input
-                type="checkbox"
-                checked={v.sun}
-                onChange={(e) => set({ sun: e.target.checked })}
-                className="size-4 accent-ink"
-              />
-              {t.sun}
-            </label>
-            <label className="flex cursor-pointer items-center gap-2 text-sm">
-              <input
-                type="checkbox"
-                checked={v.slippery}
-                onChange={(e) => set({ slippery: e.target.checked })}
-                className="size-4 accent-ink"
-              />
-              {t.slippery}
-            </label>
+            <CheckboxField label={t.sun} checked={v.sun} onChange={(sun) => set({ sun })} />
+            <CheckboxField
+              label={t.slippery}
+              checked={v.slippery}
+              onChange={(slippery) => set({ slippery })}
+            />
             <div className="flex flex-col gap-2">
               <label htmlFor={`${id}-eaqi`} className="label-mono">
                 {t.eaqi}
@@ -183,10 +169,7 @@ export default function WeatherPage() {
       }
     >
       {r && (
-        <section aria-labelledby="w-results" className="flex flex-col gap-8">
-          <h2 id="w-results" className="h2-display">
-            {t.resultsHeading}
-          </h2>
+        <Section heading={t.resultsHeading}>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {r.slowdown.ok && r.pace ? (
               <>
@@ -209,12 +192,9 @@ export default function WeatherPage() {
                 )}
               </>
             ) : (
-              <p
-                role="status"
-                className="rounded-[var(--radius-block)] bg-ink p-6 font-medium text-paper sm:col-span-2"
-              >
+              <Notice tone="dark" status className="p-6 sm:col-span-2">
                 {t.tooHot}
-              </p>
+              </Notice>
             )}
           </div>
           <div className="flex max-w-2xl flex-col gap-3 text-[15px] leading-relaxed">
@@ -225,13 +205,10 @@ export default function WeatherPage() {
             )}
             <p className="text-sm text-muted">{t.credit}</p>
           </div>
-        </section>
+        </Section>
       )}
       {warnings.length > 0 && (
-        <section aria-labelledby="w-warn" className="flex flex-col gap-6">
-          <h2 id="w-warn" className="h2-display">
-            {t.warningsHeading}
-          </h2>
+        <Section heading={t.warningsHeading} className="gap-6">
           {!r && <p className="max-w-2xl text-[15px] leading-relaxed">{t.noHeatInput}</p>}
           <ul className="border-t border-ink/40">
             {warnings.map((w) => (
@@ -243,7 +220,7 @@ export default function WeatherPage() {
               </li>
             ))}
           </ul>
-        </section>
+        </Section>
       )}
     </ToolPage>
   );

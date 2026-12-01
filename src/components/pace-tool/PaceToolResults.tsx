@@ -1,5 +1,10 @@
 import { useId } from 'react';
+import { NumberedList } from '@/components/layout/NumberedList';
+import { Section } from '@/components/layout/Section';
+import { CheckboxField } from '@/components/ui/checkbox-field';
+import { StatTile } from '@/components/ui/stat-tile';
 import { hu } from '@/content/hu';
+import { formatDecimal } from '@/lib/format';
 import {
   finishTimes,
   formatDuration,
@@ -30,25 +35,28 @@ export function PaceToolResults(p: Props) {
 
   return (
     <div className="flex flex-col gap-16 md:gap-24">
-      <section aria-labelledby={`${id}-res`} className="flex flex-col gap-8">
-        <h2 id={`${id}-res`} className="h2-display">
-          {hu.paceTool.resultsHeading}
-        </h2>
+      <Section heading={hu.paceTool.resultsHeading}>
         <dl className="grid grid-cols-2 gap-3 md:grid-cols-3">
-          <Stat label={hu.paceTool.stats.distance}>{km(r.distanceKm)}</Stat>
-          <Stat label={hu.paceTool.stats.time}>{formatDuration(r.timeSec)}</Stat>
-          <Stat label={hu.paceTool.stats.pace} unit={hu.results.perKm}>
+          <StatTile definition label={hu.paceTool.stats.distance}>
+            {km(r.distanceKm)}
+          </StatTile>
+          <StatTile definition label={hu.paceTool.stats.time}>
+            {formatDuration(r.timeSec)}
+          </StatTile>
+          <StatTile definition label={hu.paceTool.stats.pace} unit={hu.results.perKm}>
             {formatPace(r.paceSec)}
-          </Stat>
-          <Stat label={hu.paceTool.stats.speed} unit={hu.paceTool.kmh}>
-            {r.speedKmh.toFixed(1).replace('.', ',')}
-          </Stat>
-          <Stat label={hu.paceTool.stats.perMile} unit={hu.paceTool.perMile}>
+          </StatTile>
+          <StatTile definition label={hu.paceTool.stats.speed} unit={hu.paceTool.kmh}>
+            {formatDecimal(r.speedKmh, 1)}
+          </StatTile>
+          <StatTile definition label={hu.paceTool.stats.perMile} unit={hu.paceTool.perMile}>
             {formatPace(r.pacePerMileSec)}
-          </Stat>
-          <Stat label={hu.paceTool.stats.halfway}>{formatDuration(r.halfwaySec)}</Stat>
+          </StatTile>
+          <StatTile definition label={hu.paceTool.stats.halfway}>
+            {formatDuration(r.halfwaySec)}
+          </StatTile>
         </dl>
-      </section>
+      </Section>
 
       <div className="grid gap-16 lg:grid-cols-2 lg:gap-12">
         <section aria-labelledby={`${id}-splits`} className="flex flex-col gap-6">
@@ -82,15 +90,11 @@ export function PaceToolResults(p: Props) {
                 ))}
               </div>
             </fieldset>
-            <label className="flex cursor-pointer items-center gap-2 text-sm">
-              <input
-                type="checkbox"
-                checked={p.showPartial}
-                onChange={(e) => p.onShowPartial(e.target.checked)}
-                className="size-4 accent-ink"
-              />
-              {hu.paceTool.showPartial}
-            </label>
+            <CheckboxField
+              label={hu.paceTool.showPartial}
+              checked={p.showPartial}
+              onChange={p.onShowPartial}
+            />
           </div>
           <table aria-labelledby={`${id}-splits`} className="w-full border-collapse text-left">
             <thead>
@@ -133,10 +137,7 @@ export function PaceToolResults(p: Props) {
           <p className="text-sm leading-relaxed">{hu.paceTool.splitsNote}</p>
         </section>
 
-        <section aria-labelledby={`${id}-finish`} className="flex flex-col gap-6">
-          <h2 id={`${id}-finish`} className="h2-display">
-            {hu.paceTool.finishHeading}
-          </h2>
+        <Section heading={hu.paceTool.finishHeading} className="gap-6">
           <p className="text-[15px] leading-relaxed">{hu.paceTool.finishNote}</p>
           <dl className="border-t border-ink/40">
             {finishTimes(r.paceSec).map((f) => (
@@ -149,28 +150,8 @@ export function PaceToolResults(p: Props) {
               </div>
             ))}
           </dl>
-        </section>
+        </Section>
       </div>
-    </div>
-  );
-}
-
-function Stat({
-  label,
-  unit,
-  children,
-}: {
-  label: string;
-  unit?: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <div className="flex flex-col gap-2 rounded-[var(--radius-block)] bg-card p-5 md:p-6">
-      <dt className="label-mono">{label}</dt>
-      <dd className="font-display text-3xl leading-tight tracking-[-0.02em] tabular-nums md:text-4xl">
-        {children}
-        {unit && <span className="ml-1 font-sans text-sm text-muted">{unit}</span>}
-      </dd>
     </div>
   );
 }
@@ -186,18 +167,8 @@ export function PaceToolEmpty() {
 
 export function PaceToolHelp() {
   return (
-    <section aria-labelledby="pace-help" className="flex flex-col gap-6">
-      <h2 id="pace-help" className="h2-display">
-        {hu.paceTool.help.heading}
-      </h2>
-      <ol className="border-t border-ink/40">
-        {hu.paceTool.help.items.map((item, i) => (
-          <li key={i} className="flex gap-6 border-b border-border py-4">
-            <span className="font-sans text-sm text-muted">{String(i + 1).padStart(2, '0')}</span>
-            <span className="max-w-2xl text-[15px] leading-relaxed">{item}</span>
-          </li>
-        ))}
-      </ol>
-    </section>
+    <Section heading={hu.paceTool.help.heading} className="gap-6">
+      <NumberedList items={hu.paceTool.help.items} />
+    </Section>
   );
 }
