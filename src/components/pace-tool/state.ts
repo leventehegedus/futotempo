@@ -1,3 +1,4 @@
+import { formatDecimal } from '@/lib/format';
 import {
   formatDuration,
   formatKm,
@@ -65,18 +66,19 @@ export function invalidFields(state: PaceToolState): Field[] {
   );
 }
 
-export function computePaceTool(state: PaceToolState): PaceResult | null {
+/** Parsed value of every field the user gives; null for the calculated or unparsable ones. */
+function parsedGiven(state: PaceToolState) {
   const v = (f: Field) => (f === state.solve ? null : parsers[f](state.values[f]));
-  return solvePace(state.solve, {
-    distanceKm: v('distance'),
-    timeSec: v('time'),
-    paceSec: v('pace'),
-  });
+  return { distanceKm: v('distance'), timeSec: v('time'), paceSec: v('pace') };
+}
+
+export function computePaceTool(state: PaceToolState): PaceResult | null {
+  return solvePace(state.solve, parsedGiven(state));
 }
 
 /** Display text for the calculated field. */
 export function formatCalculated(field: Field, r: PaceResult): string {
-  if (field === 'distance') return r.distanceKm.toFixed(2).replace('.', ',');
+  if (field === 'distance') return formatDecimal(r.distanceKm, 2);
   return formatDuration(field === 'time' ? r.timeSec : r.paceSec);
 }
 
@@ -95,13 +97,10 @@ export function paceStateFromGiven(
 
 /** The parsed given values (never the calculated one), for sharing and remembering. */
 export function givenFromPaceState(state: PaceToolState) {
-  const v = (f: Field) => (f === state.solve ? null : parsers[f](state.values[f]));
-  const d = v('distance');
-  const t = v('time');
-  const p = v('pace');
+  const { distanceKm, timeSec, paceSec } = parsedGiven(state);
   return {
-    ...(d !== null ? { distanceKm: d } : {}),
-    ...(t !== null ? { timeSec: t } : {}),
-    ...(p !== null ? { paceSec: p } : {}),
+    ...(distanceKm !== null ? { distanceKm } : {}),
+    ...(timeSec !== null ? { timeSec } : {}),
+    ...(paceSec !== null ? { paceSec } : {}),
   };
 }

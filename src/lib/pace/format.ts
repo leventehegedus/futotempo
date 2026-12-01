@@ -1,3 +1,6 @@
+import { formatNumber } from '../format';
+import { parseNumber } from '../parse';
+
 /**
  * Formatting and parsing of times and paces. Round to whole seconds first, then split
  * into fields, so 59.5 s becomes 1:00 and never 0:60.
@@ -40,15 +43,13 @@ export function hmsToSeconds(h: number, m: number, s: number): number | null {
 
 /** Parse a distance in km, accepting decimal comma or point. Returns null when invalid. */
 export function parseKm(input: string): number | null {
-  const text = input.trim().replace(',', '.');
-  if (!/^\d+(\.\d+)?$/.test(text)) return null;
-  const km = Number(text);
-  return km > 0 ? km : null;
+  const km = parseNumber(input);
+  return km !== null && km > 0 ? km : null;
 }
 
 /** Distance in km with Hungarian decimal comma, trailing zeros trimmed (12.5 -> "12,5"). */
 export function formatKm(km: number, maxDecimals = 4): string {
-  return Number(km.toFixed(maxDecimals)).toString().replace('.', ',');
+  return formatNumber(km, maxDecimals);
 }
 
 /**

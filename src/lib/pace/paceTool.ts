@@ -3,6 +3,8 @@
  * Pure arithmetic at even pace; no fitness model.
  */
 
+import { DISTANCE_LIMITS } from './config';
+
 export const KM_PER_MILE = 1.609344;
 
 export type Solve = 'time' | 'pace' | 'distance';
@@ -101,4 +103,12 @@ export const FINISH_DISTANCES = [
 /** Time at each standard distance if the pace is held. Arithmetic, not a prediction. */
 export function finishTimes(paceSec: number) {
   return FINISH_DISTANCES.map(({ id, km }) => ({ id, km, seconds: km * paceSec }));
+}
+
+/** The result as a race (metres, seconds) when its distance is inside the race limits. */
+export function raceFromPaceResult(
+  r: PaceResult | null,
+): { metres: number; seconds: number } | null {
+  if (!r || r.metres < DISTANCE_LIMITS.min || r.metres > DISTANCE_LIMITS.max) return null;
+  return { metres: r.metres, seconds: r.timeSec };
 }

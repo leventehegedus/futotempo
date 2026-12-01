@@ -17,6 +17,7 @@ Hungarian running pace and training zone calculator. Static SPA (React 18 + Vite
 - `src/lib/pace/__tests__/fixtures/reference.ts` regression fixtures. Never edit a fixture to make a test pass; investigate and report.
 - `src/content/` all UI copy (`hu.ts`, `tools.ts`, `coach.ts`)
 - `src/components/` UI (`ui/` restyled shadcn, `pace-tool/` (the calculator), `results/`, `share/`, `coach/`, `method/`, `layout/`)
+- Shared building blocks, reuse before writing new markup: `lib/parse.ts` (`parseNumber`, `inRange`, `invalidInput`), `lib/format.ts` (Hungarian number display), `layout/` (`PageHero`, `HeroTitle`, `Section`, `NumberedList`, `SourceList`), `ui/` (`StatTile`, `Notice`, `FormActions`, `CheckboxField`, `Segmented`), `src/hooks/` (`useFormState`, `useDocumentTitle`)
 - `src/state/` URL parameters and remembered inputs (Zod mini)
 - `e2e/` Playwright smoke tests
 - `docs/METHOD.md` formulas and sources, `docs/DECISIONS.md` decisions and open items, `docs/PROVIDERS.md` external services

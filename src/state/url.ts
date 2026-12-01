@@ -1,5 +1,5 @@
 import * as z from 'zod/mini';
-import { DISTANCE_LIMITS, RIEGEL, assessResult, type Solve } from '@/lib/pace';
+import { DISTANCE_LIMITS, RIEGEL, assessResult, isScored, type Solve } from '@/lib/pace';
 
 /**
  * Shareable state of the calculator. Only inputs and settings, never computed values or
@@ -30,12 +30,7 @@ const legacyRaceSchema = z
     t: num(z.int(), z.positive()),
     n: nSchema,
   })
-  .check(
-    z.refine(({ d, t }) => {
-      const s = assessResult(d, t).status;
-      return s === 'ok' || s === 'lowReliability';
-    }),
-  );
+  .check(z.refine(({ d, t }) => isScored(assessResult(d, t))));
 
 const schema = z.object({
   tool: z.optional(z.literal('tempo')),

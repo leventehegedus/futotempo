@@ -3,6 +3,8 @@
  * HRmax estimate: Tanaka, Monahan, Seals 2001, https://pubmed.ncbi.nlm.nih.gov/11153730/
  */
 
+import { inRange } from '../parse';
+
 export type HrMethod = 'percentMax' | 'karvonen';
 
 /** Zone bounds as fractions of HRmax (or of heart rate reserve for Karvonen). */
@@ -59,9 +61,6 @@ export function resolveHrMax(input: {
   method: HrMethod;
 }): { ok: true; hrMax: number; estimated: boolean } | { ok: false; errors: HrInputError[] } {
   const errors: HrInputError[] = [];
-  const inRange = (v: number | null, r: { min: number; max: number }) =>
-    v !== null && Number.isFinite(v) && v >= r.min && v <= r.max;
-
   if (input.measuredMax === null && !inRange(input.age, HR_LIMITS.age)) errors.push('age');
   if (input.measuredMax !== null && input.age !== null && !inRange(input.age, HR_LIMITS.age))
     errors.push('age');

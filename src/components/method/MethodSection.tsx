@@ -1,3 +1,4 @@
+import { SourceList } from '@/components/layout/SourceList';
 import { hu } from '@/content/hu';
 
 /** "Hogyan számolunk?": numbered thin-line rows. */
@@ -32,28 +33,11 @@ export function MethodSection() {
               </li>
             ))}
           </ol>
-          <div className="flex flex-col gap-2 text-sm">
-            <h3 className="font-sans text-sm font-medium tracking-normal">
-              {hu.method.sourcesLabel}
-            </h3>
-            <ul className="flex flex-col gap-1.5">
-              {hu.method.sources.map((s) => (
-                <li key={s.label}>
-                  {s.href ? (
-                    <a
-                      href={s.href}
-                      className="underline underline-offset-4 hover:no-underline"
-                      rel="noopener noreferrer"
-                    >
-                      {s.label}
-                    </a>
-                  ) : (
-                    s.label
-                  )}
-                </li>
-              ))}
-            </ul>
-          </div>
+          <SourceList
+            heading={hu.method.sourcesLabel}
+            headingClassName="font-sans text-sm font-medium tracking-normal"
+            sources={hu.method.sources}
+          />
         </div>
       </div>
     </section>

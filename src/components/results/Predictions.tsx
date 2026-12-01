@@ -1,10 +1,13 @@
 import { useId } from 'react';
+import { Section } from '@/components/layout/Section';
 import { buttonVariants } from '@/components/ui/button';
 import { DISCLAIMER, hu } from '@/content/hu';
+import { formatDecimal } from '@/lib/format';
 import {
   PREDICTION_DISTANCES,
   RIEGEL,
   assessResult,
+  isScored,
   formatDuration,
   formatPace,
   predictRaces,
@@ -43,11 +46,11 @@ const MCMILLAN_URL = 'https://www.mcmillanrunning.com/';
 export function Predictions({ metres, seconds, n, onNChange }: Props) {
   const id = useId();
   const assessment = assessResult(metres, seconds);
-  const hasScore = assessment.status === 'ok' || assessment.status === 'lowReliability';
+  const hasScore = isScored(assessment);
   const riegel = riegelPredictions(metres, seconds, n);
 
   const methods: Method[] = [
-    ...(hasScore && assessment.score !== undefined
+    ...(hasScore
       ? [{ id: 'score', label: hu.predictions.scoreColumn, values: predictRaces(assessment.score) }]
       : []),
     {
@@ -59,10 +62,7 @@ export function Predictions({ metres, seconds, n, onNChange }: Props) {
   const riegelWarn = !riegelReliable(seconds) || riegel.some((r) => !r.reliable);
 
   return (
-    <section aria-labelledby={`${id}-h`} id="varhato-idok" className="flex flex-col gap-6">
-      <h2 id={`${id}-h`} className="h2-display">
-        {hu.predictions.heading}
-      </h2>
+    <Section heading={hu.predictions.heading} id="varhato-idok" className="gap-6">
       <div className="flex max-w-2xl flex-col gap-3 text-[15px] leading-relaxed">
         <p>{hu.predictions.note}</p>
         <p>{hu.riegel.methodsNote}</p>
@@ -123,7 +123,7 @@ export function Predictions({ metres, seconds, n, onNChange }: Props) {
             <label htmlFor={`${id}-n`} className="label-mono">
               {hu.riegel.exponent}:{' '}
               <output htmlFor={`${id}-n`} className="font-sans">
-                {n.toFixed(2).replace('.', ',')}
+                {formatDecimal(n, 2)}
               </output>
             </label>
             <input
@@ -173,6 +173,6 @@ export function Predictions({ metres, seconds, n, onNChange }: Props) {
           </aside>
         </div>
       </div>
-    </section>
+    </Section>
   );
 }
