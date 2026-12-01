@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { isScored } from '../assess';
 import { PREDICTION_DISTANCES, SCORE_LIMITS } from '../config';
 import { oxygenCost, predictTime, score, velocityAt } from '../formulas';
 import { riegel } from '../riegel';
@@ -76,5 +77,14 @@ describe('zones', () => {
       interval.paceFast * 0.4,
       12,
     );
+  });
+});
+
+describe('isScored', () => {
+  it('accepts ok and low reliability only', () => {
+    expect(isScored({ status: 'ok', score: 50 })).toBe(true);
+    expect(isScored({ status: 'lowReliability', score: 25 })).toBe(true);
+    expect(isScored({ status: 'tooFast', score: 90 })).toBe(false);
+    expect(isScored(null)).toBe(false);
   });
 });

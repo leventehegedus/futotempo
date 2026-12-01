@@ -16,3 +16,10 @@ export function assessResult(metres: number, seconds: number): Assessment {
   if (s > SCORE_LIMITS.max) return { status: 'tooFast', score: s };
   return { status: s < SCORE_LIMITS.reliable ? 'lowReliability' : 'ok', score: s };
 }
+
+/** Narrow to an assessment that produced a usable score (ok or low reliability). */
+export function isScored(
+  a: Assessment | null | undefined,
+): a is { status: 'ok' | 'lowReliability'; score: number } {
+  return a?.status === 'ok' || a?.status === 'lowReliability';
+}

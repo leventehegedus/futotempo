@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { formatDuration, parseDuration } from '../format';
-import { finishTimes, solvePace, splitTable } from '../paceTool';
+import { finishTimes, raceFromPaceResult, solvePace, splitTable } from '../paceTool';
 import { riegel, riegelPredictions, riegelReliable } from '../riegel';
 import { PACE_TOOL_CASES, RIEGEL_CASE, SPLIT_CASE } from './fixtures/paceTool';
 
@@ -102,5 +102,18 @@ describe('riegel', () => {
     expect(riegelReliable(239)).toBe(false);
     expect(riegelReliable(240)).toBe(true);
     expect(riegelReliable(4 * 3600 + 1)).toBe(false);
+  });
+});
+
+describe('raceFromPaceResult', () => {
+  const at = (km: number) => solvePace('pace', { distanceKm: km, timeSec: 3000, paceSec: null });
+  it('is null without a result', () => expect(raceFromPaceResult(null)).toBeNull());
+  it('accepts the race limits inclusive', () => {
+    expect(raceFromPaceResult(at(1.5))).toEqual({ metres: 1500, seconds: 3000 });
+    expect(raceFromPaceResult(at(42.195))?.metres).toBeCloseTo(42195);
+  });
+  it('rejects distances outside the limits', () => {
+    expect(raceFromPaceResult(at(1.4))).toBeNull();
+    expect(raceFromPaceResult(at(50))).toBeNull();
   });
 });
