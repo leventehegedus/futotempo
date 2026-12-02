@@ -38,7 +38,7 @@ Every zone is shown as a pace range.
 | Interval   | `velocityAt(1.00·S)`                                                                 | `velocityAt(0.95·S)`  |
 | Repetition | faster of: `predictTime(S, 1500) / 1.5` and the Riegel 1500 m pace (section 6)       | the slower of the two |
 
-Marathon and repetition show two independent race-pace estimates as the two ends; they are never averaged. The Riegel end uses the same exponent as the predictions table.
+Marathon and repetition show two independent race-pace estimates as the two ends; they are never averaged. The Riegel end uses the same exponent as the predictions table. If the two estimates land within 5 s/km of each other, both ends are pushed apart symmetrically around their midpoint so the band is never narrower than 5 s/km (a narrower one reads as a single, not-very-useful number, e.g. "4:32–4:33"); the midpoint itself does not move.
 
 The same rules apply at every level. Tests check, for the score-based ranges, that range midpoints get faster from easy to repetition, and that a higher score never gives a slower pace, for every score from 20.0 to 85.0 in steps of 0.1. Neighbouring ranges can touch: below a score of about 22 the interval fast end reaches the score-based repetition pace, above about 69.5 the threshold slow end reaches the score-based marathon pace. Example distance times (three per zone) are pace × distance from the unrounded range ends.
 

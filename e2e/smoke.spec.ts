@@ -13,7 +13,7 @@ test('calculator: a race gives the pace, the zones, a shared link and the card',
   await expect(page.getByText('49,8', { exact: true })).toHaveCount(0);
   for (const [zone, pace] of [
     ['Könnyű futás', '5:08 - 5:39'],
-    ['Maratoni tempó', '4:32 - 4:33'],
+    ['Maratoni tempó', '4:30 - 4:35'],
     ['Küszöbtempó', '4:16 - 4:28'],
     ['Intervallumos tempó', '3:51 - 4:01'],
     ['Ismétléses tempó', '3:37 - 3:43'],
