@@ -15,7 +15,7 @@ export function Photo({ src, className }: { src: PhotoSource; className?: string
           alt=""
           loading="lazy"
           decoding="async"
-          className="h-full w-full scale-125 object-cover"
+          className="h-full w-full object-cover"
         />
       </picture>
     </div>
@@ -35,7 +35,7 @@ export function HeroPhoto({ src }: { src: PhotoSource }) {
           alt=""
           fetchPriority="high"
           decoding="async"
-          className="hero-photo h-full w-full scale-125 object-cover opacity-90"
+          className="hero-photo h-full w-full object-cover opacity-90"
         />
       </picture>
       <div className="absolute inset-0 bg-gradient-to-r from-ink/90 via-ink/55 to-ink/10" />
