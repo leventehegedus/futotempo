@@ -178,7 +178,8 @@
 
 /*
  * Motion. Scroll-driven where the browser supports view timelines; elsewhere, and with
- * reduced motion, everything is simply shown. No JavaScript, no scroll hijacking.
+ * reduced motion, everything is simply shown. No scroll hijacking. (Photo images get a
+ * small GSAP parallax drift instead — see useParallax; that respects reduced motion too.)
  */
 @keyframes rise {
   from {
@@ -189,11 +190,6 @@
 @keyframes clip-open {
   from {
     clip-path: inset(16% 6% 16% 6%);
-  }
-}
-@keyframes zoom-out {
-  from {
-    transform: scale(1.18);
   }
 }
 @keyframes plus-spin {
@@ -242,11 +238,6 @@
       animation: clip-open var(--ease-out-expo) both;
       animation-timeline: view();
       animation-range: entry 0% cover 45%;
-    }
-    .photo-reveal > img {
-      animation: zoom-out linear both;
-      animation-timeline: view();
-      animation-range: cover 0% cover 100%;
     }
     .plus-corners::before,
     .plus-corners::after {
