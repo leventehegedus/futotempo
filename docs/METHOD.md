@@ -132,7 +132,22 @@ Two separate methods, each with its own result and limits, never averaged. No ra
 
 - For steady, moderate effort in adults; individual error can be large. No weight-loss advice, no food or body-fat conversions.
 
-## 12. Limits of the method
+## 12. Wind-adjusted pace (`src/lib/wind`)
+
+Converts a pace run in wind into the equivalent effort pace in calm air (never a rating, never shown without the input pace next to it).
+
+- **Headwind component**: `headwindKmh = windKmh · cos(angle)`, `angle` is one of five presets (0°, 45°, 90°, 135°, 180° — head, quarter-head, cross, quarter-tail, tail). Negative means a net tailwind.
+- **Relative air speed**: `relativeKmh = max(0, speedKmh + headwindKmh)`. Clamped at 0, not let go negative: beyond the point where a tailwind exactly cancels the relative wind, the app does not model any further assistance (a deliberate simplification, see limits below).
+- **Air-resistance scaling**, Pugh, L. G. C. E., "The influence of wind resistance in running and walking and the mechanical efficiency of work against horizontal or vertical forces", _J Physiol_ 213, 1971, https://pubmed.ncbi.nlm.nih.gov/5574828/: the oxygen cost of overcoming air resistance rises with the square of the relative (runner + wind) air speed; combined with the runner's own forward speed (the body still has to cover that speed against the extra force), the air-resistance term scales as `relativeKmh² · speedKmh`. At zero wind this is exactly Pugh's own still-air finding that the cost of air resistance rises with the cube of running speed.
+  ```
+  ratio = (relativeKmh / speedKmh)²
+  extraCostFraction = CALM_AIR_SHARE · (ratio − 1)
+  ```
+- **`CALM_AIR_SHARE = 0.08`**: the fraction of total running cost spent on air resistance in calm air at a typical road/track pace, from the same author's companion study, Pugh, L. G. C. E., "Oxygen intake in track and treadmill running with observations on the effect of air resistance", _J Appl Physiol_ 29, 1970, https://pubmed.ncbi.nlm.nih.gov/5532903/. **This figure comes from secondary sources describing that paper's abstract and could not be checked against the full text** (paywalled). Used here as one constant share at every pace; in reality the share itself grows with speed (it is Pugh's own cubed-velocity term, divided by a less-than-cubed total cost), so this is most accurate near typical road-race paces and increasingly approximate for very easy or very fast efforts.
+- **Equivalent pace**: the wind-adjusted total cost, `oxygenCost(speed) · (1 + extraCostFraction)`, is converted back to a speed with `velocityAt` — the same Daniels & Gilbert oxygen-cost model from section 1, reused rather than duplicated. A headwind gives a faster (smaller) equivalent pace: the same effort, in calm air, would carry the runner faster.
+- App limits (ours): pace 2:00–15:00 /km, wind speed 0–150 km/h.
+
+## 13. Limits of the method
 
 - Population-level regressions: they describe an average runner, not you.
 - They do not account for individual running economy, weather, terrain, or specific preparation for a distance.

@@ -15,6 +15,7 @@ export const toolsMenu = {
     { to: '/idojaras', label: 'Tempó melegben' },
     { to: '/vo2max', label: 'VO₂max-becslések' },
     { to: '/kaloria', label: 'Kalóriabecslés' },
+    { to: '/szel', label: 'Szélkalkulátor' },
   ],
 } as const;
 
@@ -246,6 +247,51 @@ export const energyCopy = {
       label:
         'Keytel et al.: Prediction of energy expenditure from heart rate monitoring during submaximal exercise, J Sports Sci 2005',
       href: 'https://pubmed.ncbi.nlm.nih.gov/15966347/',
+    },
+  ] as { label: string; href: string | null }[],
+};
+
+export const windCopy = {
+  title: 'Szélkalkulátor – Tempózóna',
+  titleLine1: 'Mennyit számít',
+  titleLine2: 'a szél?',
+  lead: 'Szembeszélben ugyanahhoz a tempóhoz több erőfeszítés kell, hátszélben kevesebb. Add meg a tempódat, a szél erősségét és irányát, megmutatjuk, mekkora erőfeszítésnek felel meg mindez szélcsendben.',
+  pace: 'Tempó (perc/km)',
+  pacePlaceholder: 'pl. 5:00',
+  wind: 'Szélsebesség (km/h)',
+  direction: 'Szél iránya hozzád képest',
+  directions: {
+    head: 'Szembeszél',
+    headQuarter: 'Ferde szembeszél',
+    cross: 'Oldalszél',
+    tailQuarter: 'Ferde hátszél',
+    tail: 'Hátszél',
+  },
+  errors: {
+    pace: 'Így add meg: 5:00 (perc:másodperc kilométerenként), 2:00 és 15:00 között.',
+    wind: 'Adj meg 0 és 150 km/h közötti szélsebességet.',
+  },
+  resultsHeading: 'A szél hatása erre a tempóra',
+  equivalentPace: 'Ennek megfelelő tempó szélcsendben',
+  harder: 'Ennyivel nehezebb, mint szélcsendben',
+  easier: 'Ennyivel könnyebb, mint szélcsendben',
+  noChange: 'Oldalszélnél a haladási irányú összetevő nulla, gyakorlatilag nincs hatása.',
+  help: [
+    'A számításban csak a szembeszél-összetevő számít: oldalszélnél ez nulla, félig szembe vagy hátba fújó szélnél a szélsebesség egy része.',
+    'A légellenállás okozta többletköltség a futó és a szél együttes (relatív) sebességének négyzetével nő (Pugh, 1971). Szélcsendben ez adja a futás össz-energiaköltségének egy kis, állandónak vett hányadát minden tempónál.',
+    'A "megfelelő tempó" ugyanazt az oxigénigény-modellt használja, mint az edzéstempóid (Daniels–Gilbert).',
+    'Nagyon lassú tempónál és erős szélnél a becslés eltúlozhatja a hatást: ilyenkor inkább tájékozódásra használd, mint pontos számra.',
+  ],
+  sources: [
+    {
+      label:
+        'Pugh, L. G. C. E.: The influence of wind resistance in running and walking and the mechanical efficiency of work against horizontal or vertical forces, J Physiol 1971',
+      href: 'https://pubmed.ncbi.nlm.nih.gov/5574828/',
+    },
+    {
+      label:
+        'Pugh, L. G. C. E.: Oxygen intake in track and treadmill running with observations on the effect of air resistance, J Appl Physiol 1970',
+      href: 'https://pubmed.ncbi.nlm.nih.gov/5532903/',
     },
   ] as { label: string; href: string | null }[],
 };
