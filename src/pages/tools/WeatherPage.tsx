@@ -10,16 +10,15 @@ import { StatTile } from '@/components/ui/stat-tile';
 import { weatherCopy as t } from '@/content/tools';
 import { useFormState } from '@/hooks/useFormState';
 import { formatNumber as pct, formatRange as range } from '@/lib/format';
-import { formatDuration, formatPace, parseClock, parseKm } from '@/lib/pace';
-import { invalidInput, parseNumber } from '@/lib/parse';
-import { WEATHER_LIMITS, adjustPace, weatherWarnings, type SessionType } from '@/lib/weather';
+import { formatDuration, formatPace } from '@/lib/pace';
+import { evaluateWeatherForm, type WeatherFormInput } from '@/lib/weather/form';
 
-const EMPTY = {
+const EMPTY: WeatherFormInput = {
   temp: '',
   rh: '',
   pace: '',
   distance: '',
-  session: 'continuous' as SessionType,
+  session: 'continuous',
   wind: '',
   sun: false,
   slippery: false,
@@ -30,37 +29,7 @@ export default function WeatherPage() {
   const id = useId();
   const [v, set, reset] = useFormState(EMPTY);
 
-  const temp = parseNumber(v.temp);
-  const rh = parseNumber(v.rh);
-  const pace = parseClock(v.pace);
-  const distance = v.distance === '' ? null : parseKm(v.distance);
-  const wind = v.wind === '' ? null : parseNumber(v.wind);
-  const eaqi = v.eaqi === '' ? null : Number(v.eaqi);
-
-  const err = {
-    temp: invalidInput(v.temp, temp, WEATHER_LIMITS.tempC),
-    rh: invalidInput(v.rh, rh, WEATHER_LIMITS.rh),
-    pace: v.pace !== '' && !(pace !== null && pace > 0),
-    distance: v.distance !== '' && distance === null,
-    wind: invalidInput(v.wind, wind, WEATHER_LIMITS.windKmh),
-  };
-  const ok =
-    !Object.values(err).some(Boolean) && temp !== null && rh !== null && pace !== null && pace > 0;
-  const r =
-    ok && temp !== null && rh !== null && pace !== null
-      ? adjustPace({
-          tempC: temp,
-          rhPercent: rh,
-          paceSec: pace,
-          distanceKm: distance,
-          session: v.session,
-        })
-      : null;
-  // Warnings need no temperature: wind, sun, surface or air quality alone are enough.
-  const warnings =
-    !err.temp && !err.wind
-      ? weatherWarnings({ tempC: temp, windKmh: wind, fullSun: v.sun, slippery: v.slippery, eaqi })
-      : [];
+  const { errors: err, adjusted: r, warnings } = evaluateWeatherForm(v);
 
   const announce = r
     ? r.slowdown.ok && r.pace

@@ -7,24 +7,15 @@ import { Segmented } from '@/components/ui/segmented';
 import { StatTile } from '@/components/ui/stat-tile';
 import { energyCopy as t } from '@/content/tools';
 import { useFormState } from '@/hooks/useFormState';
-import {
-  ENERGY_LIMITS,
-  distanceEnergy,
-  heartRateEnergy,
-  outsideKeytelStudy,
-  type Sex,
-} from '@/lib/energy';
+import { evaluateEnergyForm, type EnergyFormInput } from '@/lib/energy/form';
 import { formatDecimal, formatInteger as kcal } from '@/lib/format';
-import { parseDuration } from '@/lib/pace';
-import { inRange, invalidInput, parseNumber } from '@/lib/parse';
 
-type Mode = 'distance' | 'heartRate';
-const EMPTY = {
-  mode: 'distance' as Mode,
+const EMPTY: EnergyFormInput = {
+  mode: 'distance',
   weight: '',
   distance: '',
   duration: '',
-  sex: 'male' as Sex,
+  sex: 'male',
   age: '',
   hr: '',
 };
@@ -32,38 +23,7 @@ const EMPTY = {
 export default function EnergyPage() {
   const [v, set, reset] = useFormState(EMPTY);
 
-  const weight = parseNumber(v.weight);
-  const distance = parseNumber(v.distance);
-  const age = parseNumber(v.age);
-  const hr = parseNumber(v.hr);
-  const durationSec = v.duration === '' ? null : parseDuration(v.duration);
-  const minutes = durationSec === null ? null : durationSec / 60;
-
-  const err = {
-    weight: invalidInput(v.weight, weight, ENERGY_LIMITS.kg),
-    distance: invalidInput(v.distance, distance, ENERGY_LIMITS.km),
-    duration: invalidInput(v.duration, minutes, ENERGY_LIMITS.minutes),
-    age: invalidInput(v.age, age, ENERGY_LIMITS.age),
-    hr: invalidInput(v.hr, hr, ENERGY_LIMITS.hr),
-  };
-  const hours = inRange(minutes, ENERGY_LIMITS.minutes) ? minutes / 60 : null;
-
-  const distanceResult =
-    v.mode === 'distance' &&
-    inRange(weight, ENERGY_LIMITS.kg) &&
-    inRange(distance, ENERGY_LIMITS.km)
-      ? distanceEnergy(weight, distance, hours)
-      : null;
-  const hrResult =
-    v.mode === 'heartRate' &&
-    inRange(weight, ENERGY_LIMITS.kg) &&
-    inRange(age, ENERGY_LIMITS.age) &&
-    inRange(hr, ENERGY_LIMITS.hr) &&
-    inRange(minutes, ENERGY_LIMITS.minutes)
-      ? heartRateEnergy(v.sex, hr, weight, age, minutes)
-      : null;
-  const flagged =
-    hrResult !== null && age !== null && weight !== null && outsideKeytelStudy(age, weight);
+  const { errors: err, distanceResult, hrResult, outsideStudy: flagged } = evaluateEnergyForm(v);
 
   const announce = distanceResult
     ? `${t.net}: ${kcal(distanceResult.net)} ${t.kcal}`
