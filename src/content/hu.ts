@@ -27,7 +27,8 @@ export const hu = {
     minutes: 'perc',
     seconds: 'mp',
     pasteHint: 'Beillesztheted egyben is, pl. 25:30 vagy 1:45:00.',
-    advice: 'A legjobb, ha egy 4–8 héten belüli, teljes erőből futott verseny eredményét adod meg.',
+    advice:
+      'A legpontosabb becsléshez az elmúlt 4–8 hétben teljesített, maximális erőbedobással lefutott verseny eredményét add meg.',
     submit: 'Számold ki',
     clear: 'Törlés',
   },
@@ -61,10 +62,10 @@ export const hu = {
     perKm: '/km',
     zonesHeading: 'Edzések',
     zonesIntro:
-      'Lassútól a gyorsig. Mind az öt egyformán fontos: a jó edzéshét több zónát is használ. Minden tempó sáv: a maraton- és a gyorsasági tempó két vége két becslés (oxigénmodell és Riegel-képlet), a többi zóna az intenzitássáv két szélét mutatja.',
+      'Lassútól a gyorsig. Mind az öt egyformán fontos: a jó edzéshét több zónát is használ. Minden tempó sáv: a maratoni és az ismétléses tempó két vége két becslés (oxigénmodell és Riegel-képlet), a többi zóna az intenzitássáv két szélét mutatja.',
     effortNote:
       'A tempók iránymutatások. Melegben, szélben, emelkedőn vagy fáradtan az érzésre hallgass, ne a számra: ilyenkor a lassabb futás a helyes.',
-    splits: 'Idő példatávokon',
+    splits: 'Idő a példatávokon',
     fields: {
       purpose: 'Mire való?',
       feel: 'Milyen érzés?',
@@ -118,7 +119,7 @@ export const hu = {
       pace: 'Tempó',
       speed: 'Sebesség',
       perMile: 'Tempó mérföldenként',
-      halfway: 'Félidő egyenletes tempónál',
+      halfway: 'Félidő egyenletes tempó esetén',
     },
     kmh: 'km/h',
     perMile: '/mérföld',
@@ -141,16 +142,16 @@ export const hu = {
         'A távot kilométerben írd be; tizedesvessző és pont is jó (21,0975 vagy 21.0975).',
         'Az időt óra:perc:másodperc vagy perc:másodperc alakban add meg (1:45:00, 50:00). A tempó perc:másodperc kilométerenként (5:00).',
         'A tempó az idő osztva a távval. 50 perc 10 km-en: 5:00 kilométerenként.',
-        'A tempó és a sebesség ugyanazt mondja ki másként: 5:00/km pontosan 12 km/h, 6:00/km pedig 10 km/h.',
+        'A tempó és a sebesség ugyanazt a mozgást fejezi ki, csak más mértékegységben: a tempó azt mutatja, mennyi idő alatt futsz le egy kilométert, a sebesség pedig azt, hogy egy óra alatt hány kilométert teszel meg. Például 5:00/km pontosan 12 km/h, 6:00/km pedig 10 km/h.',
         'A részidőtáblázat végig egyenletes tempót feltételez. A szakaszok összeadva mindig kiadják a teljes időt.',
       ],
     },
   },
   riegel: {
     column: 'Riegel-képlet',
-    exponent: 'Riegel-kitevő',
+    exponent: 'Riegel-exponens',
     exponentHelp:
-      'Magasabb kitevő óvatosabb becslést ad a hosszabb távokra, alacsonyabb optimistábbat. Alapértelmezés: 1,06.',
+      'Magasabb exponens óvatosabb becslést ad a hosszabb távokra, alacsonyabb optimistábbat. Alapértelmezés: 1,06.',
     unreliable:
       'A Riegel-becslés kevésbé megbízható, ha az ismert vagy a becsült idő 4 percnél rövidebb vagy 4 óránál hosszabb. Ezeket csillaggal jelöltük.',
     methodsNote:
@@ -193,11 +194,11 @@ export const hu = {
     items: [
       {
         title: 'Az oxigénmodell',
-        body: 'Két publikált regressziós egyenletet használunk (J. Daniels és J. Gilbert, Oxygen Power, 1979). Az egyik megadja, mennyi oxigénbe kerül egy adott sebességű futás, a másik azt, hogy a maximum hányad részét lehet tartani adott ideig. A versenyeredményedből így egy belső teljesítményértéket kapunk; ezt nem mutatjuk, ebből számoljuk a zónákat és a várható időket. Ez becslés, nem laborban mért érték.',
+        body: 'Két publikált regressziós egyenletet használunk (J. Daniels és J. Gilbert, Oxygen Power, 1979). Az egyik megadja, mennyi oxigénbe kerül egy adott sebességű futás, a másik azt, hogy a maximum hányad részét lehet tartani adott ideig. A versenyeredményedből így egy becsült aerob teljesítményértéket kapunk; ezt nem mutatjuk, ebből számoljuk a zónákat és a várható időket. Ez becslés, nem laborban mért érték.',
       },
       {
         title: 'Az öt zóna a mi választásunk',
-        body: 'Az egyenletek publikáltak, a zónák pontos helye viszont a mi döntésünk: az ilyen edzésrendszerekben szokásos intenzitástartományokon belül választottunk sávokat. A maratoni tempó a becsült maratoni, a gyorsasági tempó a becsült 1500 m-es versenytempó; mindkettőnél a sáv két vége az oxigénmodell és a Riegel-képlet becslése.',
+        body: 'Az egyenletek publikáltak, a zónák pontos helye viszont a mi döntésünk: az ilyen edzésrendszerekben szokásos intenzitástartományokon belül választottunk sávokat. A maratoni tempó a becsült maratoni, az ismétléses tempó a becsült 1500 m-es versenytempó; mindkettőnél a sáv két vége az oxigénmodell és a Riegel-képlet becslése.',
       },
       {
         title: 'Várható idők',
@@ -244,7 +245,7 @@ export interface ZoneCopy {
 /** DRAFT awaiting coach review. Ordered from slowest to fastest. */
 export const zoneCopy: Record<ZoneId, ZoneCopy> = {
   easy: {
-    name: 'Könnyű',
+    name: 'Könnyű futás',
     purpose:
       'Ez adja a heti kilométereid nagy részét. Az alap-állóképességedet építi, és hozzászoktatja a tested a rendszeres terheléshez. A keményebb edzések között ezekből a futásokból töltődsz vissza.',
     feel: 'Kényelmes, beszélgetős tempó: egész mondatokban tudsz beszélni, nem kapkodsz levegő után. Úgy érzed, sokkal tovább is bírnád. Ha bizonytalan vagy, inkább lassíts.',
@@ -254,7 +255,7 @@ export const zoneCopy: Record<ZoneId, ZoneCopy> = {
       '30–60 perc folyamatos, nyugodt futás. Hogy mennyi, az a mostani heti terhelésedtől függ: ha most kezdesz, a rövidebb végével indíts.',
   },
   marathon: {
-    name: 'Maraton',
+    name: 'Maratoni tempó',
     purpose:
       'A maratoni versenytempó gyakorlása. Megtanulod hosszan és egyenletesen tartani ezt a sebességet, és közben a frissítésben is rutint szerzel.',
     feel: 'Határozott, de visszafogott. Rövid mondatokban még tudsz beszélni, a légzésed ritmusos, de már figyelned kell rá. Az elején gyanúsan könnyűnek tűnhet.',
@@ -264,7 +265,7 @@ export const zoneCopy: Record<ZoneId, ZoneCopy> = {
       'Egy nyugodt hosszú futás közepén 2 × 15 perc maratoni tempóban, köztük 5 perc könnyű futással. A szakaszok hossza a felkészültségedtől függ, kezdd rövidebbel.',
   },
   threshold: {
-    name: 'Küszöb',
+    name: 'Küszöbtempó',
     purpose:
       'Arra tanítja a tested, hogy egy erős, de kontrollált tempót egyre tovább tudj tartani. A 10 km-estől a maratonig minden versenyen sokat számít.',
     feel: 'Kényelmesen kemény: erősen dolgozol, de te irányítasz. Egyszerre csak pár szót tudsz mondani. Versenyen edzett futók nagyjából egy órán át tudják tartani.',
@@ -274,23 +275,23 @@ export const zoneCopy: Record<ZoneId, ZoneCopy> = {
       'Bemelegítés után 3 × 8 perc küszöbtempóban, köztük 2 perc kocogással, majd levezetés. Ha még új neked, kezdd 2 × 6 perccel.',
   },
   interval: {
-    name: 'Intervall',
+    name: 'Intervallumos tempó',
     purpose:
       'Rövidebb, kemény szakaszok, amelyek az állóképességed felső határát edzik. Nagyjából a 3 km-es versenytempód környéke.',
-    feel: 'Kemény. A szakasz végére mélyen és gyorsan veszed a levegőt, beszélni már nem tudsz. Mégis úgy fejezd be, hogy még egy szakaszt le tudnál futni.',
+    feel: 'Kemény: a szakasz végére mélyen és gyorsan veszed a levegőt, beszélni már alig tudsz. A cél mégsem a teljes kifulladás — próbáld megőrizni a futótechnikádat az ismétlések alatt is, és úgy fejezd be, hogy még egy szakaszt le tudnál futni.',
     commonMistake:
       'Túl gyors kezdés vagy túl rövid pihenő. Ha az utolsó ismétlések sokkal lassabbak az elsőknél, a tempó vagy a mennyiség volt sok.',
     exampleWorkout:
-      'Bemelegítés után 5 × 800 m intervalltempóban, köztük 2–3 perc kocogással, majd levezetés. Kezdetnek 3–4 ismétlés is elég; a mennyiség a mostani terhelésedtől függ.',
+      'Bemelegítés után 5 × 800 m intervallumos tempóban, köztük 2–3 perc kocogással, majd levezetés. Kezdetnek 3–4 ismétlés is elég; a mennyiség a mostani terhelésedtől függ.',
   },
   repetition: {
-    name: 'Gyorsasági',
+    name: 'Ismétléses tempó',
     purpose:
       'Rövid, gyors szakaszok a sebességedért és a futótechnikádért. Megtanulsz nagy tempónál is lazán és gazdaságosan futni. Nagyjából az 1500 m-es versenytempód.',
     feel: 'Gyors és dinamikus, de nem görcsös. A szakaszok rövidek, ezért a légzésed még nem szalad el teljesen. Laza váll, gyors láb: a tempó a lazaságból jöjjön, ne az erőlködésből.',
     commonMistake:
       'Kevés pihenő. Itt a minőség a cél, ezért a következő szakaszt csak akkor kezdd, ha újra frissnek érzed magad. Ha a szakaszok egyre lassabbak, hosszabb pihenő kell.',
     exampleWorkout:
-      'Bemelegítés után 6 × 200 m gyorsasági tempóban, köztük 200 m nyugodt kocogással vagy sétával. A szakaszok száma a felkészültségedtől függ, kezdd kevesebbel.',
+      'Bemelegítés után 6 × 200 m ismétléses tempóban, köztük 200 m nyugodt kocogással vagy sétával. A szakaszok száma a felkészültségedtől függ, kezdd kevesebbel.',
   },
 };
