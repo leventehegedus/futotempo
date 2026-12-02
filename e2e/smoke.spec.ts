@@ -64,3 +64,32 @@ test('a broken link falls back to the empty form with a message', async ({ page 
   await expect(page.getByRole('status')).toContainText('hibás');
   await expect(page.getByRole('heading', { name: 'Edzések' })).toHaveCount(0);
 });
+
+test('tabbing never leaves focus hidden behind the sticky header', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: '5 km' }).click();
+  await page.getByRole('textbox', { name: 'Idő' }).fill('20:00');
+  await page.getByRole('button', { name: 'Számold ki' }).click();
+  await page.waitForTimeout(300); // let the scroll-into-view settle
+
+  // getByRole('banner'): the page header only, not a zone card's own <header>.
+  const header = page.getByRole('banner');
+  const headerHeight = await header.evaluate((el) => el.getBoundingClientRect().bottom);
+  for (let i = 0; i < 40; i++) {
+    await page.keyboard.press('Tab');
+    const focused = page.locator(':focus');
+    if ((await focused.count()) === 0) continue;
+    if ((await header.locator(':focus').count()) > 0) continue; // the header's own controls
+    // Poll rather than check once: the correction can take a tick to settle (it re-fires on
+    // scrollend to catch the browser's own, separately-animated focus-into-view scroll).
+    await expect
+      .poll(
+        async () => {
+          const box = await focused.boundingBox();
+          return !box || box.y >= headerHeight || box.y + box.height <= 0;
+        },
+        { message: `element obscured by header at Tab #${i}`, timeout: 1000 },
+      )
+      .toBe(true);
+  }
+});

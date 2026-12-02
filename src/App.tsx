@@ -2,6 +2,7 @@ import { Suspense, lazy } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router';
 import { Footer } from '@/components/layout/Footer';
 import { Header } from '@/components/layout/Header';
+import { useFocusClearsHeader } from '@/hooks/useFocusClearsHeader';
 import { HomePage } from '@/pages/HomePage';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 
@@ -12,6 +13,7 @@ const EnergyPage = lazy(() => import('@/pages/tools/EnergyPage'));
 const CoachPage = lazy(() => import('@/pages/CoachPage'));
 
 export function App() {
+  useFocusClearsHeader();
   return (
     <BrowserRouter>
       <div className="flex min-h-dvh flex-col">

@@ -97,6 +97,22 @@
     /* Keep anchor targets and scrolled-to results clear of the sticky header (h-16). */
     scroll-padding-top: 4.5rem;
   }
+  /*
+   * scroll-padding-top above only governs scrollIntoView() and large jumps. A focusable
+   * element that is already partly within the viewport (e.g. Tab lands on it right as it
+   * scrolls past the top) can still end up rendered behind the sticky header with no further
+   * scroll adjustment. scroll-margin-top on the element itself is honoured by the browser's
+   * own "bring the newly focused element into view" step too, so it covers that case (WCAG
+   * 2.2 SC 2.4.11, Focus Not Obscured).
+   */
+  a,
+  button,
+  input,
+  select,
+  textarea,
+  [tabindex] {
+    scroll-margin-top: 4.5rem;
+  }
 }
 
 @utility h1-display {
