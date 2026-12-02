@@ -1,4 +1,5 @@
 import { useId } from 'react';
+import { TrendingDown, TrendingUp } from 'lucide-react';
 import { photos } from '@/assets/photos';
 import { Section } from '@/components/layout/Section';
 import { Field } from '@/components/tools/Field';
@@ -28,6 +29,7 @@ export default function WindPage() {
 
   const { errors: err, result: r } = evaluateWindForm(v);
   const extraPct = r ? r.extraCostFraction * 100 : 0;
+  const harder = extraPct >= 0;
   const category = directionCategory(v.angleDeg);
 
   return (
@@ -119,8 +121,19 @@ export default function WindPage() {
             <StatTile label={t.equivalentPace} unit="/km">
               {formatPace(r.equivalentPaceSec)}
             </StatTile>
-            <StatTile label={extraPct >= 0 ? t.harder : t.easier} unit="%">
-              {formatDecimal(Math.abs(extraPct), 1)}
+            <StatTile
+              label={<strong className="font-semibold">{harder ? t.harder : t.easier}</strong>}
+              unit="%"
+              className={harder ? 'bg-orange/10 ring-1 ring-inset ring-orange/30' : undefined}
+            >
+              <span className="inline-flex items-center gap-2">
+                {harder ? (
+                  <TrendingUp className="size-6 text-orange" aria-hidden="true" />
+                ) : (
+                  <TrendingDown className="size-6 text-muted" aria-hidden="true" />
+                )}
+                {formatDecimal(Math.abs(extraPct), 1)}
+              </span>
             </StatTile>
           </div>
           <p className="max-w-2xl text-[15px] leading-relaxed">{t.resultExplanation}</p>
