@@ -63,8 +63,18 @@ describe('zones', () => {
       [4, 1500],
     ] as const) {
       const r = (riegel(5000, 1200, d, 1.06) * 1000) / d;
-      expect(zones[i]!.paceFast).toBe(Math.min(base[i]!.paceFast, r));
-      expect(zones[i]!.paceSlow).toBe(Math.max(base[i]!.paceFast, r));
+      const lo = Math.min(base[i]!.paceFast, r);
+      const hi = Math.max(base[i]!.paceFast, r);
+      // Narrower than 5 s/km (true here for marathon, not for repetition): widened
+      // symmetrically, so the midpoint stays the same and the width becomes exactly 5.
+      if (hi - lo < 5) {
+        const mid = (lo + hi) / 2;
+        expect(zones[i]!.paceFast).toBeCloseTo(mid - 2.5, 9);
+        expect(zones[i]!.paceSlow).toBeCloseTo(mid + 2.5, 9);
+      } else {
+        expect(zones[i]!.paceFast).toBe(lo);
+        expect(zones[i]!.paceSlow).toBe(hi);
+      }
     }
     [0, 2, 3].forEach((i) => expect(zones[i]).toEqual(base[i]));
   });

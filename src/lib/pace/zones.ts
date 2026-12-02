@@ -54,6 +54,25 @@ function zone(id: ZoneId, a: number, b: number, lengths: readonly number[]): Zon
   return { id, paceFast, paceSlow, splits: splits(paceFast, paceSlow, lengths) };
 }
 
+/** Narrower bands than this (seconds per km) get widened; see `widenBand`. */
+const MIN_BAND_WIDTH_SEC = 5;
+
+/**
+ * Order two pace estimates and, if they land within `minWidth` of each other, push them apart
+ * symmetrically around their midpoint so the band shown to the user is never that narrow. Used
+ * for marathon and repetition, whose two ends are two independent estimates (score-based and
+ * Riegel) that can coincide almost exactly, e.g. "4:32–4:33" — a 1 s band is not a useful
+ * training range. The midpoint is unchanged, so the zone-ordering tests (which compare
+ * midpoints) are unaffected. Does not apply to easy/threshold/interval: those come from fixed
+ * intensity fractions and are always well over `minWidth` wide across the whole score range.
+ */
+function widenBand(a: number, b: number, minWidth: number): [number, number] {
+  const fast = Math.min(a, b);
+  const slow = Math.max(a, b);
+  const pad = (minWidth - (slow - fast)) / 2;
+  return pad > 0 ? [fast - pad, slow + pad] : [fast, slow];
+}
+
 function fractionPace(fraction: number, s: number): number {
   return paceFromVelocity(velocityAt(fraction * s));
 }
@@ -108,11 +127,15 @@ export function computeZones(
   n: number = RIEGEL.default,
 ): Zone[] {
   const riegelPace = (d: number) => (riegel(race.metres, race.seconds, d, n) * 1000) / d;
-  return scoreZones(s).map((z) =>
-    z.id === 'marathon' || z.id === 'repetition'
-      ? zone(z.id, z.paceFast, riegelPace(ZONE_CONFIG[z.id].raceDistance), ZONE_SPLITS[z.id])
-      : z,
-  );
+  return scoreZones(s).map((z) => {
+    if (z.id !== 'marathon' && z.id !== 'repetition') return z;
+    const [fast, slow] = widenBand(
+      z.paceFast,
+      riegelPace(ZONE_CONFIG[z.id].raceDistance),
+      MIN_BAND_WIDTH_SEC,
+    );
+    return zone(z.id, fast, slow, ZONE_SPLITS[z.id]);
+  });
 }
 
 export interface Prediction {
