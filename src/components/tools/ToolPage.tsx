@@ -1,4 +1,5 @@
 import { useRef, useState, type ReactNode } from 'react';
+import type { PhotoSource } from '@/assets/photos';
 import { NumberedList } from '@/components/layout/NumberedList';
 import { PageHero } from '@/components/layout/PageHero';
 import { SourceList } from '@/components/layout/SourceList';
@@ -21,7 +22,7 @@ interface Props {
   announce?: string;
   sources: readonly { label: string; href: string | null }[];
   /** Decorative hero background photo. */
-  photo?: string;
+  photo?: PhotoSource;
 }
 
 /** Shared layout for the release 2 tool pages: hero with form, results, help, sources, coach. */

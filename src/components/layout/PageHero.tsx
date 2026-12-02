@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import type { PhotoSource } from '@/assets/photos';
 import { cn } from '@/lib/utils';
 import { HeroTitle } from './HeroTitle';
 import { HeroPhoto } from './Photo';
@@ -7,7 +8,7 @@ interface Props {
   titleLine1: string;
   titleLine2: string;
   /** Decorative background photo. */
-  photo?: string;
+  photo?: PhotoSource;
   /** Text under the headline (lead, notes). */
   children?: ReactNode;
   /** Content of the light card on the right, usually the form. */
