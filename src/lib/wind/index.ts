@@ -32,6 +32,19 @@ export function headwindComponent(windKmh: number, angleDeg: number): number {
   return windKmh * Math.cos((angleDeg * Math.PI) / 180);
 }
 
+export type DirectionCategory = 'head' | 'headQuarter' | 'cross' | 'tailQuarter' | 'tail';
+
+/** Nearest 45°-wide label for the angle (display only; the actual effect is computed continuously). */
+export function directionCategory(angleDeg: number): DirectionCategory {
+  const norm = ((angleDeg % 360) + 360) % 360;
+  const fromHead = Math.min(norm, 360 - norm);
+  if (fromHead <= 22.5) return 'head';
+  if (fromHead <= 67.5) return 'headQuarter';
+  if (fromHead <= 112.5) return 'cross';
+  if (fromHead <= 157.5) return 'tailQuarter';
+  return 'tail';
+}
+
 /**
  * Wind profile power law: wind speed measured at a weather station's standard 10 m mast is
  * stronger than what a runner, near ground level, actually feels. `v2 = v1 · (h2/h1)^alpha`;

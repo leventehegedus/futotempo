@@ -1,5 +1,20 @@
 import { describe, expect, it } from 'vitest';
-import { headwindComponent, windAtHeight, windEffect } from '..';
+import { directionCategory, headwindComponent, windAtHeight, windEffect } from '..';
+
+describe('directionCategory', () => {
+  it.each([
+    [0, 'head'],
+    [20, 'head'],
+    [45, 'headQuarter'],
+    [70, 'cross'],
+    [90, 'cross'],
+    [135, 'tailQuarter'],
+    [180, 'tail'],
+    [340, 'head'],
+    [315, 'headQuarter'],
+    [270, 'cross'],
+  ] as const)('%i° is %s', (deg, expected) => expect(directionCategory(deg)).toBe(expected));
+});
 
 describe('headwindComponent', () => {
   it('pure headwind (0°) is the full speed', () =>

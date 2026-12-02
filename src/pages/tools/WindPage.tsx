@@ -17,7 +17,7 @@ import { useFormState } from '@/hooks/useFormState';
 import { formatDecimal } from '@/lib/format';
 import { formatPace } from '@/lib/pace';
 import { evaluateWindForm, type WindFormInput } from '@/lib/wind/form';
-import { TERRAIN_ALPHA, type Terrain } from '@/lib/wind';
+import { directionCategory, TERRAIN_ALPHA, type Terrain } from '@/lib/wind';
 
 const EMPTY: WindFormInput = { pace: '', wind: '', angleDeg: 0, terrain: 'suburban' };
 const TERRAINS = Object.keys(TERRAIN_ALPHA) as Terrain[];
@@ -28,7 +28,7 @@ export default function WindPage() {
 
   const { errors: err, result: r } = evaluateWindForm(v);
   const extraPct = r ? r.extraCostFraction * 100 : 0;
-  const isCross = v.angleDeg % 180 === 90;
+  const category = directionCategory(v.angleDeg);
 
   return (
     <ToolPage
@@ -65,6 +65,7 @@ export default function WindPage() {
             onChange={(angleDeg) => set({ angleDeg })}
             className="self-center py-2"
           />
+          <p className="-mt-3 self-center text-sm text-muted">{t.directionCategories[category]}</p>
           <div className="flex flex-col gap-2">
             <label htmlFor={`${id}-terrain`} className="label-mono">
               {t.terrain}
@@ -91,6 +92,29 @@ export default function WindPage() {
     >
       {r && (
         <Section heading={t.resultsHeading}>
+          <div className="flex flex-col gap-3">
+            <p className="text-sm font-medium">{t.inputsHeading}</p>
+            <dl className="flex flex-wrap gap-x-8 gap-y-2 border-b border-border pb-6 text-sm">
+              <div className="flex flex-col gap-1">
+                <dt className="label-mono text-muted">{t.pace}</dt>
+                <dd>{v.pace} /km</dd>
+              </div>
+              <div className="flex flex-col gap-1">
+                <dt className="label-mono text-muted">{t.wind}</dt>
+                <dd>{v.wind} km/h</dd>
+              </div>
+              <div className="flex flex-col gap-1">
+                <dt className="label-mono text-muted">{t.directionShort}</dt>
+                <dd>
+                  {v.angleDeg}° · {t.directionCategories[category]}
+                </dd>
+              </div>
+              <div className="flex flex-col gap-1">
+                <dt className="label-mono text-muted">{t.terrain}</dt>
+                <dd>{t.terrains[v.terrain]}</dd>
+              </div>
+            </dl>
+          </div>
           <div className="grid gap-3 sm:grid-cols-2">
             <StatTile label={t.equivalentPace} unit="/km">
               {formatPace(r.equivalentPaceSec)}
@@ -100,7 +124,9 @@ export default function WindPage() {
             </StatTile>
           </div>
           <p className="max-w-2xl text-[15px] leading-relaxed">{t.resultExplanation}</p>
-          {isCross && <p className="max-w-2xl text-[15px] leading-relaxed">{t.noChange}</p>}
+          {category === 'cross' && (
+            <p className="max-w-2xl text-[15px] leading-relaxed">{t.noChange}</p>
+          )}
         </Section>
       )}
     </ToolPage>

@@ -260,6 +260,15 @@ export const windCopy = {
   pacePlaceholder: 'pl. 5:00',
   wind: 'Szélsebesség (km/h)',
   direction: 'Szél iránya hozzád képest (a kör tetején te futsz felfelé)',
+  directionShort: 'Szélirány',
+  directionCategories: {
+    head: 'szembeszél',
+    headQuarter: 'enyhe szembeszél',
+    cross: 'oldalszél',
+    tailQuarter: 'enyhe hátszél',
+    tail: 'hátszél',
+  },
+  inputsHeading: 'A megadott adatok',
   terrain: 'Hol mérték a szelet?',
   terrains: {
     open: 'Nyílt terep (mező, vízpart)',
