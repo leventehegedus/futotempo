@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { evaluateWindForm } from '../form';
 
-const base = { angleDeg: 0, terrain: 'none' as const };
+const base = { angleDeg: 0, terrain: 'open' as const };
 
 describe('evaluateWindForm', () => {
   it('is quiet while empty', () => {
@@ -28,8 +28,8 @@ describe('evaluateWindForm', () => {
     expect(r.result).toBeNull();
   });
 
-  it('a terrain correction reduces the headwind effect', () => {
-    const open = evaluateWindForm({ pace: '5:00', wind: '20', angleDeg: 0, terrain: 'none' });
+  it('a rougher terrain reduces the headwind effect', () => {
+    const open = evaluateWindForm({ pace: '5:00', wind: '20', angleDeg: 0, terrain: 'open' });
     const urban = evaluateWindForm({ pace: '5:00', wind: '20', angleDeg: 0, terrain: 'urban' });
     expect(urban.result!.equivalentPaceSec).toBeGreaterThan(open.result!.equivalentPaceSec);
   });

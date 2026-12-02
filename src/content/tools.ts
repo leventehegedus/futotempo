@@ -262,7 +262,6 @@ export const windCopy = {
   direction: 'Szél iránya hozzád képest (a kör tetején te futsz felfelé)',
   terrain: 'Hol mérték a szelet?',
   terrains: {
-    none: 'A megadott érték már a futómagasságra vonatkozik',
     open: 'Nyílt terep (mező, vízpart)',
     rural: 'Vidék, elszórt akadályokkal',
     suburban: 'Elővárosi, fás terület',
@@ -279,6 +278,8 @@ export const windCopy = {
   harder: 'Ennyivel nehezebb, mint szélcsendben',
   easier: 'Ennyivel könnyebb, mint szélcsendben',
   noChange: 'Oldalszélnél a haladási irányú összetevő nulla, gyakorlatilag nincs hatása.',
+  resultExplanation:
+    'Az első szám azt mutatja, mekkora erőfeszítésnek felel meg a megadott tempó ebben a szélben: ha szélcsendben futnál ugyanakkora erőfeszítéssel, nagyjából ezt a tempót tudnád tartani. A második szám ugyanezt fejezi ki százalékban, a szélcsendben megszokott erőfeszítéshez képest. Szembeszélben mindkét szám azt jelzi, hogy többet kell dolgoznod ugyanazért a tempóért; hátszélben épp fordítva, kevesebbet.',
   help: [
     'A számításban csak a szembeszél-összetevő számít: pontosan oldalszélnél ez nulla, köztes irányoknál a szélsebesség egy része.',
     'A légellenállás okozta többletköltség a futó és a szél együttes (relatív) sebességének négyzetével nő (Pugh, 1971). Szélcsendben ez adja a futás össz-energiaköltségének egy kis, állandónak vett hányadát minden tempónál.',

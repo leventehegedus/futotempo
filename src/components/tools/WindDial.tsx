@@ -9,13 +9,14 @@ interface Props {
   className?: string;
 }
 
-const SIZE = 200;
+const SIZE = 230;
 const CENTER = SIZE / 2;
-const RADIUS = 78;
+const RADIUS = 80;
+const TICKS = [0, 45, 90, 135, 180, 225, 270, 315];
 
-function toXY(deg: number) {
+function toXY(deg: number, radius: number) {
   const rad = (deg * Math.PI) / 180;
-  return { x: CENTER + RADIUS * Math.sin(rad), y: CENTER - RADIUS * Math.cos(rad) };
+  return { x: CENTER + radius * Math.sin(rad), y: CENTER - radius * Math.cos(rad) };
 }
 
 function angleFromPointer(clientX: number, clientY: number, rect: DOMRect): number {
@@ -28,7 +29,7 @@ function angleFromPointer(clientX: number, clientY: number, rect: DOMRect): numb
 /**
  * Compass dial: the runner always faces up (fixed arrow); dragging or using the arrow keys
  * sets the angle the wind blows from, 0–359°, same control as a `<input type="range">` for
- * screen readers and keyboards.
+ * screen readers and keyboards. Ticks and degree labels every 45°.
  */
 export function WindDial({ valueDeg, onChange, label, className }: Props) {
   const svgRef = useRef<SVGSVGElement>(null);
@@ -39,7 +40,7 @@ export function WindDial({ valueDeg, onChange, label, className }: Props) {
     if (rect) onChange(angleFromPointer(clientX, clientY, rect));
   };
 
-  const windXY = toXY(valueDeg);
+  const windXY = toXY(valueDeg, RADIUS);
 
   return (
     <div className={cn('flex flex-col items-center gap-2', className)}>
@@ -55,7 +56,7 @@ export function WindDial({ valueDeg, onChange, label, className }: Props) {
         aria-valuemax={359}
         aria-valuenow={valueDeg}
         aria-valuetext={`${valueDeg}°`}
-        className="max-w-[220px] cursor-pointer touch-none select-none outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+        className="max-w-[250px] cursor-pointer touch-none select-none outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
         onPointerDown={(e) => {
           dragging.current = true;
           e.currentTarget.setPointerCapture(e.pointerId);
@@ -85,6 +86,32 @@ export function WindDial({ valueDeg, onChange, label, className }: Props) {
           className="fill-card stroke-border"
           strokeWidth={1}
         />
+        {TICKS.map((deg) => {
+          const inner = toXY(deg, RADIUS - 8);
+          const outer = toXY(deg, RADIUS);
+          const label2 = toXY(deg, RADIUS + 16);
+          return (
+            <g key={deg}>
+              <line
+                x1={inner.x}
+                y1={inner.y}
+                x2={outer.x}
+                y2={outer.y}
+                className="stroke-muted"
+                strokeWidth={1}
+              />
+              <text
+                x={label2.x}
+                y={label2.y}
+                textAnchor="middle"
+                dominantBaseline="middle"
+                className="fill-muted text-[10px]"
+              >
+                {deg}°
+              </text>
+            </g>
+          );
+        })}
         {/* Fixed runner direction, straight up. */}
         <line
           x1={CENTER}

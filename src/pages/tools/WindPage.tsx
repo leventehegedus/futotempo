@@ -99,6 +99,7 @@ export default function WindPage() {
               {formatDecimal(Math.abs(extraPct), 1)}
             </StatTile>
           </div>
+          <p className="max-w-2xl text-[15px] leading-relaxed">{t.resultExplanation}</p>
           {isCross && <p className="max-w-2xl text-[15px] leading-relaxed">{t.noChange}</p>}
         </Section>
       )}

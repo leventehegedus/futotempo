@@ -42,7 +42,6 @@ export function windAtHeight(windKmh: number, alpha: number, fromM = 10, toM = 1
 }
 
 export const TERRAIN_ALPHA = {
-  none: 0,
   open: 0.14,
   rural: 0.16,
   suburban: 0.28,
