@@ -16,7 +16,8 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 export function useParallax<T extends HTMLElement>(yPercent = 15) {
   const ref = useRef<T>(null);
   const half = yPercent / 2;
-  const scale = 1 + (half * 1.3) / 100;
+  // Overscan per side must cover the full `half` travel, plus a safety margin.
+  const scale = 1 + (yPercent * 1.3) / 100;
 
   useGSAP(() => {
     if (!ref.current || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
