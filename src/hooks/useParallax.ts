@@ -19,24 +19,27 @@ export function useParallax<T extends HTMLElement>(yPercent = 15) {
   // Overscan per side must cover the full `half` travel, plus a safety margin.
   const scale = 1 + (yPercent * 1.3) / 100;
 
-  useGSAP(() => {
-    if (!ref.current || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    gsap.fromTo(
-      ref.current,
-      { yPercent: -half, scale },
-      {
-        yPercent: half,
-        scale,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: ref.current.parentElement ?? ref.current,
-          start: 'top bottom',
-          end: 'bottom top',
-          scrub: true,
+  useGSAP(
+    () => {
+      if (!ref.current || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      gsap.fromTo(
+        ref.current,
+        { yPercent: -half, scale },
+        {
+          yPercent: half,
+          scale,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: ref.current.parentElement ?? ref.current,
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: true,
+          },
         },
-      },
-    );
-  }, { scope: ref });
+      );
+    },
+    { scope: ref },
+  );
 
   return ref;
 }
