@@ -5,7 +5,7 @@ import { cn } from '@/lib/utils';
 
 // shadcn/ui Button, restyled: square, mono uppercase; primary is an orange block with an arrow cell.
 const buttonVariants = cva(
-  'inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-none font-mono text-xs tracking-[0.02em] whitespace-nowrap uppercase transition-colors outline-none select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*="size-"])]:size-4',
+  'inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-none font-mono text-xs tracking-[0.02em] whitespace-nowrap uppercase transition-[color,background-color,transform] duration-150 outline-none select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink disabled:pointer-events-none disabled:opacity-50 active:scale-[0.97] [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*="size-"])]:size-4',
   {
     variants: {
       variant: {
