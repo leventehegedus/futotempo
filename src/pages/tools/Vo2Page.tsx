@@ -6,25 +6,15 @@ import { FormActions } from '@/components/ui/form-actions';
 import { common, vo2Copy as t } from '@/content/tools';
 import { useFormState } from '@/hooks/useFormState';
 import { formatDecimal } from '@/lib/format';
-import { invalidInput, parseNumber } from '@/lib/parse';
-import { VO2_LIMITS, cooperVo2, uthVo2 } from '@/lib/vo2max';
+import { evaluateCooperForm, evaluateUthForm } from '@/lib/vo2max/form';
 
 const EMPTY = { cooper: '', max: '', rest: '' };
 
 export default function Vo2Page() {
   const [v, set] = useFormState(EMPTY);
 
-  const metres = parseNumber(v.cooper);
-  const cooperErr = invalidInput(v.cooper, metres, VO2_LIMITS.cooperMetres);
-  const cooper = v.cooper !== '' && !cooperErr && metres !== null ? cooperVo2(metres) : null;
-
-  const max = parseNumber(v.max);
-  const rest = parseNumber(v.rest);
-  const maxErr = invalidInput(v.max, max, VO2_LIMITS.hrMax);
-  const restErr = invalidInput(v.rest, rest, VO2_LIMITS.hrRest);
-  const orderErr = !maxErr && !restErr && max !== null && rest !== null && rest >= max;
-  const uth =
-    max !== null && rest !== null && !maxErr && !restErr && !orderErr ? uthVo2(max, rest) : null;
+  const { error: cooperErr, result: cooper } = evaluateCooperForm(v.cooper);
+  const { errors: uthErr, result: uth } = evaluateUthForm(v);
 
   return (
     <ToolPage
@@ -65,14 +55,14 @@ export default function Vo2Page() {
             inputMode="numeric"
             value={v.max}
             onChange={(x) => set({ max: x })}
-            error={maxErr ? t.uth.errors.max : null}
+            error={uthErr.max ? t.uth.errors.max : null}
           />
           <Field
             label={t.uth.rest}
             inputMode="numeric"
             value={v.rest}
             onChange={(x) => set({ rest: x })}
-            error={restErr ? t.uth.errors.rest : orderErr ? t.uth.errors.order : null}
+            error={uthErr.rest ? t.uth.errors.rest : uthErr.order ? t.uth.errors.order : null}
           />
         </MethodCard>
       </div>

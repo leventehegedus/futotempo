@@ -2,6 +2,7 @@ import { useId } from 'react';
 import { NumberedList } from '@/components/layout/NumberedList';
 import { Section } from '@/components/layout/Section';
 import { CheckboxField } from '@/components/ui/checkbox-field';
+import { Segmented } from '@/components/ui/segmented';
 import { StatTile } from '@/components/ui/stat-tile';
 import { hu } from '@/content/hu';
 import { formatDecimal } from '@/lib/format';
@@ -13,10 +14,12 @@ import {
   splitTable,
   type PaceResult,
 } from '@/lib/pace';
-import { cn } from '@/lib/utils';
 import type { SplitKm } from '@/state/url';
 
-const SPLIT_LENGTHS: readonly SplitKm[] = [1, 2, 5];
+const SPLIT_OPTIONS = ([1, 2, 5] as const satisfies readonly SplitKm[]).map((k) => ({
+  value: k,
+  label: `${k} km`,
+}));
 
 interface Props {
   result: PaceResult;
@@ -64,32 +67,13 @@ export function PaceToolResults(p: Props) {
             {hu.paceTool.splitsHeading}
           </h2>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-            <fieldset className="flex items-center gap-3">
-              <legend className="sr-only">{hu.paceTool.splitLength}</legend>
-              <span aria-hidden="true" className="text-sm font-medium">
-                {hu.paceTool.splitLength}
-              </span>
-              <div className="flex gap-1 rounded-none border border-input p-1">
-                {SPLIT_LENGTHS.map((k) => (
-                  <label
-                    key={k}
-                    className={cn(
-                      'cursor-pointer rounded-none px-4 py-1.5 text-sm font-medium has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink',
-                      p.splitKm === k ? 'bg-ink text-white' : 'hover:bg-card',
-                    )}
-                  >
-                    <input
-                      type="radio"
-                      name={`${id}-split`}
-                      checked={p.splitKm === k}
-                      onChange={() => p.onSplitKm(k)}
-                      className="sr-only"
-                    />
-                    {k} km
-                  </label>
-                ))}
-              </div>
-            </fieldset>
+            <Segmented
+              variant="inline"
+              legend={hu.paceTool.splitLength}
+              options={SPLIT_OPTIONS}
+              value={p.splitKm}
+              onChange={p.onSplitKm}
+            />
             <CheckboxField
               label={hu.paceTool.showPartial}
               checked={p.showPartial}
