@@ -8,11 +8,11 @@ describe('cardModel', () => {
   it('has the input, all five zones, predictions and the word "becslés", no score', () => {
     expect(m.basedOn).toBe('5 km · 20:00 versenyeredmény alapján');
     expect(m.zones.map((z) => z.name)).toEqual([
-      'Könnyű',
-      'Maraton',
-      'Küszöb',
-      'Intervall',
-      'Gyorsasági',
+      'Könnyű futás',
+      'Maratoni tempó',
+      'Küszöbtempó',
+      'Intervallumos tempó',
+      'Ismétléses tempó',
     ]);
     expect(m.zones[0]!.pace).toBe('5:08–5:39');
     expect(m.predictions.map((p) => p.label)).toEqual(['5 km', '10 km', 'Félmaraton', 'Maraton']);

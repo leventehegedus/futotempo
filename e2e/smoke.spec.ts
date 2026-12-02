@@ -12,11 +12,11 @@ test('calculator: a race gives the pace, the zones, a shared link and the card',
   await expect(page.getByText('Edzettségi pontszám')).toHaveCount(0);
   await expect(page.getByText('49,8', { exact: true })).toHaveCount(0);
   for (const [zone, pace] of [
-    ['Könnyű', '5:08 - 5:39'],
-    ['Maraton', '4:32 - 4:33'],
-    ['Küszöb', '4:16 - 4:28'],
-    ['Intervall', '3:51 - 4:01'],
-    ['Gyorsasági', '3:37 - 3:43'],
+    ['Könnyű futás', '5:08 - 5:39'],
+    ['Maratoni tempó', '4:32 - 4:33'],
+    ['Küszöbtempó', '4:16 - 4:28'],
+    ['Intervallumos tempó', '3:51 - 4:01'],
+    ['Ismétléses tempó', '3:37 - 3:43'],
   ] as const) {
     const card = page.getByRole('article', { name: new RegExp(zone) });
     await expect(card).toBeVisible();

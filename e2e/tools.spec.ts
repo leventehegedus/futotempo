@@ -80,7 +80,7 @@ test('weather: wind alone gives a warning without temperature', async ({ page })
 
 test('calories: Keytel man 150 bpm, 70 kg, 35 y, 60 min', async ({ page }) => {
   await page.goto('/kaloria');
-  await page.locator('label', { hasText: 'Pulzus alapján' }).click();
+  await page.locator('label', { hasText: 'Átlagpulzus alapján' }).click();
   await page.getByRole('textbox', { name: 'Testsúly (kg)' }).fill('70');
   await page.getByRole('textbox', { name: 'Életkor (év)' }).fill('35');
   await page.getByRole('textbox', { name: 'Átlagpulzus' }).fill('150');

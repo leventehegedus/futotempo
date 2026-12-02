@@ -13,7 +13,7 @@ export const toolsMenu = {
     { to: '/', label: 'Edzéstempók' },
     { to: '/pulzus', label: 'Pulzuszónák' },
     { to: '/idojaras', label: 'Tempó melegben' },
-    { to: '/vo2max', label: 'VO2max-becslések' },
+    { to: '/vo2max', label: 'VO₂max-becslések' },
     { to: '/kaloria', label: 'Kalóriabecslés' },
   ],
 } as const;
@@ -40,7 +40,7 @@ export const heartCopy = {
   measuredMax: 'Mért maximális pulzus',
   measuredMaxHint: 'Ha van terhelésből mért értéked, írd be; ilyenkor nem becsülünk.',
   method: 'Módszer',
-  methods: { percentMax: 'A maximum %-a', karvonen: 'Karvonen (tartalék)' },
+  methods: { percentMax: 'A maximális pulzus százaléka', karvonen: 'Karvonen (tartalék)' },
   errors: {
     age: 'Felnőtteknek szól: 18 és 100 év közötti életkort adj meg.',
     rest: 'Adj meg 30 és 110 közötti nyugalmi pulzust.',
@@ -122,7 +122,7 @@ export const weatherCopy = {
   },
   resultsHeading: 'Becslés a mai körülményekre',
   slowdown: 'Várható lassulás',
-  adjustedPace: 'Igazított tempó',
+  adjustedPace: 'Hőséghez igazított tempó',
   finish: 'Várható idő a távon',
   halfNote: 'Ismétléses edzésnél a százalék felével számolunk.',
   tooHot:
@@ -158,10 +158,10 @@ export const weatherCopy = {
 };
 
 export const vo2Copy = {
-  title: 'VO2max-becslések – Tempózóna',
+  title: 'VO₂max-becslések – Tempózóna',
   titleLine1: 'Két becslés',
-  titleLine2: 'a VO2max-ra.',
-  lead: 'A VO2max azt mutatja, hogy kemény terhelés közben a szervezeted percenként legfeljebb mennyi oxigént tud felhasználni, testsúlykilogrammonként. Az állóképesség egyik fő jellemzője: magasabb értékkel általában gyorsabb tempót tudsz tovább fenntartani. Ha időnként megbecsülöd, láthatod, hogyan fejlődik az edzettséged. Itt két egyszerű módon becsülheted meg, laborvizsgálat nélkül.',
+  titleLine2: 'a VO₂max-ra.',
+  lead: 'A VO₂max azt mutatja, hogy kemény terhelés közben a szervezeted percenként legfeljebb mennyi oxigént tud felhasználni, testsúlykilogrammonként. Az állóképesség egyik fő jellemzője: magasabb értékkel általában gyorsabb tempót tudsz tovább fenntartani. Ha időnként megbecsülöd, láthatod, hogyan fejlődik az edzettséged. Itt két egyszerű módon becsülheted meg, laborvizsgálat nélkül.',
   unit: 'ml/kg/perc',
   cooper: {
     heading: '12 perces (Cooper-) teszt',
@@ -173,7 +173,7 @@ export const vo2Copy = {
       'A tesztet sík, pontosan kimért pályán érdemes futni. Az eredmény sokat függ a tempóbeosztástól és a napi formától.',
   },
   uth: {
-    heading: 'Pulzusarány',
+    heading: 'Pulzusalapú VO₂max-becslés',
     intro: 'A mért maximális és a nyugalmi pulzus arányából számol.',
     max: 'Mért maximális pulzus',
     rest: 'Nyugalmi pulzus',
@@ -188,7 +188,7 @@ export const vo2Copy = {
       'Maximális pulzust csak akkor mérj, ha egészséges és edzett vagy. Ha bizonytalan vagy, előbb kérdezd meg az orvosodat.',
   },
   help: [
-    'Mindkét módszer becslés. A valódi VO2max-ot laborban, gázcsere-méréssel lehet megmérni.',
+    'Mindkét módszer becslés. A valódi VO₂max-ot laborban, gázcsere-méréssel lehet megmérni.',
     'Nem adunk életkor vagy nem szerinti minősítést (például „jó” vagy „kiváló”).',
   ],
   sources: [
@@ -207,7 +207,7 @@ export const energyCopy = {
   titleLine2: 'használtál el?',
   lead: 'Becslés a futás energiafelhasználására a táv vagy az átlagpulzus alapján.',
   mode: 'Mi alapján számoljunk?',
-  modes: { distance: 'Táv alapján', heartRate: 'Pulzus alapján' },
+  modes: { distance: 'Táv alapján', heartRate: 'Átlagpulzus alapján' },
   weight: 'Testsúly (kg)',
   distance: 'Táv (km)',
   duration: 'Időtartam',
