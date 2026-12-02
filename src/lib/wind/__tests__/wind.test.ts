@@ -1,13 +1,20 @@
 import { describe, expect, it } from 'vitest';
-import { headwindComponent, windEffect } from '..';
+import { headwindComponent, windAtHeight, windEffect } from '..';
 
 describe('headwindComponent', () => {
-  it('pure headwind is the full speed', () =>
-    expect(headwindComponent(20, 'head')).toBeCloseTo(20));
-  it('pure tailwind is the negative full speed', () =>
-    expect(headwindComponent(20, 'tail')).toBeCloseTo(-20));
-  it('crosswind has no along-track component', () =>
-    expect(headwindComponent(20, 'cross')).toBeCloseTo(0));
+  it('pure headwind (0°) is the full speed', () =>
+    expect(headwindComponent(20, 0)).toBeCloseTo(20));
+  it('pure tailwind (180°) is the negative full speed', () =>
+    expect(headwindComponent(20, 180)).toBeCloseTo(-20));
+  it('crosswind (90°) has no along-track component', () =>
+    expect(headwindComponent(20, 90)).toBeCloseTo(0));
+});
+
+describe('windAtHeight', () => {
+  it('no correction (alpha 0) leaves the speed unchanged', () =>
+    expect(windAtHeight(20, 0)).toBeCloseTo(20));
+  it('a positive alpha reduces speed from 10 m down to 1.5 m', () =>
+    expect(windAtHeight(20, 0.3)).toBeLessThan(20));
 });
 
 describe('windEffect', () => {

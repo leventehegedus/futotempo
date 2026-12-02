@@ -1,28 +1,36 @@
 import { describe, expect, it } from 'vitest';
 import { evaluateWindForm } from '../form';
 
+const base = { angleDeg: 0, terrain: 'none' as const };
+
 describe('evaluateWindForm', () => {
   it('is quiet while empty', () => {
-    const r = evaluateWindForm({ pace: '', wind: '', direction: 'head' });
+    const r = evaluateWindForm({ pace: '', wind: '', ...base });
     expect(r.errors).toEqual({ pace: false, wind: false });
     expect(r.result).toBeNull();
   });
 
   it('computes an effect for valid input', () => {
-    const r = evaluateWindForm({ pace: '5:00', wind: '20', direction: 'head' });
+    const r = evaluateWindForm({ pace: '5:00', wind: '20', ...base });
     expect(r.result).not.toBeNull();
     expect(r.result?.equivalentPaceSec).toBeLessThan(300);
   });
 
   it('flags an out-of-range pace', () => {
-    const r = evaluateWindForm({ pace: '0:30', wind: '10', direction: 'head' });
+    const r = evaluateWindForm({ pace: '0:30', wind: '10', ...base });
     expect(r.errors.pace).toBe(true);
     expect(r.result).toBeNull();
   });
 
   it('flags an out-of-range wind speed', () => {
-    const r = evaluateWindForm({ pace: '5:00', wind: '200', direction: 'head' });
+    const r = evaluateWindForm({ pace: '5:00', wind: '200', ...base });
     expect(r.errors.wind).toBe(true);
     expect(r.result).toBeNull();
+  });
+
+  it('a terrain correction reduces the headwind effect', () => {
+    const open = evaluateWindForm({ pace: '5:00', wind: '20', angleDeg: 0, terrain: 'none' });
+    const urban = evaluateWindForm({ pace: '5:00', wind: '20', angleDeg: 0, terrain: 'urban' });
+    expect(urban.result!.equivalentPaceSec).toBeGreaterThan(open.result!.equivalentPaceSec);
   });
 });

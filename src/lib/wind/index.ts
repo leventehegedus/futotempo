@@ -1,5 +1,5 @@
 /**
- * Wind effect on running pace (docs/METHOD.md, section 13).
+ * Wind effect on running pace (docs/METHOD.md, section 12).
  *
  * Pugh, L. G. C. E., "The influence of wind resistance in running and walking and the
  * mechanical efficiency of work against horizontal or vertical forces", J Physiol 213, 1971,
@@ -23,21 +23,33 @@ import { oxygenCost, velocityAt } from '../pace/formulas';
 
 export const CALM_AIR_SHARE = 0.08;
 
-export type WindDirection = 'head' | 'headQuarter' | 'cross' | 'tailQuarter' | 'tail';
-
-/** Angle between the wind and the runner's own direction, 0° = pure headwind, 180° = pure tailwind. */
-const ANGLE_DEG: Record<WindDirection, number> = {
-  head: 0,
-  headQuarter: 45,
-  cross: 90,
-  tailQuarter: 135,
-  tail: 180,
-};
-
-/** Headwind component along the runner's direction, km/h (negative = net tailwind helps). */
-export function headwindComponent(windKmh: number, direction: WindDirection): number {
-  return windKmh * Math.cos((ANGLE_DEG[direction] * Math.PI) / 180);
+/**
+ * Headwind component along the runner's direction, km/h (negative = net tailwind helps).
+ * `angleDeg`: angle between the wind and the runner's own direction, 0° = straight at the
+ * runner (headwind), 180° = straight behind (tailwind), 90°/270° = pure crosswind.
+ */
+export function headwindComponent(windKmh: number, angleDeg: number): number {
+  return windKmh * Math.cos((angleDeg * Math.PI) / 180);
 }
+
+/**
+ * Wind profile power law: wind speed measured at a weather station's standard 10 m mast is
+ * stronger than what a runner, near ground level, actually feels. `v2 = v1 · (h2/h1)^alpha`;
+ * see docs/METHOD.md for the terrain exponents and their source.
+ */
+export function windAtHeight(windKmh: number, alpha: number, fromM = 10, toM = 1.5): number {
+  return windKmh * (toM / fromM) ** alpha;
+}
+
+export const TERRAIN_ALPHA = {
+  none: 0,
+  open: 0.14,
+  rural: 0.16,
+  suburban: 0.28,
+  urban: 0.4,
+} as const;
+
+export type Terrain = keyof typeof TERRAIN_ALPHA;
 
 export interface WindEffect {
   headwindKmh: number;

@@ -4,16 +4,20 @@ import { inRange, invalidInput, parseNumber } from '../parse';
 import { parseClock } from '../pace';
 import {
   headwindComponent,
+  windAtHeight,
   windEffect,
+  TERRAIN_ALPHA,
   WIND_LIMITS,
-  type WindDirection,
+  type Terrain,
   type WindEffect,
 } from './index';
 
 export interface WindFormInput {
   pace: string;
   wind: string;
-  direction: WindDirection;
+  /** Degrees between the wind and the runner's direction, 0 = headwind, 180 = tailwind. */
+  angleDeg: number;
+  terrain: Terrain;
 }
 
 export interface WindFormResult {
@@ -30,9 +34,8 @@ export function evaluateWindForm(v: WindFormInput): WindFormResult {
     wind: invalidInput(v.wind, wind, WIND_LIMITS.windKmh),
   };
   const valid = !errors.pace && !errors.wind && pace !== null && wind !== null;
+  if (!valid || pace === null || wind === null) return { errors, result: null };
 
-  return {
-    errors,
-    result: valid ? windEffect(pace, headwindComponent(wind, v.direction)) : null,
-  };
+  const runnerWind = windAtHeight(wind, TERRAIN_ALPHA[v.terrain]);
+  return { errors, result: windEffect(pace, headwindComponent(runnerWind, v.angleDeg)) };
 }

@@ -259,14 +259,17 @@ export const windCopy = {
   pace: 'Tempó (perc/km)',
   pacePlaceholder: 'pl. 5:00',
   wind: 'Szélsebesség (km/h)',
-  direction: 'Szél iránya hozzád képest',
-  directions: {
-    head: 'Szembeszél',
-    headQuarter: 'Ferde szembeszél',
-    cross: 'Oldalszél',
-    tailQuarter: 'Ferde hátszél',
-    tail: 'Hátszél',
+  direction: 'Szél iránya hozzád képest (a kör tetején te futsz felfelé)',
+  terrain: 'Hol mérték a szelet?',
+  terrains: {
+    none: 'A megadott érték már a futómagasságra vonatkozik',
+    open: 'Nyílt terep (mező, vízpart)',
+    rural: 'Vidék, elszórt akadályokkal',
+    suburban: 'Elővárosi, fás terület',
+    urban: 'Városi beépítés',
   },
+  terrainHint:
+    'A szélmérés 10 m magasan történik, te lejjebb futsz: ott a szél gyengébb. Ez a terep alapján korrigálja a megadott szélsebességet.',
   errors: {
     pace: 'Így add meg: 5:00 (perc:másodperc kilométerenként), 2:00 és 15:00 között.',
     wind: 'Adj meg 0 és 150 km/h közötti szélsebességet.',
@@ -277,7 +280,7 @@ export const windCopy = {
   easier: 'Ennyivel könnyebb, mint szélcsendben',
   noChange: 'Oldalszélnél a haladási irányú összetevő nulla, gyakorlatilag nincs hatása.',
   help: [
-    'A számításban csak a szembeszél-összetevő számít: oldalszélnél ez nulla, félig szembe vagy hátba fújó szélnél a szélsebesség egy része.',
+    'A számításban csak a szembeszél-összetevő számít: pontosan oldalszélnél ez nulla, köztes irányoknál a szélsebesség egy része.',
     'A légellenállás okozta többletköltség a futó és a szél együttes (relatív) sebességének négyzetével nő (Pugh, 1971). Szélcsendben ez adja a futás össz-energiaköltségének egy kis, állandónak vett hányadát minden tempónál.',
     'A "megfelelő tempó" ugyanazt az oxigénigény-modellt használja, mint az edzéstempóid (Daniels–Gilbert).',
     'Nagyon lassú tempónál és erős szélnél a becslés eltúlozhatja a hatást: ilyenkor inkább tájékozódásra használd, mint pontos számra.',
@@ -292,6 +295,10 @@ export const windCopy = {
       label:
         'Pugh, L. G. C. E.: Oxygen intake in track and treadmill running with observations on the effect of air resistance, J Appl Physiol 1970',
       href: 'https://pubmed.ncbi.nlm.nih.gov/5532903/',
+    },
+    {
+      label: 'Wind profile power law (terepi szélsebesség-korrekció a mérési magasságból)',
+      href: 'https://en.wikipedia.org/wiki/Wind_profile_power_law',
     },
   ] as { label: string; href: string | null }[],
 };
