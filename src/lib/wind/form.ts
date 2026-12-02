@@ -3,7 +3,6 @@
 import { inRange, invalidInput, parseNumber } from '../parse';
 import { parseClock } from '../pace';
 import {
-  headwindComponent,
   windAtHeight,
   windEffect,
   TERRAIN_ALPHA,
@@ -37,5 +36,5 @@ export function evaluateWindForm(v: WindFormInput): WindFormResult {
   if (!valid || pace === null || wind === null) return { errors, result: null };
 
   const runnerWind = windAtHeight(wind, TERRAIN_ALPHA[v.terrain]);
-  return { errors, result: windEffect(pace, headwindComponent(runnerWind, v.angleDeg)) };
+  return { errors, result: windEffect(pace, runnerWind, v.angleDeg) };
 }

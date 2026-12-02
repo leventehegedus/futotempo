@@ -286,11 +286,12 @@ export const windCopy = {
   equivalentPace: 'Ennek megfelelő tempó szélcsendben',
   harder: 'Ennyivel nehezebb, mint szélcsendben',
   easier: 'Ennyivel könnyebb, mint szélcsendben',
-  noChange: 'Oldalszélnél a haladási irányú összetevő nulla, gyakorlatilag nincs hatása.',
+  noChange:
+    'Pontosan oldalszélnél is marad hatás: a szél ekkor is megnöveli a levegővel szembeni relatív sebességedet, nem csak a szembeszél- és hátszél-irányokban.',
   resultExplanation:
     'Az első szám azt mutatja, mekkora erőfeszítésnek felel meg a megadott tempó ebben a szélben: ha szélcsendben futnál ugyanakkora erőfeszítéssel, nagyjából ezt a tempót tudnád tartani. A második szám ugyanezt fejezi ki százalékban, a szélcsendben megszokott erőfeszítéshez képest. Szembeszélben mindkét szám azt jelzi, hogy többet kell dolgoznod ugyanazért a tempóért; hátszélben épp fordítva, kevesebbet.',
   help: [
-    'A számításban csak a szembeszél-összetevő számít: pontosan oldalszélnél ez nulla, köztes irányoknál a szélsebesség egy része.',
+    'A szél hatását vektorként számoljuk: a szembeszél-összetevő és az oldalszél-összetevő együtt adja ki azt a sebességet, amivel a levegőhöz képest valójában haladsz; ebből csak a haladási irányba eső rész számít erőfeszítésnek. Ezért pontosan oldalszélnél is marad egy kis hatás.',
     'A légellenállás okozta többletköltség a futó és a szél együttes (relatív) sebességének négyzetével nő (Pugh, 1971). Szélcsendben ez adja a futás össz-energiaköltségének egy kis, állandónak vett hányadát minden tempónál.',
     'A "megfelelő tempó" ugyanazt az oxigénigény-modellt használja, mint az edzéstempóid (Daniels–Gilbert).',
     'Nagyon lassú tempónál és erős szélnél a becslés eltúlozhatja a hatást: ilyenkor inkább tájékozódásra használd, mint pontos számra.',
