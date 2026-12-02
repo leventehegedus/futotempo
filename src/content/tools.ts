@@ -258,6 +258,8 @@ export const windCopy = {
   lead: 'Szembeszélben ugyanahhoz a tempóhoz több erőfeszítés kell, hátszélben kevesebb. Add meg a tempódat, a szél erősségét és irányát, megmutatjuk, mekkora erőfeszítésnek felel meg mindez szélcsendben.',
   pace: 'Tempó (perc/km)',
   pacePlaceholder: 'pl. 5:00',
+  weight: 'Testsúly (kg)',
+  weightHint: 'Ha üresen hagyod, 70 kg-mal számolunk.',
   wind: 'Szélsebesség (km/h)',
   direction: 'Szél iránya hozzád képest (a kör tetején te futsz felfelé)',
   directionShort: 'Szélirány',
@@ -271,16 +273,16 @@ export const windCopy = {
   inputsHeading: 'A megadott adatok',
   terrain: 'Hol mérték a szelet?',
   terrains: {
-    open: 'Nyílt terep (mező, vízpart)',
-    rural: 'Vidék, elszórt akadályokkal',
-    suburban: 'Elővárosi, fás terület',
-    urban: 'Városi beépítés',
+    rural: 'Vidék, nyílt terep',
+    suburbs: 'Elővárosi, fás terület',
+    city: 'Városi beépítés',
   },
   terrainHint:
     'A szélmérés 10 m magasan történik, te lejjebb futsz: ott a szél gyengébb. Ez a terep alapján korrigálja a megadott szélsebességet.',
   errors: {
     pace: 'Így add meg: 5:00 (perc:másodperc kilométerenként), 2:00 és 15:00 között.',
     wind: 'Adj meg 0 és 150 km/h közötti szélsebességet.',
+    weight: 'Adj meg 30 és 200 kg közötti testsúlyt.',
   },
   resultsHeading: 'A szél hatása erre a tempóra',
   equivalentPace: 'Ennek megfelelő tempó szélcsendben',
@@ -292,20 +294,19 @@ export const windCopy = {
     'Az első szám azt mutatja, mekkora erőfeszítésnek felel meg a megadott tempó ebben a szélben: ha szélcsendben futnál ugyanakkora erőfeszítéssel, nagyjából ezt a tempót tudnád tartani. A második szám ugyanezt fejezi ki százalékban, a szélcsendben megszokott erőfeszítéshez képest. Szembeszélben mindkét szám azt jelzi, hogy többet kell dolgoznod ugyanazért a tempóért; hátszélben épp fordítva, kevesebbet.',
   help: [
     'A szél hatását vektorként számoljuk: a szembeszél-összetevő és az oldalszél-összetevő együtt adja ki azt a sebességet, amivel a levegőhöz képest valójában haladsz; ebből csak a haladási irányba eső rész számít erőfeszítésnek. Ezért pontosan oldalszélnél is marad egy kis hatás.',
-    'A légellenállás okozta többletköltség a futó és a szél együttes (relatív) sebességének négyzetével nő (Pugh, 1971). Szélcsendben ez adja a futás össz-energiaköltségének egy kis, állandónak vett hányadát minden tempónál.',
-    'A "megfelelő tempó" ugyanazt az oxigénigény-modellt használja, mint az edzéstempóid (Daniels–Gilbert).',
-    'Nagyon lassú tempónál és erős szélnél a becslés eltúlozhatja a hatást: ilyenkor inkább tájékozódásra használd, mint pontos számra.',
+    'A légellenállásból adódó erőt a testsúlyodból becsült homlokfelületből számoljuk, majd ebből a többletköltséget (Da Silva et al., 2022). Ezért kér a számológép testsúlyt is.',
+    'A "megfelelő tempó" ugyanabból az elvből indul ki, mint a számológép futásgazdaságossági modellje: megkeressük, szélcsendben milyen tempó igényelne ugyanannyi energiát.',
   ],
   sources: [
     {
       label:
-        'Pugh, L. G. C. E.: The influence of wind resistance in running and walking and the mechanical efficiency of work against horizontal or vertical forces, J Physiol 1971',
-      href: 'https://pubmed.ncbi.nlm.nih.gov/5574828/',
+        'Livingston, Lee: Body surface area prediction in normal-weight and overweight/obese adults, Metabolism 2001 (testfelület a testsúlyból)',
+      href: 'https://pubmed.ncbi.nlm.nih.gov/11500314/',
     },
     {
       label:
-        'Pugh, L. G. C. E.: Oxygen intake in track and treadmill running with observations on the effect of air resistance, J Appl Physiol 1970',
-      href: 'https://pubmed.ncbi.nlm.nih.gov/5532903/',
+        'Da Silva et al.: Metabolic cost of overcoming a horizontal opposing force, 2022 (erő–energiaköltség összefüggés)',
+      href: null,
     },
     {
       label: 'Wind profile power law (terepi szélsebesség-korrekció a mérési magasságból)',

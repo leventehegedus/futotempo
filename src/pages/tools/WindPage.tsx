@@ -18,9 +18,9 @@ import { useFormState } from '@/hooks/useFormState';
 import { formatDecimal } from '@/lib/format';
 import { formatPace } from '@/lib/pace';
 import { evaluateWindForm, type WindFormInput } from '@/lib/wind/form';
-import { directionCategory, TERRAIN_ALPHA, type Terrain } from '@/lib/wind';
+import { DEFAULT_WEIGHT_KG, directionCategory, TERRAIN_ALPHA, type Terrain } from '@/lib/wind';
 
-const EMPTY: WindFormInput = { pace: '', wind: '', angleDeg: 0, terrain: 'suburban' };
+const EMPTY: WindFormInput = { pace: '', weight: '', wind: '', angleDeg: 0, terrain: 'suburbs' };
 const TERRAINS = Object.keys(TERRAIN_ALPHA) as Terrain[];
 
 export default function WindPage() {
@@ -53,6 +53,16 @@ export default function WindPage() {
             onChange={(pace) => set({ pace })}
             error={err.pace ? t.errors.pace : null}
             className="font-sans"
+          />
+          <Field
+            label={t.weight}
+            inputMode="decimal"
+            optional
+            placeholder={String(DEFAULT_WEIGHT_KG)}
+            value={v.weight}
+            onChange={(weight) => set({ weight })}
+            error={err.weight ? t.errors.weight : null}
+            hint={t.weightHint}
           />
           <Field
             label={t.wind}
@@ -100,6 +110,10 @@ export default function WindPage() {
               <div className="flex flex-col gap-1">
                 <dt className="label-mono text-muted">{t.pace}</dt>
                 <dd>{v.pace} /km</dd>
+              </div>
+              <div className="flex flex-col gap-1">
+                <dt className="label-mono text-muted">{t.weight}</dt>
+                <dd>{v.weight.trim() === '' ? DEFAULT_WEIGHT_KG : v.weight} kg</dd>
               </div>
               <div className="flex flex-col gap-1">
                 <dt className="label-mono text-muted">{t.wind}</dt>
