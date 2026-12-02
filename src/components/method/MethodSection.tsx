@@ -14,7 +14,7 @@ export function MethodSection() {
           <h2 id="method-heading" className="h2-display">
             {hu.method.heading}
           </h2>
-          <p className="text-[15px] leading-relaxed">{hu.method.intro}</p>
+          <p className="max-w-md text-[15px] leading-relaxed">{hu.method.intro}</p>
         </div>
         <div className="flex flex-col gap-8 lg:col-span-8">
           <ol className="border-t border-ink/40">

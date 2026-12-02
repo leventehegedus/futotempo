@@ -17,7 +17,7 @@ export function Marquee() {
   );
   return (
     <div aria-hidden="true" className="overflow-hidden py-6 select-none md:py-10">
-      <div className="flex w-max animate-[marquee_40s_linear_infinite] font-display text-[clamp(3.5rem,10vw,9rem)] leading-none font-medium tracking-[-0.05em] text-ink/10 uppercase">
+      <div className="flex w-max animate-[marquee_40s_linear_infinite] font-display text-[clamp(3.5rem,10vw,9rem)] leading-none font-medium tracking-[-0.05em] text-ink/10 uppercase motion-reduce:animate-none">
         {half}
         {half}
       </div>

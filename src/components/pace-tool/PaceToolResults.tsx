@@ -31,111 +31,118 @@ interface Props {
 
 const km = (v: number) => `${formatKm(v, 4)} km`;
 
-export function PaceToolResults(p: Props) {
+/** The calculated value and its five derived stats: shown right under the form. */
+export function PaceToolStats({ result: r }: { result: PaceResult }) {
+  return (
+    <Section heading={hu.paceTool.resultsHeading}>
+      <dl className="grid grid-cols-2 gap-3 md:grid-cols-3">
+        <StatTile definition label={hu.paceTool.stats.distance}>
+          {km(r.distanceKm)}
+        </StatTile>
+        <StatTile definition label={hu.paceTool.stats.time}>
+          {formatDuration(r.timeSec)}
+        </StatTile>
+        <StatTile definition label={hu.paceTool.stats.pace} unit={hu.results.perKm}>
+          {formatPace(r.paceSec)}
+        </StatTile>
+        <StatTile definition label={hu.paceTool.stats.speed} unit={hu.paceTool.kmh}>
+          {formatDecimal(r.speedKmh, 1)}
+        </StatTile>
+        <StatTile definition label={hu.paceTool.stats.perMile} unit={hu.paceTool.perMile}>
+          {formatPace(r.pacePerMileSec)}
+        </StatTile>
+        <StatTile definition label={hu.paceTool.stats.halfway}>
+          {formatDuration(r.halfwaySec)}
+        </StatTile>
+      </dl>
+    </Section>
+  );
+}
+
+/**
+ * Split table and finish times. Shown after the zones (when there are any): for a marathon at
+ * 1 km splits the table alone runs to 42 rows, far longer than the zones it used to bury.
+ */
+export function PaceToolSplits(p: Props) {
   const id = useId();
   const { result: r } = p;
   const { rows, totalSec } = splitTable(r.distanceKm, r.paceSec, p.splitKm, p.showPartial);
 
   return (
-    <div className="flex flex-col gap-16 md:gap-24">
-      <Section heading={hu.paceTool.resultsHeading}>
-        <dl className="grid grid-cols-2 gap-3 md:grid-cols-3">
-          <StatTile definition label={hu.paceTool.stats.distance}>
-            {km(r.distanceKm)}
-          </StatTile>
-          <StatTile definition label={hu.paceTool.stats.time}>
-            {formatDuration(r.timeSec)}
-          </StatTile>
-          <StatTile definition label={hu.paceTool.stats.pace} unit={hu.results.perKm}>
-            {formatPace(r.paceSec)}
-          </StatTile>
-          <StatTile definition label={hu.paceTool.stats.speed} unit={hu.paceTool.kmh}>
-            {formatDecimal(r.speedKmh, 1)}
-          </StatTile>
-          <StatTile definition label={hu.paceTool.stats.perMile} unit={hu.paceTool.perMile}>
-            {formatPace(r.pacePerMileSec)}
-          </StatTile>
-          <StatTile definition label={hu.paceTool.stats.halfway}>
-            {formatDuration(r.halfwaySec)}
-          </StatTile>
+    <div className="grid gap-16 lg:grid-cols-2 lg:gap-12">
+      <section aria-labelledby={`${id}-splits`} className="flex flex-col gap-6">
+        <h2 id={`${id}-splits`} className="h2-display">
+          {hu.paceTool.splitsHeading}
+        </h2>
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+          <Segmented
+            variant="inline"
+            legend={hu.paceTool.splitLength}
+            options={SPLIT_OPTIONS}
+            value={p.splitKm}
+            onChange={p.onSplitKm}
+          />
+          <CheckboxField
+            label={hu.paceTool.showPartial}
+            checked={p.showPartial}
+            onChange={p.onShowPartial}
+          />
+        </div>
+        <table aria-labelledby={`${id}-splits`} className="w-full border-collapse text-left">
+          <thead>
+            <tr className="border-b border-ink/40 text-sm">
+              <th scope="col" className="py-3 pr-2 font-medium">
+                {hu.paceTool.columns.segment}
+              </th>
+              <th scope="col" className="py-3 px-2 text-right font-medium">
+                {hu.paceTool.columns.split}
+              </th>
+              <th scope="col" className="py-3 pl-2 text-right font-medium">
+                {hu.paceTool.columns.total}
+              </th>
+            </tr>
+          </thead>
+          <tbody className="font-sans text-sm tabular-nums">
+            {rows.map((row) => (
+              <tr key={row.toKm} className="border-b border-border">
+                <th scope="row" className="py-2.5 pr-2 font-sans font-normal">
+                  {km(row.toKm)}
+                  {row.partial && <span className="text-muted"> (+{km(row.lengthKm)})</span>}
+                </th>
+                <td className="py-2.5 px-2 text-right">{formatDuration(row.splitSec)}</td>
+                <td className="py-2.5 pl-2 text-right">{formatDuration(row.cumulativeSec)}</td>
+              </tr>
+            ))}
+          </tbody>
+          <tfoot>
+            <tr className="border-b border-ink/40">
+              <th scope="row" className="py-3 pr-2 font-medium">
+                {hu.paceTool.finish} ({km(r.distanceKm)})
+              </th>
+              <td />
+              <td className="py-3 pl-2 text-right font-display text-2xl tabular-nums">
+                {formatDuration(totalSec)}
+              </td>
+            </tr>
+          </tfoot>
+        </table>
+        <p className="text-sm leading-relaxed">{hu.paceTool.splitsNote}</p>
+      </section>
+
+      <Section heading={hu.paceTool.finishHeading} className="gap-6">
+        <p className="text-[15px] leading-relaxed">{hu.paceTool.finishNote}</p>
+        <dl className="border-t border-ink/40">
+          {finishTimes(r.paceSec).map((f) => (
+            <div
+              key={f.id}
+              className="flex items-baseline justify-between border-b border-border py-3"
+            >
+              <dt>{hu.distances[f.id]}</dt>
+              <dd className="font-display text-2xl tabular-nums">{formatDuration(f.seconds)}</dd>
+            </div>
+          ))}
         </dl>
       </Section>
-
-      <div className="grid gap-16 lg:grid-cols-2 lg:gap-12">
-        <section aria-labelledby={`${id}-splits`} className="flex flex-col gap-6">
-          <h2 id={`${id}-splits`} className="h2-display">
-            {hu.paceTool.splitsHeading}
-          </h2>
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-            <Segmented
-              variant="inline"
-              legend={hu.paceTool.splitLength}
-              options={SPLIT_OPTIONS}
-              value={p.splitKm}
-              onChange={p.onSplitKm}
-            />
-            <CheckboxField
-              label={hu.paceTool.showPartial}
-              checked={p.showPartial}
-              onChange={p.onShowPartial}
-            />
-          </div>
-          <table aria-labelledby={`${id}-splits`} className="w-full border-collapse text-left">
-            <thead>
-              <tr className="border-b border-ink/40 text-sm">
-                <th scope="col" className="py-3 pr-2 font-medium">
-                  {hu.paceTool.columns.segment}
-                </th>
-                <th scope="col" className="py-3 px-2 text-right font-medium">
-                  {hu.paceTool.columns.split}
-                </th>
-                <th scope="col" className="py-3 pl-2 text-right font-medium">
-                  {hu.paceTool.columns.total}
-                </th>
-              </tr>
-            </thead>
-            <tbody className="font-sans text-sm tabular-nums">
-              {rows.map((row) => (
-                <tr key={row.toKm} className="border-b border-border">
-                  <th scope="row" className="py-2.5 pr-2 font-sans font-normal">
-                    {km(row.toKm)}
-                    {row.partial && <span className="text-muted"> (+{km(row.lengthKm)})</span>}
-                  </th>
-                  <td className="py-2.5 px-2 text-right">{formatDuration(row.splitSec)}</td>
-                  <td className="py-2.5 pl-2 text-right">{formatDuration(row.cumulativeSec)}</td>
-                </tr>
-              ))}
-            </tbody>
-            <tfoot>
-              <tr className="border-b border-ink/40">
-                <th scope="row" className="py-3 pr-2 font-medium">
-                  {hu.paceTool.finish} ({km(r.distanceKm)})
-                </th>
-                <td />
-                <td className="py-3 pl-2 text-right font-display text-2xl tabular-nums">
-                  {formatDuration(totalSec)}
-                </td>
-              </tr>
-            </tfoot>
-          </table>
-          <p className="text-sm leading-relaxed">{hu.paceTool.splitsNote}</p>
-        </section>
-
-        <Section heading={hu.paceTool.finishHeading} className="gap-6">
-          <p className="text-[15px] leading-relaxed">{hu.paceTool.finishNote}</p>
-          <dl className="border-t border-ink/40">
-            {finishTimes(r.paceSec).map((f) => (
-              <div
-                key={f.id}
-                className="flex items-baseline justify-between border-b border-border py-3"
-              >
-                <dt>{hu.distances[f.id]}</dt>
-                <dd className="font-display text-2xl tabular-nums">{formatDuration(f.seconds)}</dd>
-              </div>
-            ))}
-          </dl>
-        </Section>
-      </div>
     </div>
   );
 }
