@@ -4,6 +4,13 @@ import { Section } from '@/components/layout/Section';
 import { Field } from '@/components/tools/Field';
 import { ToolPage } from '@/components/tools/ToolPage';
 import { WindDial } from '@/components/tools/WindDial';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
 import { StatTile } from '@/components/ui/stat-tile';
 import { windCopy as t } from '@/content/tools';
 import { useFormState } from '@/hooks/useFormState';
@@ -62,18 +69,21 @@ export default function WindPage() {
             <label htmlFor={`${id}-terrain`} className="label-mono">
               {t.terrain}
             </label>
-            <select
-              id={`${id}-terrain`}
+            <Select
               value={v.terrain}
-              onChange={(e) => set({ terrain: e.target.value as Terrain })}
-              className="h-12 w-full cursor-pointer rounded-none border border-input bg-transparent px-5 text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+              onValueChange={(terrain) => set({ terrain: terrain as Terrain })}
             >
-              {TERRAINS.map((terrain) => (
-                <option key={terrain} value={terrain}>
-                  {t.terrains[terrain]}
-                </option>
-              ))}
-            </select>
+              <SelectTrigger id={`${id}-terrain`}>
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {TERRAINS.map((terrain) => (
+                  <SelectItem key={terrain} value={terrain}>
+                    {t.terrains[terrain]}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
             <p className="text-xs text-muted">{t.terrainHint}</p>
           </div>
         </div>
