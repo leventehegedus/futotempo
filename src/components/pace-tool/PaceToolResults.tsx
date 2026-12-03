@@ -1,4 +1,5 @@
 import { useId } from 'react';
+import { cn } from '@/lib/utils';
 import { NumberedList } from '@/components/layout/NumberedList';
 import { Section } from '@/components/layout/Section';
 import { CheckboxField } from '@/components/ui/checkbox-field';
@@ -145,14 +146,20 @@ export function PaceToolResults(p: Props) {
           <table className="w-full border-collapse text-left font-sans text-sm tabular-nums">
             <thead>
               <tr className="border-b border-ink/40">
-                <th scope="col" className="py-3 pr-4 font-medium whitespace-nowrap">
+                <th
+                  scope="col"
+                  className="sticky left-0 z-10 bg-orange/15 py-3 pr-4 font-medium whitespace-nowrap"
+                >
                   {hu.paceTool.paceTableRow}
                 </th>
                 {PACE_TABLE_DISTANCES.map((d) => (
                   <th
                     key={d.km}
                     scope="col"
-                    className="py-3 px-3 text-right font-medium whitespace-nowrap"
+                    className={cn(
+                      'py-3 px-3 text-right font-medium whitespace-nowrap',
+                      d.highlight && 'bg-orange/15',
+                    )}
                   >
                     {d.label ? hu.distances[d.label] : km(d.km)}
                   </th>
@@ -162,11 +169,17 @@ export function PaceToolResults(p: Props) {
             <tbody>
               {paceTable().map((row) => (
                 <tr key={row.paceSec} className="border-b border-border">
-                  <th scope="row" className="py-2.5 pr-4 font-normal whitespace-nowrap">
+                  <th
+                    scope="row"
+                    className="sticky left-0 z-10 bg-orange/15 py-2.5 pr-4 font-normal whitespace-nowrap"
+                  >
                     {formatPace(row.paceSec)}
                   </th>
                   {row.times.map((t) => (
-                    <td key={t.km} className="py-2.5 px-3 text-right">
+                    <td
+                      key={t.km}
+                      className={cn('py-2.5 px-3 text-right', t.highlight && 'bg-orange/10')}
+                    >
                       {formatDuration(t.seconds)}
                     </td>
                   ))}
