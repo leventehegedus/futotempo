@@ -105,9 +105,9 @@ export function finishTimes(paceSec: number) {
   return FINISH_DISTANCES.map(({ id, km }) => ({ id, km, seconds: km * paceSec }));
 }
 
-/** Preset paces for the pace-table reference grid, 3:00 to 7:00 /km in 10 s steps. */
+/** Preset paces for the pace-table reference grid, 3:00 to 7:30 /km in 10 s steps. */
 export const PACE_TABLE_PACES_SEC = Array.from(
-  { length: (420 - 180) / 10 + 1 },
+  { length: (450 - 180) / 10 + 1 },
   (_, i) => 180 + i * 10,
 );
 
