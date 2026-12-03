@@ -105,6 +105,42 @@ export function finishTimes(paceSec: number) {
   return FINISH_DISTANCES.map(({ id, km }) => ({ id, km, seconds: km * paceSec }));
 }
 
+/** Preset paces for the pace-table reference grid, 4:00 to 7:00 /km in 30 s steps. */
+export const PACE_TABLE_PACES_SEC = [240, 270, 300, 330, 360, 390, 420] as const;
+
+/** Distances for the pace-table reference grid, km. `label` is set only where it is not just "N km". */
+export const PACE_TABLE_DISTANCES = [
+  { km: 1 },
+  { km: 2 },
+  { km: 3 },
+  { km: 4 },
+  { km: 5 },
+  { km: 6 },
+  { km: 7 },
+  { km: 8 },
+  { km: 9 },
+  { km: 10 },
+  { km: 15 },
+  { km: 20 },
+  { km: 21.0975, label: 'half' as const },
+  { km: 25 },
+  { km: 30 },
+  { km: 35 },
+  { km: 40 },
+  { km: 42.195, label: 'marathon' as const },
+];
+
+/** Grid of finish times (seconds): one row per preset pace, one column per distance above. */
+export function paceTable(
+  paces: readonly number[] = PACE_TABLE_PACES_SEC,
+  distances = PACE_TABLE_DISTANCES,
+) {
+  return paces.map((paceSec) => ({
+    paceSec,
+    times: distances.map((d) => ({ km: d.km, seconds: d.km * paceSec })),
+  }));
+}
+
 /** The result as a race (metres, seconds) when its distance is inside the race limits. */
 export function raceFromPaceResult(
   r: PaceResult | null,

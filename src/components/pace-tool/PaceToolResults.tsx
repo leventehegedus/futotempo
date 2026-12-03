@@ -11,6 +11,8 @@ import {
   formatDuration,
   formatKm,
   formatPace,
+  PACE_TABLE_DISTANCES,
+  paceTable,
   splitTable,
   type PaceResult,
 } from '@/lib/pace';
@@ -136,6 +138,44 @@ export function PaceToolResults(p: Props) {
           </dl>
         </Section>
       </div>
+
+      <Section heading={hu.paceTool.paceTableHeading} className="gap-6">
+        <p className="max-w-2xl text-[15px] leading-relaxed">{hu.paceTool.paceTableNote}</p>
+        <div className="overflow-x-auto">
+          <table className="w-full border-collapse text-left font-sans text-sm tabular-nums">
+            <thead>
+              <tr className="border-b border-ink/40">
+                <th scope="col" className="py-3 pr-4 font-medium whitespace-nowrap">
+                  {hu.paceTool.paceTableRow}
+                </th>
+                {PACE_TABLE_DISTANCES.map((d) => (
+                  <th
+                    key={d.km}
+                    scope="col"
+                    className="py-3 px-3 text-right font-medium whitespace-nowrap"
+                  >
+                    {d.label ? hu.distances[d.label] : km(d.km)}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {paceTable().map((row) => (
+                <tr key={row.paceSec} className="border-b border-border">
+                  <th scope="row" className="py-2.5 pr-4 font-normal whitespace-nowrap">
+                    {formatPace(row.paceSec)}
+                  </th>
+                  {row.times.map((t) => (
+                    <td key={t.km} className="py-2.5 px-3 text-right">
+                      {formatDuration(t.seconds)}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </Section>
     </div>
   );
 }

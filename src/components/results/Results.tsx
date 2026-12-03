@@ -22,6 +22,8 @@ export function Results({ race, score, lowReliability, n, onNChange }: Props) {
 
   return (
     <div className="flex flex-col gap-16 md:gap-24">
+      <Predictions metres={race.metres} seconds={race.seconds} n={n} onNChange={onNChange} />
+
       <Section
         heading={hu.results.zonesHeading}
         intro={<p className="text-[15px] leading-relaxed">{hu.results.zonesIntro}</p>}
@@ -37,8 +39,6 @@ export function Results({ race, score, lowReliability, n, onNChange }: Props) {
           ))}
         </div>
       </Section>
-
-      <Predictions metres={race.metres} seconds={race.seconds} n={n} onNChange={onNChange} />
 
       <ShareBar
         makeCard={async () => {
