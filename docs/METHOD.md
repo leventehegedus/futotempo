@@ -132,7 +132,21 @@ Two separate methods, each with its own result and limits, never averaged. No ra
 
 - For steady, moderate effort in adults; individual error can be large. No weight-loss advice, no food or body-fat conversions.
 
-## 12. Limits of the method
+## 12. Wind-adjusted pace (`src/lib/wind`)
+
+Converts a pace run in wind, at a given runner weight, into the equivalent effort pace in calm air (never a rating, never shown without the input pace next to it).
+
+- **Wind direction**: a compass dial, dragged or set with arrow keys, 0–359°; 0° = wind straight at the runner, 180° = straight behind, 90°/270° = pure crosswind.
+- **Wind profile power law** (terrain correction): weather stations report wind at a standard 10 m mast height; a runner feels it nearer the ground (taken as 1.5 m). `v_runner = v_station · (1.5 / 10)^α`, https://en.wikipedia.org/wiki/Wind_profile_power_law. Three terrain choices, `α` = rural/open 0.16, wooded suburban 0.30, urban/city 0.40.
+- **Relative air velocity is a vector**: along-track `forward = runnerSpeed + wind·cos(angle)` (can go negative — a tailwind stronger than the runner, not clamped away) and across-track `wind·sin(angle)`; `magnitude = hypot(forward, lateral)`.
+- **Drag force**, the standard quadratic drag equation, `F = ½·ρ·Cd·A·magnitude·forward` (its along-track component only — a runner's muscles do not do work against the lateral part). `ρ = 1.225 kg/m³` (sea-level air density). `Cd = 0.8`. Frontal area `A = 0.266 ×` body surface area; body surface area from weight alone, Livingston, Lee, "Body surface area prediction in normal-weight and overweight/obese adults", _Metabolism_ 50, 2001, https://pubmed.ncbi.nlm.nih.gov/11500314/: `BSA = 0.1173 · weight_kg^0.6466`.
+- **Force → extra metabolic cost**: the drag force, as a fraction of body weight (force), scaled by a slope from Da Silva et al., "Metabolic cost of overcoming a horizontal opposing force", 2022: `aeroCostFraction = (F / (weight_kg · g)) · 6.13`. This is non-zero even with no external wind — the runner's own forward motion already creates a relative airflow equal to their own speed, so it also costs something in calm air; the wind's effect is the _change_ in this fraction relative to the same runner at the same speed with zero relative wind.
+- **Baseline running cost**: `8.09986 + 0.1291·v + 0.48105·v² − 1.13918` (`v` in m/s). **This polynomial, and the constants `Cd` and the 0.266 frontal-area ratio above, were supplied directly by the project owner; their original source has not been independently verified by the author of this file.**
+- **Equivalent pace**: total cost = baseline · (1 + aeroCostFraction); the calm-air speed giving the same total cost is found by bisection over 0–12 m/s (clamped at the ends rather than erroring, so an extreme input gives a sane boundary value instead of a crash).
+- App limits (ours): pace 2:00–15:00 /km, wind speed 0–150 km/h, weight 30–200 kg (defaults to 70 kg when left blank — the site's own documentation for the calculator below notes that weight "mostly cancels out" except at extreme differences).
+- **Checked against** apps.runningwritings.com/wind-calculator, the public calculator that prompted this feature: with its "None" wind-profile option (no height correction) and its default 150 lb (68.04 kg) runner, 3 paces (4:00, 5:00, 6:00 /km) × 4 directions (N/E/S/W = 0°/90°/180°/270°) × 20 km/h wind — **12 of 12 results matched to the displayed second** (e.g. 4:00/km + 20 km/h headwind → both give 3:33/km; full crosswind → both give 3:55/km). This is the one part of the model taken from that calculator rather than derived independently; everything else above (`ρ`, `Cd`, the frontal-area ratio, the baseline polynomial) was supplied as a fixed implementation, not reverse-engineered from its output, and is not claimed to be independently verified beyond that one numeric check.
+
+## 13. Limits of the method
 
 - Population-level regressions: they describe an average runner, not you.
 - They do not account for individual running economy, weather, terrain, or specific preparation for a distance.

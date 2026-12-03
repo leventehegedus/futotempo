@@ -15,6 +15,7 @@ export const toolsMenu = {
     { to: '/idojaras', label: 'Tempó melegben' },
     { to: '/vo2max', label: 'VO₂max-becslések' },
     { to: '/kaloria', label: 'Kalóriabecslés' },
+    { to: '/szel', label: 'Szélkalkulátor' },
   ],
 } as const;
 
@@ -246,6 +247,70 @@ export const energyCopy = {
       label:
         'Keytel et al.: Prediction of energy expenditure from heart rate monitoring during submaximal exercise, J Sports Sci 2005',
       href: 'https://pubmed.ncbi.nlm.nih.gov/15966347/',
+    },
+  ] as { label: string; href: string | null }[],
+};
+
+export const windCopy = {
+  title: 'Szélkalkulátor – Tempózóna',
+  titleLine1: 'Mennyit számít',
+  titleLine2: 'a szél?',
+  lead: 'Szembeszélben ugyanahhoz a tempóhoz több erőfeszítés kell, hátszélben kevesebb. Add meg a tempódat, a szél erősségét és irányát, megmutatjuk, mekkora erőfeszítésnek felel meg mindez szélcsendben.',
+  pace: 'Tempó (perc/km)',
+  pacePlaceholder: 'pl. 5:00',
+  weight: 'Testsúly (kg)',
+  weightHint: 'Ha üresen hagyod, 70 kg-mal számolunk.',
+  wind: 'Szélsebesség (km/h)',
+  direction: 'Szél iránya hozzád képest (a kör tetején te futsz felfelé)',
+  directionShort: 'Szélirány',
+  directionCategories: {
+    head: 'szembeszél',
+    headQuarter: 'enyhe szembeszél',
+    cross: 'oldalszél',
+    tailQuarter: 'enyhe hátszél',
+    tail: 'hátszél',
+  },
+  inputsHeading: 'A megadott adatok',
+  terrain: 'Hol mérték a szelet?',
+  terrains: {
+    rural: 'Vidék, nyílt terep',
+    suburbs: 'Elővárosi, fás terület',
+    city: 'Városi beépítés',
+  },
+  terrainHint:
+    'A szélmérés 10 m magasan történik, te lejjebb futsz: ott a szél gyengébb. Ez a terep alapján korrigálja a megadott szélsebességet.',
+  errors: {
+    pace: 'Így add meg: 5:00 (perc:másodperc kilométerenként), 2:00 és 15:00 között.',
+    wind: 'Adj meg 0 és 150 km/h közötti szélsebességet.',
+    weight: 'Adj meg 30 és 200 kg közötti testsúlyt.',
+  },
+  resultsHeading: 'A szél hatása erre a tempóra',
+  equivalentPace: 'Ennek megfelelő tempó szélcsendben',
+  harder: 'Ennyivel nehezebb, mint szélcsendben',
+  easier: 'Ennyivel könnyebb, mint szélcsendben',
+  noChange:
+    'Pontosan oldalszélnél is marad hatás: a szél ekkor is megnöveli a levegővel szembeni relatív sebességedet, nem csak a szembeszél- és hátszél-irányokban.',
+  resultExplanation:
+    'Az első szám azt mutatja, mekkora erőfeszítésnek felel meg a megadott tempó ebben a szélben: ha szélcsendben futnál ugyanakkora erőfeszítéssel, nagyjából ezt a tempót tudnád tartani. A második szám ugyanezt fejezi ki százalékban, a szélcsendben megszokott erőfeszítéshez képest. Szembeszélben mindkét szám azt jelzi, hogy többet kell dolgoznod ugyanazért a tempóért; hátszélben épp fordítva, kevesebbet.',
+  help: [
+    'A szél hatását vektorként számoljuk: a szembeszél-összetevő és az oldalszél-összetevő együtt adja ki azt a sebességet, amivel a levegőhöz képest valójában haladsz; ebből csak a haladási irányba eső rész számít erőfeszítésnek. Ezért pontosan oldalszélnél is marad egy kis hatás.',
+    'A légellenállásból adódó erőt a testsúlyodból becsült homlokfelületből számoljuk, majd ebből a többletköltséget (Da Silva et al., 2022). Ezért kér a számológép testsúlyt is.',
+    'A "megfelelő tempó" ugyanabból az elvből indul ki, mint a számológép futásgazdaságossági modellje: megkeressük, szélcsendben milyen tempó igényelne ugyanannyi energiát.',
+  ],
+  sources: [
+    {
+      label:
+        'Livingston, Lee: Body surface area prediction in normal-weight and overweight/obese adults, Metabolism 2001 (testfelület a testsúlyból)',
+      href: 'https://pubmed.ncbi.nlm.nih.gov/11500314/',
+    },
+    {
+      label:
+        'Da Silva et al.: Metabolic cost of overcoming a horizontal opposing force, 2022 (erő–energiaköltség összefüggés)',
+      href: null,
+    },
+    {
+      label: 'Wind profile power law (terepi szélsebesség-korrekció a mérési magasságból)',
+      href: 'https://en.wikipedia.org/wiki/Wind_profile_power_law',
     },
   ] as { label: string; href: string | null }[],
 };
