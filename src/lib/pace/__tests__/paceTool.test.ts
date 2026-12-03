@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { formatDuration, parseDuration } from '../format';
-import { finishTimes, raceFromPaceResult, solvePace, splitTable } from '../paceTool';
+import {
+  finishTimes,
+  paceTable,
+  PACE_TABLE_PACES_SEC,
+  raceFromPaceResult,
+  solvePace,
+  splitTable,
+} from '../paceTool';
 import { riegel, riegelPredictions, riegelReliable } from '../riegel';
 import { PACE_TOOL_CASES, RIEGEL_CASE, SPLIT_CASE } from './fixtures/paceTool';
 
@@ -82,6 +89,16 @@ describe('finishTimes', () => {
   it('is pace times distance', () => {
     const half = finishTimes(300).find((f) => f.id === 'half')!;
     expect(formatDuration(half.seconds)).toBe('1:45:29');
+  });
+});
+
+describe('paceTable', () => {
+  it('is pace times distance, one row per preset pace', () => {
+    const rows = paceTable();
+    expect(rows).toHaveLength(PACE_TABLE_PACES_SEC.length);
+    const row = rows.find((r) => r.paceSec === 300)!;
+    const marathon = row.times.find((t) => t.km === 42.195)!;
+    expect(formatDuration(marathon.seconds)).toBe('3:30:59');
   });
 });
 

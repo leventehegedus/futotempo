@@ -136,6 +136,10 @@ export const hu = {
     finishHeading: 'Befutóidők ezzel a tempóval',
     finishNote:
       'Egyszerű szorzás: ennyi idő alatt érnél célba, ha végig ezt a tempót tartanád. Nem a formádra vonatkozó előrejelzés.',
+    paceTableHeading: 'Részletes iramtábla',
+    paceTableNote:
+      'Néhány gyakori tempó befutóideje a legtöbb szokásos távon, egyszerű szorzással. Tájékozódásra, nem a formádra vonatkozó előrejelzés.',
+    paceTableRow: 'Iram',
     help: {
       heading: 'Hogyan használd?',
       items: [
