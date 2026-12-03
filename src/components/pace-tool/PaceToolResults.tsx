@@ -143,12 +143,12 @@ export function PaceToolResults(p: Props) {
       <Section heading={hu.paceTool.paceTableHeading} className="gap-6">
         <p className="max-w-2xl text-[15px] leading-relaxed">{hu.paceTool.paceTableNote}</p>
         <div className="overflow-x-auto">
-          <table className="w-full border-collapse text-left font-sans text-sm tabular-nums">
+          <table className="w-full table-fixed border-collapse text-left font-sans text-sm tabular-nums">
             <thead>
               <tr className="border-b border-ink/40">
                 <th
                   scope="col"
-                  className="sticky left-0 z-10 min-w-24 sticky-highlight py-3 pr-4 pl-2 font-medium whitespace-nowrap"
+                  className="sticky left-0 z-10 w-24 sticky-highlight py-3 pr-4 pl-2 text-center font-medium whitespace-nowrap"
                 >
                   {hu.paceTool.paceTableRow}
                 </th>
@@ -157,7 +157,7 @@ export function PaceToolResults(p: Props) {
                     key={d.km}
                     scope="col"
                     className={cn(
-                      'py-3 px-3 text-right font-medium whitespace-nowrap',
+                      'w-24 py-3 px-3 text-right font-medium whitespace-nowrap',
                       d.highlight && 'bg-orange/15',
                     )}
                   >
@@ -171,14 +171,14 @@ export function PaceToolResults(p: Props) {
                 <tr key={row.paceSec} className="border-b border-border">
                   <th
                     scope="row"
-                    className="sticky left-0 z-10 min-w-24 sticky-highlight py-2.5 pr-4 pl-2 font-normal whitespace-nowrap"
+                    className="sticky left-0 z-10 w-24 sticky-highlight py-2.5 pr-4 pl-2 text-center font-normal whitespace-nowrap"
                   >
                     {formatPace(row.paceSec)}
                   </th>
                   {row.times.map((t) => (
                     <td
                       key={t.km}
-                      className={cn('py-2.5 px-3 text-right', t.highlight && 'bg-orange/10')}
+                      className={cn('w-24 py-2.5 px-3 text-right', t.highlight && 'bg-orange/10')}
                     >
                       {formatDuration(t.seconds)}
                     </td>
