@@ -132,6 +132,13 @@
   letter-spacing: 0.02em;
   text-transform: uppercase;
 }
+/*
+ * Opaque version of the orange highlight tint, for a `sticky` table cell: a translucent
+ * bg-orange/* would let scrolled-under content show through underneath it.
+ */
+@utility sticky-highlight {
+  background-color: color-mix(in srgb, var(--color-orange) 15%, var(--color-paper));
+}
 /* Arrow cell after the primary button label; empty alt text keeps it out of the name. */
 @utility btn-arrow {
   &::after {

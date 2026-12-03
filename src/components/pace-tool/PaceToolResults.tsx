@@ -148,7 +148,7 @@ export function PaceToolResults(p: Props) {
               <tr className="border-b border-ink/40">
                 <th
                   scope="col"
-                  className="sticky left-0 z-10 bg-orange/15 py-3 pr-4 font-medium whitespace-nowrap"
+                  className="sticky left-0 z-10 min-w-24 sticky-highlight py-3 pr-4 pl-2 font-medium whitespace-nowrap"
                 >
                   {hu.paceTool.paceTableRow}
                 </th>
@@ -171,7 +171,7 @@ export function PaceToolResults(p: Props) {
                 <tr key={row.paceSec} className="border-b border-border">
                   <th
                     scope="row"
-                    className="sticky left-0 z-10 bg-orange/15 py-2.5 pr-4 font-normal whitespace-nowrap"
+                    className="sticky left-0 z-10 min-w-24 sticky-highlight py-2.5 pr-4 pl-2 font-normal whitespace-nowrap"
                   >
                     {formatPace(row.paceSec)}
                   </th>
