@@ -13,8 +13,8 @@ export function Footer() {
       <Marquee />
       {/* On every page, except the coaching page that already shows the same text. */}
       {pathname !== COACH_PATH && <CoachBlock />}
-      <div className="container-page py-10 md:py-16">
-        <div className="flex flex-col gap-12 bg-card p-6 md:p-10">
+      <div className="bg-card">
+        <div className="container-page flex flex-col gap-12 py-16 md:py-24">
           <div className="grid gap-10 md:grid-cols-2">
             <div className="flex flex-col gap-3 text-sm leading-relaxed">
               <p className="font-medium">{DISCLAIMER}</p>
