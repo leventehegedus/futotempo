@@ -143,7 +143,7 @@ export function PaceToolResults(p: Props) {
 
       <Section heading={hu.paceTool.paceTableHeading} className="gap-6">
         <p className="max-w-2xl text-[15px] leading-relaxed">{hu.paceTool.paceTableNote}</p>
-        <div className="max-h-[28rem] overflow-auto">
+        <div className="max-h-[28rem] overflow-auto pr-4 pb-4">
           <table className="w-full table-fixed border-collapse text-left font-sans text-sm tabular-nums">
             <thead>
               <tr>
