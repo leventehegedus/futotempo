@@ -33,6 +33,7 @@ export default function Vo2Page() {
           intro={t.cooper.intro}
           limits={[t.cooper.limits]}
           result={cooper}
+          invalid={cooperErr}
         >
           <Field
             label={t.cooper.metres}
@@ -49,6 +50,7 @@ export default function Vo2Page() {
           intro={t.uth.intro}
           limits={[t.uth.limits, t.uth.safety]}
           result={uth}
+          invalid={Object.values(uthErr).some(Boolean)}
         >
           <Field
             label={t.uth.max}
@@ -79,6 +81,7 @@ function MethodCard(p: {
   intro: string;
   limits: string[];
   result: number | null;
+  invalid: boolean;
   onClear: () => void;
   children: ReactNode;
 }) {
@@ -102,6 +105,7 @@ function MethodCard(p: {
       >
         {p.children}
         <FormActions
+          submitDisabled={p.invalid}
           className="mt-auto flex flex-wrap items-center gap-3"
           onClear={() => {
             setShown(false);

@@ -45,6 +45,7 @@ export default function HeartPage() {
       help={t.help}
       sources={t.sources}
       onClear={reset}
+      invalid={errors.length > 0}
       announce={
         zones ? `${t.resultsHeading}: ${zones.map((z) => `${z.low}–${z.high}`).join(', ')}` : ''
       }

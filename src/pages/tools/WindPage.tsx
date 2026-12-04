@@ -42,6 +42,7 @@ export default function WindPage() {
       help={t.help}
       sources={t.sources}
       onClear={reset}
+      invalid={Object.values(err).some(Boolean)}
       announce={r ? `${t.equivalentPace}: ${formatPace(r.equivalentPaceSec)} /km` : ''}
       form={
         <div className="flex flex-col gap-5">

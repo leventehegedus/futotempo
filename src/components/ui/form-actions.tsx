@@ -6,14 +6,17 @@ export function FormActions({
   onClear,
   clearLabel = hu.form.clear,
   className,
+  submitDisabled,
 }: {
   onClear: () => void;
   clearLabel?: string;
   className?: string;
+  /** True while any input is invalid: the form cannot be submitted. */
+  submitDisabled?: boolean;
 }) {
   return (
     <div className={className ?? 'flex flex-wrap items-center gap-3'}>
-      <Button type="submit" className="grow sm:grow-0">
+      <Button type="submit" disabled={submitDisabled} className="grow sm:grow-0">
         {hu.form.submit}
       </Button>
       <Button type="button" variant="ghost" size="sm" onClick={onClear}>

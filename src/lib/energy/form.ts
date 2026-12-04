@@ -42,10 +42,11 @@ export function evaluateEnergyForm(v: EnergyFormInput): EnergyFormResult {
 
   const errors = {
     weight: invalidInput(v.weight, weight, L.kg),
-    distance: invalidInput(v.distance, distance, L.km),
+    // Fields of the other mode are hidden, so they never count as errors.
+    distance: v.mode === 'distance' && invalidInput(v.distance, distance, L.km),
     duration: invalidInput(v.duration, minutes, L.minutes),
-    age: invalidInput(v.age, age, L.age),
-    hr: invalidInput(v.hr, hr, L.hr),
+    age: v.mode === 'heartRate' && invalidInput(v.age, age, L.age),
+    hr: v.mode === 'heartRate' && invalidInput(v.hr, hr, L.hr),
   };
   const hours = inRange(minutes, L.minutes) ? minutes / 60 : null;
 

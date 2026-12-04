@@ -125,7 +125,11 @@ export function PaceToolForm({ state, result, onChange, onClear, onSubmit }: Pro
         );
       })}
 
-      <FormActions onClear={onClear} clearLabel={hu.paceTool.clear} />
+      <FormActions
+        onClear={onClear}
+        clearLabel={hu.paceTool.clear}
+        submitDisabled={invalid.length > 0}
+      />
     </form>
   );
 }

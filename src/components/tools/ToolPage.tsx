@@ -16,6 +16,8 @@ interface Props {
   /** Hero form. Without it the page has no hero card and no "Számold ki" step. */
   form?: ReactNode;
   onClear?: () => void;
+  /** True while any form input is invalid; disables "Számold ki". */
+  invalid?: boolean;
   children?: ReactNode;
   help: readonly string[];
   /** Short summary announced to screen readers when it changes. */
@@ -51,6 +53,7 @@ export function ToolPage(p: Props) {
             >
               {p.form}
               <FormActions
+                submitDisabled={p.invalid}
                 onClear={() => {
                   setShown(false);
                   p.onClear?.();
