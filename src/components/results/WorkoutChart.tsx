@@ -2,6 +2,7 @@ import { hu, zoneCopy } from '@/content/hu';
 import { zoneWorkouts } from '@/content/workouts';
 import {
   formatDuration,
+  formatKm,
   formatPace,
   workoutChart,
   workoutTimeline,
@@ -9,6 +10,12 @@ import {
   type ZoneId,
 } from '@/lib/pace';
 import { cn } from '@/lib/utils';
+
+function kmRange(min: number, max: number): string {
+  const a = formatKm(min, 2);
+  const b = formatKm(max, 2);
+  return a === b ? `${a} km` : `${a}–${b} km`;
+}
 
 function paceRange(fast: number, slow: number): string {
   const a = formatPace(fast);
@@ -79,8 +86,7 @@ export function WorkoutChart({ zone, zones }: { zone: ZoneId; zones: readonly Zo
             return (
               <div
                 key={b.startSec}
-                title={`${zoneCopy[b.zone].name} · ${formatDuration(b.durationSec)} · ${paceRange(b.paceFast, b.paceSlow)} ${hu.results.perKm}`}
-                className="group absolute bottom-0 h-full"
+                className="group absolute bottom-0 h-full hover:z-20"
                 // A 2px gap between neighbours keeps adjacent blocks apart.
                 style={{
                   left: `calc(${b.leftPct}% + 1px)`,
@@ -101,6 +107,26 @@ export function WorkoutChart({ zone, zones }: { zone: ZoneId; zones: readonly Zo
                   )}
                   style={{ height: `${b.slowPct}%` }}
                 />
+                {/* Hover card above the block; screen readers get the workout from the aria-label. */}
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    'pointer-events-none absolute bottom-[calc(100%+0.5rem)] hidden w-max flex-col gap-0.5 bg-ink px-3 py-2 text-xs text-paper tabular-nums shadow-md group-hover:flex',
+                    b.leftPct < 20
+                      ? 'left-0'
+                      : b.leftPct + b.widthPct > 80
+                        ? 'right-0'
+                        : 'left-1/2 -translate-x-1/2',
+                  )}
+                >
+                  <span className="font-semibold">{zoneCopy[b.zone].name}</span>
+                  <span>
+                    {kmRange(b.kmMin, b.kmMax)} · {formatDuration(b.durationSec)}
+                  </span>
+                  <span className="text-paper/70">
+                    {paceRange(b.paceFast, b.paceSlow)} {hu.results.perKm}
+                  </span>
+                </span>
               </div>
             );
           })}
