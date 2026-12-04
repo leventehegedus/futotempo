@@ -138,8 +138,9 @@ export const hu = {
       'Egyszerű szorzás: ennyi idő alatt érnél célba, ha végig ezt a tempót tartanád. Nem a formádra vonatkozó előrejelzés.',
     paceTableHeading: 'Részletes iramtábla',
     paceTableNote:
-      'Néhány gyakori tempó befutóideje a legtöbb szokásos távon, egyszerű szorzással. Tájékozódásra, nem a formádra vonatkozó előrejelzés.',
+      'Néhány gyakori tempó befutóideje a legtöbb szokásos távon, egyszerű szorzással. A narancssárga sor a te számolt tempód. Tájékozódásra, nem a formádra vonatkozó előrejelzés.',
     paceTableRow: 'Iram',
+    paceTableOwn: 'a te tempód',
     help: {
       heading: 'Hogyan használd?',
       items: [

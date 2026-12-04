@@ -1,4 +1,4 @@
-import { useId, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { cn } from '@/lib/utils';
 import { NumberedList } from '@/components/layout/NumberedList';
 import { Section } from '@/components/layout/Section';
@@ -13,7 +13,7 @@ import {
   formatKm,
   formatPace,
   PACE_TABLE_DISTANCES,
-  paceTable,
+  paceTableWithOwn,
   splitTable,
   type PaceResult,
 } from '@/lib/pace';
@@ -39,6 +39,22 @@ export function PaceToolResults(p: Props) {
   const { result: r } = p;
   const { rows, totalSec } = splitTable(r.distanceKm, r.paceSec, p.splitKm, p.showPartial);
   const [selectedPaceSec, setSelectedPaceSec] = useState<number | null>(null);
+  const tableBoxRef = useRef<HTMLDivElement>(null);
+  const ownRowRef = useRef<HTMLTableRowElement>(null);
+  // Bring the own pace row into the middle of the scrolling table box (not the page). Waits
+  // until the box has a size: a Suspense reveal can mount it hidden, where scrolling is ignored.
+  useEffect(() => {
+    const box = tableBoxRef.current;
+    const row = ownRowRef.current;
+    if (!box || !row) return;
+    const observer = new ResizeObserver(() => {
+      if (box.clientHeight === 0) return;
+      box.scrollTop = row.offsetTop - (box.clientHeight - row.offsetHeight) / 2;
+      observer.disconnect();
+    });
+    observer.observe(box);
+    return () => observer.disconnect();
+  }, [r.paceSec]);
 
   return (
     <div className="flex flex-col gap-16 md:gap-24">
@@ -143,7 +159,7 @@ export function PaceToolResults(p: Props) {
 
       <Section heading={hu.paceTool.paceTableHeading} className="gap-6">
         <p className="max-w-2xl text-[15px] leading-relaxed">{hu.paceTool.paceTableNote}</p>
-        <div className="max-h-[28rem] overflow-auto pr-4 pb-4">
+        <div ref={tableBoxRef} className="max-h-[28rem] overflow-auto pr-4 pb-4">
           <table className="w-full table-fixed border-collapse text-left font-sans text-sm tabular-nums">
             <thead>
               <tr>
@@ -168,11 +184,12 @@ export function PaceToolResults(p: Props) {
               </tr>
             </thead>
             <tbody>
-              {paceTable().map((row) => {
+              {paceTableWithOwn(r.paceSec).map((row) => {
                 const selected = selectedPaceSec === row.paceSec;
                 return (
                   <tr
-                    key={row.paceSec}
+                    key={row.own ? 'own' : row.paceSec}
+                    ref={row.own ? ownRowRef : undefined}
                     tabIndex={0}
                     aria-selected={selected}
                     onClick={() => setSelectedPaceSec(selected ? null : row.paceSec)}
@@ -183,24 +200,26 @@ export function PaceToolResults(p: Props) {
                     }}
                     className={cn(
                       'cursor-pointer border-b border-border outline-none',
-                      selected && 'bg-orange/10',
+                      row.own ? 'bg-orange font-semibold text-ink' : selected && 'bg-orange/10',
                     )}
                   >
                     <th
                       scope="row"
                       className={cn(
-                        'sticky left-0 z-10 w-24 sticky-highlight py-2.5 pr-4 pl-2 text-center font-semibold whitespace-nowrap',
+                        'sticky left-0 z-10 w-24 py-2.5 pr-4 pl-2 text-center font-semibold whitespace-nowrap',
+                        row.own ? 'bg-orange' : 'sticky-highlight',
                         selected && 'underline',
                       )}
                     >
                       {formatPace(row.paceSec)}
+                      {row.own && <span className="sr-only"> ({hu.paceTool.paceTableOwn})</span>}
                     </th>
                     {row.times.map((t) => (
                       <td
                         key={t.km}
                         className={cn(
                           'w-24 py-2.5 px-3 text-right',
-                          t.highlight && 'bg-orange/10 font-semibold',
+                          t.highlight && !row.own && 'bg-orange/10 font-semibold',
                         )}
                       >
                         {formatDuration(t.seconds)}
