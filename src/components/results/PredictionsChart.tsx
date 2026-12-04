@@ -50,17 +50,25 @@ function Marker(p: { i: number; flagged?: boolean; big?: boolean; onDark?: boole
  */
 export function PredictionsChart({
   series,
-  markMetres,
+  mark,
 }: {
   series: PredictionSeries[];
-  /** The race the estimates start from: a dashed vertical line. */
-  markMetres?: number;
+  /** The race the estimates start from: a dashed vertical line with its own label. */
+  mark?: { metres: number; seconds: number };
 }) {
-  const [hovered, setHovered] = useState<number | null>(null);
-  const [pinned, setPinned] = useState<number | null>(null);
-  const chart = predictionChart(series, markMetres);
+  // A column index, or 'mark' for the dashed race line.
+  const [hovered, setHovered] = useState<number | 'mark' | null>(null);
+  const [pinned, setPinned] = useState<number | 'mark' | null>(null);
+  const chart = predictionChart(series, mark);
   const active = hovered ?? pinned;
-  const activeColumn = active === null ? undefined : chart.columns[active];
+  const activeColumn = typeof active === 'number' ? chart.columns[active] : undefined;
+  const handlers = (key: number | 'mark') => ({
+    'aria-pressed': pinned === key,
+    onMouseEnter: () => setHovered(key),
+    onFocus: () => setHovered(key),
+    onBlur: () => setHovered(null),
+    onClick: () => setPinned(pinned === key ? null : key),
+  });
 
   return (
     <figure className="flex flex-col gap-3">
@@ -111,6 +119,7 @@ export function PredictionsChart({
 
           {chart.mark && (
             <span
+              aria-hidden="true"
               className="pointer-events-none absolute inset-y-0 border-l-2 border-dashed border-orange"
               style={{ left: `${chart.mark.pct}%` }}
             >
@@ -180,11 +189,7 @@ export function PredictionsChart({
                 key={c.metres}
                 type="button"
                 aria-label={text}
-                aria-pressed={pinned === j}
-                onMouseEnter={() => setHovered(j)}
-                onFocus={() => setHovered(j)}
-                onBlur={() => setHovered(null)}
-                onClick={() => setPinned(pinned === j ? null : j)}
+                {...handlers(j)}
                 className="absolute inset-y-0 cursor-pointer outline-none focus-visible:bg-ink/5"
                 style={{ left: `${c.fromPct}%`, width: `${c.widthPct}%` }}
               >
@@ -219,6 +224,35 @@ export function PredictionsChart({
               </button>
             );
           })}
+
+          {chart.mark && (
+            <button
+              type="button"
+              aria-label={`${hu.predictions.chartYourRace}: ${raceLabel(chart.mark.metres)} ${formatDuration(chart.mark.seconds)}, ${formatPace(chart.mark.pace)} ${hu.results.perKm}`}
+              {...handlers('mark')}
+              // A strip wider than the line, on top of the distance columns.
+              className="absolute inset-y-0 z-10 w-4 -translate-x-1/2 cursor-pointer outline-none focus-visible:bg-orange/15"
+              style={{ left: `${chart.mark.pct}%` }}
+            >
+              {active === 'mark' && (
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    'pointer-events-none absolute top-8 flex w-max flex-col gap-1 bg-ink px-3 py-2 text-left text-xs text-paper tabular-nums shadow-md',
+                    chart.mark.pct > 70 ? 'right-0' : 'left-0',
+                  )}
+                >
+                  <span className="font-semibold">
+                    {hu.predictions.chartYourRace}: {raceLabel(chart.mark.metres)}
+                  </span>
+                  <span>
+                    {formatDuration(chart.mark.seconds)} · {formatPace(chart.mark.pace)}{' '}
+                    {hu.results.perKm}
+                  </span>
+                </span>
+              )}
+            </button>
+          )}
         </div>
 
         <div

@@ -23,8 +23,8 @@ const PACE_STEPS = [5, 10, 15, 20, 30, 60, 120, 300];
  */
 export function predictionChart<S extends { points: readonly ChartPoint[] }>(
   series: readonly S[],
-  /** A distance to mark on the x axis, such as the race the estimates start from. */
-  markMetres?: number,
+  /** A race to mark on the x axis: the one the estimates start from. */
+  mark?: { metres: number; seconds: number },
 ) {
   const all = series.flatMap((s) => s.points);
   const metres = all.map((p) => p.metres);
@@ -68,6 +68,8 @@ export function predictionChart<S extends { points: readonly ChartPoint[] }>(
     columns,
     xTicks,
     yTicks,
-    mark: markMetres === undefined ? null : { metres: markMetres, pct: xPct(markMetres) },
+    mark: mark
+      ? { ...mark, pace: (mark.seconds * 1000) / mark.metres, pct: xPct(mark.metres) }
+      : null,
   };
 }
