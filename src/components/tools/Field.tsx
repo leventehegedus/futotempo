@@ -1,7 +1,6 @@
 import { useId, type ComponentProps } from 'react';
 import { Input } from '@/components/ui/input';
 import { common } from '@/content/tools';
-import { cn } from '@/lib/utils';
 
 interface Props extends Omit<ComponentProps<typeof Input>, 'onChange' | 'value'> {
   label: string;
@@ -10,8 +9,8 @@ interface Props extends Omit<ComponentProps<typeof Input>, 'onChange' | 'value'>
   hint?: string;
   error?: string | null;
   optional?: boolean;
-  /** Keep room for a two-line message so showing an error does not change the height. */
-  reserveMessage?: boolean;
+  /** Longest error text this field can show: its space is kept free so an error does not change the height. */
+  reserveMessage?: string;
 }
 
 /** Labelled pill input with optional hint and error. */
@@ -42,10 +41,16 @@ export function Field({
         aria-describedby={describedBy || undefined}
         {...rest}
       />
-      {/* The error takes the hint's place; with reserveMessage the slot keeps two lines free
-          so an error does not resize the card (and the hero photo behind it). */}
+      {/* The error takes the hint's place. With reserveMessage a hidden copy of the error sits in
+          the same grid cell, so the slot is as tall as the error at any width and showing it
+          does not resize the card (and the hero photo behind it). */}
       {(hint || error || reserveMessage) && (
-        <div className={cn(reserveMessage && 'min-h-10')}>
+        <div className="grid *:[grid-area:1/1]">
+          {reserveMessage && (
+            <p aria-hidden="true" className="invisible text-sm font-medium">
+              {reserveMessage}
+            </p>
+          )}
           {error ? (
             <p id={`${id}-err`} role="alert" className="text-sm font-medium text-alert">
               {error}
