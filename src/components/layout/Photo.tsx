@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import type { PhotoSource } from '@/assets/photos';
 import { cn } from '@/lib/utils';
 import { useParallax } from '@/hooks/useParallax';
@@ -27,11 +28,48 @@ export function Photo({ src, className }: { src: PhotoSource; className?: string
   );
 }
 
-/** Full-bleed photo behind a dark hero band, darkened for legible white text, drifting on scroll. */
+/**
+ * Full-bleed photo behind a dark hero band, darkened for legible white text, drifting on scroll.
+ * The band (the parent section) and the photo keep their tallest height until the width
+ * changes, so a form that shrinks (fewer fields) neither shortens the band nor recrops the photo.
+ */
 export function HeroPhoto({ src }: { src: PhotoSource }) {
   const parallaxRef = useParallax<HTMLImageElement>(14);
+  const boxRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const box = boxRef.current;
+    const band = box?.parentElement;
+    if (!box || !band) return;
+    let width = -1;
+    let height = 0;
+    const observer = new ResizeObserver(([entry]) => {
+      if (!entry) return;
+      const r = entry.contentRect;
+      if (r.width !== width) {
+        // New width: let the band find its natural height again.
+        width = r.width;
+        band.style.minHeight = '';
+        height = band.offsetHeight;
+      } else if (r.height > height) {
+        height = r.height;
+      } else {
+        return;
+      }
+      band.style.minHeight = `${height}px`;
+      box.style.setProperty('--hero-photo-h', `${height}px`);
+    });
+    observer.observe(box);
+    return () => {
+      observer.disconnect();
+      band.style.minHeight = '';
+    };
+  }, []);
   return (
-    <div aria-hidden="true" className="photo-grain absolute! inset-0 -z-10 overflow-hidden">
+    <div
+      ref={boxRef}
+      aria-hidden="true"
+      className="photo-grain absolute! inset-0 -z-10 overflow-hidden"
+    >
       <picture>
         <source srcSet={src.webp} type="image/webp" />
         <img
@@ -40,7 +78,7 @@ export function HeroPhoto({ src }: { src: PhotoSource }) {
           alt=""
           fetchPriority="high"
           decoding="async"
-          className="hero-photo h-full w-full object-cover opacity-90"
+          className="hero-photo h-[var(--hero-photo-h,100%)] w-full object-cover opacity-90"
         />
       </picture>
       <div className="absolute inset-0 bg-gradient-to-r from-ink/90 via-ink/55 to-ink/10" />
