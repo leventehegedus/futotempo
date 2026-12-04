@@ -111,9 +111,9 @@ export default function HeartPage() {
               <strong>{t.notPaceZones}</strong> {t.influences} {common.noMedical}
             </Notice>
           </div>
-          <ol className="border-t border-ink/40">
+          <ol className="flex flex-col gap-3">
             {zones.map((z) => (
-              <li key={z.index} className="reveal border-b border-border">
+              <li key={z.index} className="reveal bg-card px-5 md:px-7">
                 <details className="group" open={z.index === 1}>
                   <summary className="grid cursor-pointer list-none grid-cols-[1fr_auto_auto] items-center gap-x-4 py-4 [&::-webkit-details-marker]:hidden">
                     <span className="flex flex-col gap-1">
