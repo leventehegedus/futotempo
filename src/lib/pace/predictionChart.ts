@@ -21,7 +21,11 @@ const PACE_STEPS = [5, 10, 15, 20, 30, 60, 120, 300];
  * Distance runs left to right on a linear scale from 0 km; pace runs top to bottom with the
  * fastest at the top. `yPct` is measured from the top.
  */
-export function predictionChart<S extends { points: readonly ChartPoint[] }>(series: readonly S[]) {
+export function predictionChart<S extends { points: readonly ChartPoint[] }>(
+  series: readonly S[],
+  /** A distance to mark on the x axis, such as the race the estimates start from. */
+  markMetres?: number,
+) {
   const all = series.flatMap((s) => s.points);
   const metres = all.map((p) => p.metres);
   const paces = all.map((p) => p.pace);
@@ -64,5 +68,6 @@ export function predictionChart<S extends { points: readonly ChartPoint[] }>(ser
     columns,
     xTicks,
     yTicks,
+    mark: markMetres === undefined ? null : { metres: markMetres, pct: xPct(markMetres) },
   };
 }

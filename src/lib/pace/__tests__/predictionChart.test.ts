@@ -55,6 +55,16 @@ describe('predictionChart', () => {
   });
 });
 
+describe('predictionChart mark', () => {
+  it('places a marked distance on the same linear scale, or none', () => {
+    expect(predictionChart([{ points }], 10000).mark).toEqual({
+      metres: 10000,
+      pct: (10000 / 42195) * 96,
+    });
+    expect(predictionChart([{ points }]).mark).toBeNull();
+  });
+});
+
 describe('PREDICTION_CHART_DISTANCES', () => {
   it('adds every 5 km from 20 to 40 km to the table distances, shortest first', () => {
     expect(PREDICTION_CHART_DISTANCES.map((d) => d.metres / 1000)).toEqual([

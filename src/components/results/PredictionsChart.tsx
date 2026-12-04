@@ -48,10 +48,17 @@ function Marker(p: { i: number; flagged?: boolean; big?: boolean; onDark?: boole
  * it. Columns instead of point targets, because the methods' points often overlap. The table
  * above holds the same numbers.
  */
-export function PredictionsChart({ series }: { series: PredictionSeries[] }) {
+export function PredictionsChart({
+  series,
+  markMetres,
+}: {
+  series: PredictionSeries[];
+  /** The race the estimates start from: a dashed vertical line. */
+  markMetres?: number;
+}) {
   const [hovered, setHovered] = useState<number | null>(null);
   const [pinned, setPinned] = useState<number | null>(null);
-  const chart = predictionChart(series);
+  const chart = predictionChart(series, markMetres);
   const active = hovered ?? pinned;
   const activeColumn = active === null ? undefined : chart.columns[active];
 
@@ -101,6 +108,22 @@ export function PredictionsChart({ series }: { series: PredictionSeries[] }) {
               style={{ top: `${t.pct}%` }}
             />
           ))}
+
+          {chart.mark && (
+            <span
+              className="pointer-events-none absolute inset-y-0 border-l-2 border-dashed border-orange"
+              style={{ left: `${chart.mark.pct}%` }}
+            >
+              <span
+                className={cn(
+                  'absolute top-1 bg-paper/80 px-1 text-xs whitespace-nowrap text-ink',
+                  chart.mark.pct > 70 ? 'right-1' : 'left-1',
+                )}
+              >
+                {hu.predictions.chartYourRace}: {raceLabel(chart.mark.metres)}
+              </span>
+            </span>
+          )}
 
           {activeColumn && (
             <span
