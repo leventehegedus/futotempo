@@ -1,4 +1,5 @@
 import { hu, zoneCopy } from '@/content/hu';
+import { WorkoutChart } from './WorkoutChart';
 import { PREDICTION_DISTANCES, formatKm, formatPace, type Split, type Zone } from '@/lib/pace';
 
 function distance(metres: number): string {
@@ -16,7 +17,7 @@ function time(s: Split): string {
 
 const FIELDS = ['purpose', 'feel', 'commonMistake', 'exampleWorkout'] as const;
 
-export function ZoneCard({ zone }: { zone: Zone }) {
+export function ZoneCard({ zone, zones }: { zone: Zone; zones: readonly Zone[] }) {
   const copy = zoneCopy[zone.id];
   const range = zone.paceFast !== zone.paceSlow;
   return (
@@ -62,6 +63,8 @@ export function ZoneCard({ zone }: { zone: Zone }) {
           </div>
         ))}
       </dl>
+
+      <WorkoutChart zone={zone.id} zones={zones} />
     </article>
   );
 }

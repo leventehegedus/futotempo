@@ -72,6 +72,9 @@ export const hu = {
       commonMistake: 'Gyakori hiba',
       exampleWorkout: 'Példaedzés',
     },
+    workoutChart: 'A példaedzés időben',
+    workoutChartNote: 'Szemléltető példa: minél magasabb az oszlop, annál gyorsabb a tempó.',
+    workoutChartTotal: 'Összesen',
     announce: 'Kész. Az eredmény, az edzéstempók és a várható idők lent olvashatók.',
   },
   predictions: {

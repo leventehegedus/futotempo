@@ -5,3 +5,4 @@ export * from './formulas';
 export * from './zones';
 export * from './paceTool';
 export * from './riegel';
+export * from './workout';

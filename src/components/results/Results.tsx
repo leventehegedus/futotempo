@@ -35,7 +35,7 @@ export function Results({ race, score, lowReliability, n, onNChange }: Props) {
         {lowReliability && <Notice status>{hu.warnings.lowReliability}</Notice>}
         <div className="flex flex-col gap-8">
           {zones.map((z) => (
-            <ZoneCard key={z.id} zone={z} />
+            <ZoneCard key={z.id} zone={z} zones={zones} />
           ))}
         </div>
       </Section>
