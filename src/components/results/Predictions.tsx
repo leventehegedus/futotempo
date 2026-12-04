@@ -4,6 +4,7 @@ import { buttonVariants } from '@/components/ui/button';
 import { DISCLAIMER, hu } from '@/content/hu';
 import { formatDecimal } from '@/lib/format';
 import {
+  PREDICTION_CHART_DISTANCES,
   PREDICTION_DISTANCES,
   RIEGEL,
   assessResult,
@@ -117,11 +118,24 @@ export function Predictions({ metres, seconds, n, onNChange }: Props) {
             </table>
           </div>
           <PredictionsChart
-            series={methods.map((m) => ({
-              id: m.id,
-              label: m.label,
-              points: m.values,
-            }))}
+            series={[
+              ...(hasScore
+                ? [
+                    {
+                      id: 'score',
+                      label: hu.predictions.scoreColumn,
+                      points: predictRaces(assessment.score, PREDICTION_CHART_DISTANCES),
+                    },
+                  ]
+                : []),
+              {
+                id: 'riegel',
+                label: hu.riegel.column,
+                points: riegelPredictions(metres, seconds, n, PREDICTION_CHART_DISTANCES).map(
+                  (r) => ({ ...r, flagged: !r.reliable }),
+                ),
+              },
+            ]}
           />
           {riegelWarn && <p className="text-sm">{hu.riegel.unreliable}</p>}
           <p className="text-sm font-medium">{DISCLAIMER}</p>

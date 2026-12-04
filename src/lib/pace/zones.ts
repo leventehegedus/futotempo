@@ -148,8 +148,11 @@ export interface Prediction {
 }
 
 /** Score-based race predictions for the standard distances. */
-export function predictRaces(s: number): Prediction[] {
-  return PREDICTION_DISTANCES.map(({ id, metres }) => {
+export function predictRaces(
+  s: number,
+  distances: readonly { id: string; metres: number }[] = PREDICTION_DISTANCES,
+): Prediction[] {
+  return distances.map(({ id, metres }) => {
     const seconds = predictTime(s, metres) * 60;
     return { id, metres, seconds, pace: (seconds * 1000) / metres };
   });

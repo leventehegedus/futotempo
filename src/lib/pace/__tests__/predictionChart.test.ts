@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { predictionChart } from '..';
+import { PREDICTION_CHART_DISTANCES, predictionChart } from '..';
 
 const points = [
   { metres: 1500, seconds: 300, pace: 200 },
@@ -11,11 +11,15 @@ describe('predictionChart', () => {
   const chart = predictionChart([{ id: 'a', points }]);
   const p = chart.series[0]!.plotted;
 
-  it('puts distance on a log scale, inset from the edges', () => {
-    expect(p[0]!.xPct).toBeCloseTo(4);
+  it('puts distance on a linear scale from 0 km, inset from the right edge', () => {
     expect(p[2]!.xPct).toBeCloseTo(96);
-    const expected = 4 + (Math.log(5000 / 1500) / Math.log(42195 / 1500)) * 92;
-    expect(p[1]!.xPct).toBeCloseTo(expected);
+    expect(p[0]!.xPct).toBeCloseTo((1500 / 42195) * 96);
+    expect(p[1]!.xPct).toBeCloseTo((5000 / 42195) * 96);
+  });
+
+  it('labels every 5 km and the longest distance, without crowding it', () => {
+    expect(chart.xTicks.map((t) => t.km)).toEqual([0, 5, 10, 15, 20, 25, 30, 35, 42.195]);
+    expect(chart.xTicks.at(-1)!.pct).toBeCloseTo(96);
   });
 
   it('puts the fastest pace at the top and keeps every point inside', () => {
@@ -48,5 +52,13 @@ describe('predictionChart', () => {
       expect(c.pct).toBeGreaterThan(c.fromPct);
       expect(c.pct).toBeLessThan(c.toPct);
     }
+  });
+});
+
+describe('PREDICTION_CHART_DISTANCES', () => {
+  it('adds every 5 km from 20 to 40 km to the table distances, shortest first', () => {
+    expect(PREDICTION_CHART_DISTANCES.map((d) => d.metres / 1000)).toEqual([
+      1.5, 3, 5, 10, 15, 20, 21.0975, 25, 30, 35, 40, 42.195,
+    ]);
   });
 });

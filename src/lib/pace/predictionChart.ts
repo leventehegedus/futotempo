@@ -8,25 +8,30 @@ export interface ChartPoint {
   flagged?: boolean;
 }
 
-/** Points sit this far in from the left and right edges, in percent. */
+/** The longest distance sits this far in from the right edge, in percent. */
 const X_INSET = 4;
+/** Distance labels every this many metres. */
+const X_TICK_METRES = 5000;
+/** A round label closer than this to the longest distance is dropped so the two don't touch. */
+const X_TICK_CLEARANCE_METRES = 3000;
 /** Pace tick steps (seconds per km); the first that gives at most five ticks is used. */
 const PACE_STEPS = [5, 10, 15, 20, 30, 60, 120, 300];
 
 /**
- * Distance runs left to right on a log scale (1500 m to the marathon would crowd on a linear
- * one); pace runs top to bottom with the fastest at the top. `yPct` is measured from the top.
+ * Distance runs left to right on a linear scale from 0 km; pace runs top to bottom with the
+ * fastest at the top. `yPct` is measured from the top.
  */
 export function predictionChart<S extends { points: readonly ChartPoint[] }>(series: readonly S[]) {
   const all = series.flatMap((s) => s.points);
   const metres = all.map((p) => p.metres);
   const paces = all.map((p) => p.pace);
-  const minLog = Math.log(Math.min(...metres));
-  const maxLog = Math.log(Math.max(...metres));
-  const xPct = (m: number) =>
-    maxLog === minLog
-      ? 50
-      : X_INSET + ((Math.log(m) - minLog) / (maxLog - minLog)) * (100 - 2 * X_INSET);
+  const maxMetres = Math.max(...metres);
+  const xPct = (m: number) => (m / maxMetres) * (100 - X_INSET);
+  const xTicks: { km: number; pct: number }[] = [];
+  for (let m = 0; m < maxMetres - X_TICK_CLEARANCE_METRES; m += X_TICK_METRES) {
+    xTicks.push({ km: m / 1000, pct: xPct(m) });
+  }
+  xTicks.push({ km: maxMetres / 1000, pct: xPct(maxMetres) });
 
   const minPace = Math.min(...paces);
   const maxPace = Math.max(...paces);
@@ -57,6 +62,7 @@ export function predictionChart<S extends { points: readonly ChartPoint[] }>(ser
       plotted: s.points.map((p) => ({ ...p, xPct: xPct(p.metres), yPct: yPct(p.pace) })),
     })),
     columns,
+    xTicks,
     yTicks,
   };
 }
