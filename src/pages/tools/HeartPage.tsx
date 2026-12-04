@@ -62,7 +62,7 @@ export default function HeartPage() {
           <Field
             label={t.age}
             inputMode="numeric"
-            reserveMessage
+            reserveMessage={t.errors.age}
             value={v.age}
             onChange={(age) => set({ age })}
             optional={v.max !== ''}
@@ -71,7 +71,8 @@ export default function HeartPage() {
           <Field
             label={t.rest}
             inputMode="numeric"
-            reserveMessage
+            // The longer of the two rest errors.
+            reserveMessage={t.errors.restNotBelowMax}
             value={v.rest}
             onChange={(r) => set({ rest: r })}
             optional={v.method === 'percentMax'}
@@ -87,7 +88,7 @@ export default function HeartPage() {
           <Field
             label={t.measuredMax}
             inputMode="numeric"
-            reserveMessage
+            reserveMessage={t.errors.max}
             value={v.max}
             onChange={(m) => set({ max: m })}
             optional
