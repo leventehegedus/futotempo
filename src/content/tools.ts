@@ -37,7 +37,7 @@ export const heartCopy = {
   lead: 'Az életkorodból vagy a mért maximális pulzusodból kiszámoljuk az öt pulzuszónádat.',
   age: 'Életkor (év)',
   rest: 'Nyugalmi pulzus',
-  restHint: 'Reggel, ébredés után, még fekve mérve. A Karvonen-módszerhez kell.',
+  restHint: 'Reggel, ébredés után, még fekve mérve.',
   measuredMax: 'Mért maximális pulzus',
   measuredMaxHint: 'Ha van terhelésből mért értéked, írd be; ilyenkor nem becsülünk.',
   method: 'Módszer',

@@ -69,23 +69,25 @@ export default function HeartPage() {
             optional={v.max !== ''}
             error={errors.includes('age') ? t.errors.age : null}
           />
-          <Field
-            label={t.rest}
-            inputMode="numeric"
-            // The longer of the two rest errors.
-            reserveMessage={t.errors.restNotBelowMax}
-            value={v.rest}
-            onChange={(r) => set({ rest: r })}
-            optional={v.method === 'percentMax'}
-            hint={t.restHint}
-            error={
-              errors.includes('rest')
-                ? t.errors.rest
-                : errors.includes('restNotBelowMax')
-                  ? t.errors.restNotBelowMax
-                  : null
-            }
-          />
+          {/* Only Karvonen uses the resting rate. */}
+          {v.method === 'karvonen' && (
+            <Field
+              label={t.rest}
+              inputMode="numeric"
+              // The longer of the two rest errors.
+              reserveMessage={t.errors.restNotBelowMax}
+              value={v.rest}
+              onChange={(r) => set({ rest: r })}
+              hint={t.restHint}
+              error={
+                errors.includes('rest')
+                  ? t.errors.rest
+                  : errors.includes('restNotBelowMax')
+                    ? t.errors.restNotBelowMax
+                    : null
+              }
+            />
+          )}
           <Field
             label={t.measuredMax}
             inputMode="numeric"

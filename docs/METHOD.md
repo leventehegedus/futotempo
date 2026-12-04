@@ -88,7 +88,7 @@ No published formula was found, and third-party pages describe the McMillan calc
 - **% of max** (default): `p · HRmax`. **Karvonen / heart rate reserve**: `HRrest + p · (HRmax − HRrest)`.
 - Five zones, `p` = 50–60, 60–70, 70–80, 80–90, 90–100 %. Rounded to whole bpm from the unrounded HRmax.
 - These heart rate zones are **not** the five pace zones; the app does not map one onto the other. Heat, caffeine and dehydration change heart rate. Not medical advice.
-- App limits (ours): adults 18–100 years, resting 30–110 bpm, maximum 100–230 bpm, resting below maximum.
+- App limits (ours): adults 18–100 years, resting 30–110 bpm, maximum 100–230 bpm, resting below maximum. Only inputs the calculation uses are asked for and checked: the resting rate for Karvonen only, the age only when no measured maximum is given.
 
 ## 9. Weather-adjusted pace (`src/lib/weather`)
 
