@@ -7,7 +7,6 @@ const base: WeatherFormInput = {
   pace: '',
   distance: '',
   session: 'continuous',
-  wind: '',
   sun: false,
   slippery: false,
 };
@@ -32,9 +31,9 @@ describe('evaluateWeatherForm', () => {
   });
 
   it('gives warnings without a temperature', () => {
-    expect(evaluateWeatherForm({ ...base, wind: '30', sun: true }).warnings).toEqual([
-      'wind',
+    expect(evaluateWeatherForm({ ...base, sun: true, slippery: true }).warnings).toEqual([
       'sun',
+      'slippery',
     ]);
   });
 

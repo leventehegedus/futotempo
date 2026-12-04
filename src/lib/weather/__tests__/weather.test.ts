@@ -77,21 +77,16 @@ describe('weather', () => {
   });
 
   it('switches warnings on from optional inputs only', () => {
-    expect(weatherWarnings({ tempC: 10, windKmh: null, fullSun: false, slippery: false })).toEqual(
-      [],
-    );
-    expect(weatherWarnings({ tempC: -2, windKmh: 25, fullSun: true, slippery: true })).toEqual([
-      'wind',
+    expect(weatherWarnings({ tempC: 10, fullSun: false, slippery: false })).toEqual([]);
+    expect(weatherWarnings({ tempC: -2, fullSun: true, slippery: true })).toEqual([
       'sun',
       'slippery',
       'cold',
     ]);
-    expect(weatherWarnings({ tempC: 0, windKmh: 0, fullSun: false, slippery: false })).toEqual([]);
+    expect(weatherWarnings({ tempC: 0, fullSun: false, slippery: false })).toEqual([]);
   });
 
-  it('warns without a temperature, e.g. wind only', () => {
-    expect(weatherWarnings({ tempC: null, windKmh: 30, fullSun: false, slippery: false })).toEqual([
-      'wind',
-    ]);
+  it('warns without a temperature, e.g. sun only', () => {
+    expect(weatherWarnings({ tempC: null, fullSun: true, slippery: false })).toEqual(['sun']);
   });
 });

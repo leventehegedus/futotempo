@@ -125,7 +125,7 @@ export const weatherCopy = {
   title: 'Tempó melegben – Tempózóna',
   titleLine1: 'Meleg van?',
   titleLine2: 'Igazítsd a tempót.',
-  lead: 'A hőmérsékletből és a páratartalomból megbecsüljük, mennyivel lassabban érdemes futnod. Szélre, erős napra, vagy csúszós talajra hőmérséklet nélkül is kapsz figyelmeztetést.',
+  lead: 'A hőmérsékletből és a páratartalomból megbecsüljük, mennyivel lassabban érdemes futnod. Erős napra vagy csúszós talajra hőmérséklet nélkül is kapsz figyelmeztetést.',
   temp: 'Hőmérséklet (°C)',
   rh: 'Relatív páratartalom (%)',
   pace: 'Tervezett tempó (perc/km)',
@@ -134,7 +134,6 @@ export const weatherCopy = {
   session: 'Edzés típusa',
   sessions: { continuous: 'Folyamatos', repetitions: 'Ismétlések' },
   optionalHeading: 'További körülmények',
-  wind: 'Szélsebesség (km/h)',
   sun: 'Erős napsütés',
   slippery: 'Csúszós talaj (hó, jég, sár)',
   errors: {
@@ -142,7 +141,6 @@ export const weatherCopy = {
     rh: 'A páratartalom 1 és 100 % között legyen.',
     pace: 'Így add meg: 5:00 (perc:másodperc kilométerenként).',
     distance: 'Kilométerben add meg, például 10 vagy 21,0975.',
-    wind: 'Adj meg 0 és 150 km/h közötti szélsebességet.',
   },
   resultsHeading: 'Becslés a mai körülményekre',
   slowdown: 'Várható lassulás',
@@ -160,7 +158,6 @@ export const weatherCopy = {
   noHeatInput:
     'Hőmérséklet, páratartalom és tempó nélkül lassulást nem számolunk, csak az alábbiakra figyelmeztetünk.',
   warnings: {
-    wind: 'Szélben a tempó nem mérvadó: szembeszélben lassabb, hátszélben gyorsabb leszel ugyanakkora erőfeszítéssel. Ilyenkor futás érzésre.',
     sun: 'Erős napon a test jobban melegszik, mint amit a hőmérséklet mutat. Számíts nagyobb lassulásra, válassz árnyékos útvonalat, és viselj sapkát.',
     slippery:
       'Csúszós talajon a biztonság fontosabb a tempónál. Rövidíts a lépéseiden, és a gyors részeket halaszd jobb időre.',

@@ -3,7 +3,7 @@
  * Dew point: Magnus formula, a = 17.62, b = 243.12 °C.
  * Slowdown: coach Mark Hadley's temperature + dew point chart, a coaching rule of
  * thumb, https://maximumperformancerunning.blogspot.com/2013/07/temperature-dew-point.html
- * Wind, sun, surface, cold and air quality give qualitative warnings only.
+ * Sun, surface and cold give qualitative warnings only.
  */
 
 const A = 17.62;
@@ -90,20 +90,18 @@ export function adjustPace(input: {
   };
 }
 
-export type WeatherWarning = 'wind' | 'sun' | 'slippery' | 'cold';
+export type WeatherWarning = 'sun' | 'slippery' | 'cold';
 
 /**
  * Qualitative warnings switched on by optional inputs. No percentages. Work without a
- * temperature too (wind only, for example); the cold warning needs one.
+ * temperature too (sun only, for example); the cold warning needs one.
  */
 export function weatherWarnings(input: {
   tempC: number | null;
-  windKmh: number | null;
   fullSun: boolean;
   slippery: boolean;
 }): WeatherWarning[] {
   const w: WeatherWarning[] = [];
-  if (input.windKmh !== null && input.windKmh > 0) w.push('wind');
   if (input.fullSun) w.push('sun');
   if (input.slippery) w.push('slippery');
   if (input.tempC !== null && input.tempC < 0) w.push('cold');
@@ -114,5 +112,4 @@ export function weatherWarnings(input: {
 export const WEATHER_LIMITS = {
   tempC: { min: -30, max: 50 },
   rh: { min: 1, max: 100 },
-  windKmh: { min: 0, max: 150 },
 } as const;
