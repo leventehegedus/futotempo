@@ -59,22 +59,47 @@ export const heartCopy = {
     {
       name: 'Nagyon könnyű',
       goal: 'Bemelegítés, levezetés és aktív pihenés. Alig érzed a terhelést.',
+      details: [
+        'Olyan könnyű, hogy közben folyékonyan, teljes mondatokban tudsz beszélgetni. A légzésed nyugodt, másnap sem érzed a nyomát.',
+        'Ide tartozik a bemelegítés, a levezetés, a kemény edzések utáni regeneráló kocogás és a pihenőnapi séta. Nem a fejlődés a célja, hanem hogy a szervezet könnyebben helyreálljon, és a mozgás közben se fáradj tovább.',
+        'Kezdő futóknál a futás és a séta váltakozása is gyakran ebben a zónában marad. Ha itt is nehezen tartod a pulzust, lassíts bátran, akár sétára.',
+      ],
     },
     {
       name: 'Könnyű, alapozó',
       goal: 'Az alap-állóképesség építése. Ebben telik a hosszú, nyugodt futások nagy része.',
+      details: [
+        'Kényelmes, beszélgetős tempó: még tudsz mondatokban beszélni, de érzed, hogy dolgozol. Sokan túl lassúnak érzik, és ezért gyorsabban futják a kelleténél.',
+        'Ez a zóna építi az alapot, amire minden későbbi edzés épül. A rendszeres, nyugodt futás erősíti a szívet, javítja az izmok oxigénfelhasználását, és hozzászoktatja az ízületeket, inakat a terheléshez. A szervezet itt tanulja a zsírt is hatékonyabban hasznosítani.',
+        'A heti futások többségét érdemes ebben a zónában tölteni: a hosszú futást és a könnyű napokat is. Kevés fáradtságot okoz, így marad erőd a keményebb edzésekre.',
+      ],
     },
     {
       name: 'Közepes',
       goal: 'Egyenletes, tempósabb aerob munka, amely a szívet és a keringést is jobban terheli.',
+      details: [
+        'Itt már csak rövidebb mondatokra futja, a légzésed mélyebb és ütemesebb. Kitartóan még tartható, de figyelmet kíván.',
+        'Javítja a keringés és a légzés hatékonyságát, és jól illeszkedik a hosszabb versenyek, például a maraton tempójához. Egy hosszú futás második felében is érdemes lehet rövidebb szakaszokat ebben a zónában futni.',
+        'Vigyázz, hogy ne ez legyen minden futásod alapértelmezett tempója: túl kemény ahhoz, hogy pihentessen, de nem elég kemény a nagyobb ingerhez. Ha a könnyű napjaid is ide csúsznak, könnyen felgyűlik a fáradtság.',
+      ],
     },
     {
       name: 'Kemény',
       goal: 'A versenytempó környéke. Itt tanulod hosszabban tartani a kemény, de még kontrollált terhelést.',
+      details: [
+        'Kemény, de kontrollált erőfeszítés: legfeljebb pár szót tudsz kinyögni, a légzésed szapora. Fejben is koncentrálni kell, hogy tartsd a tempót.',
+        'Ez a zóna azt a határt tolja feljebb, ameddig a szervezet még győzi eltakarítani a keletkező fáradtsági anyagokat. Így gyorsabb tempót tudsz hosszabb ideig fenntartani, ami a rövidebb és közepes távú versenyeken sokat számít.',
+        'Jellemző edzései a tempófutás és a hosszabb, rövid pihenőkkel futott ismétlések. Nagyobb terhelés, ezért hetente csak egy-két ilyen edzésnek van helye, könnyű napokkal körülvéve.',
+      ],
     },
     {
       name: 'Maximális',
       goal: 'Rövid, nagyon kemény szakaszok a gyorsaságért és a maximális oxigénfelvételért.',
+      details: [
+        'Majdnem maximális erőfeszítés: beszélni már nem tudsz, a légzésed kapkodó, és csak rövid ideig bírod. A pulzus ráadásul késve követi a terhelést, ezért egy rövid szakasz végére érhet csak fel ide.',
+        'Fejleszti a gyorsaságot, a maximális oxigénfelvételt és a futás erejét, és megtanít arra, hogy fáradtan is tartsd a technikát. A rövid, gyors ismétlések és a dombfutások tartoznak ide, hosszabb pihenőkkel.',
+        'A legnagyobb terhelés, ezért a legtöbb regenerációt is ez kívánja. Csak kipihenten, alapos bemelegítés után végezd, és kezdőként előbb építs biztos alapot a könnyebb zónákban. Ha bármilyen egészségügyi kérdésed van, előbb kérd orvos tanácsát.',
+      ],
     },
   ],
   notPaceZones:

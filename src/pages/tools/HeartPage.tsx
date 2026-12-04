@@ -1,3 +1,4 @@
+import { ChevronDownIcon } from 'lucide-react';
 import { photos } from '@/assets/photos';
 import { Section } from '@/components/layout/Section';
 import { Field } from '@/components/tools/Field';
@@ -105,27 +106,37 @@ export default function HeartPage() {
           </div>
           <ol className="border-t border-ink/40">
             {zones.map((z) => (
-              <li
-                key={z.index}
-                className="reveal grid grid-cols-[1fr_auto] items-center gap-x-4 border-b border-border py-4"
-              >
-                <span className="flex flex-col gap-1">
-                  <span className="text-sm text-muted">
-                    {t.zone(z.index)} · {z.lowPct}–{z.highPct}%
-                  </span>
-                  <span className="font-display text-2xl font-medium tracking-[-0.04em] md:text-3xl">
-                    {t.zoneInfo[z.index - 1]?.name}
-                  </span>
-                  <span className="text-[15px] leading-relaxed">
-                    {t.zoneInfo[z.index - 1]?.goal}
-                  </span>
-                </span>
-                <span className="font-display text-3xl whitespace-nowrap tabular-nums md:text-4xl">
-                  {z.low}–{z.high}
-                  <span className="ml-1 block text-right font-sans text-xs text-muted sm:inline sm:text-sm">
-                    {common.bpm}
-                  </span>
-                </span>
+              <li key={z.index} className="reveal border-b border-border">
+                <details className="group" open={z.index === 1}>
+                  <summary className="grid cursor-pointer list-none grid-cols-[1fr_auto_auto] items-center gap-x-4 py-4 [&::-webkit-details-marker]:hidden">
+                    <span className="flex flex-col gap-1">
+                      <span className="text-sm text-muted">
+                        {t.zone(z.index)} · {z.lowPct}–{z.highPct}%
+                      </span>
+                      <span className="font-display text-2xl font-medium tracking-[-0.04em] md:text-3xl">
+                        {t.zoneInfo[z.index - 1]?.name}
+                      </span>
+                      <span className="text-[15px] leading-relaxed">
+                        {t.zoneInfo[z.index - 1]?.goal}
+                      </span>
+                    </span>
+                    <span className="font-display text-3xl whitespace-nowrap tabular-nums md:text-4xl">
+                      {z.low}–{z.high}
+                      <span className="ml-1 block text-right font-sans text-xs text-muted sm:inline sm:text-sm">
+                        {common.bpm}
+                      </span>
+                    </span>
+                    <ChevronDownIcon
+                      aria-hidden
+                      className="size-5 transition-transform group-open:rotate-180"
+                    />
+                  </summary>
+                  <div className="flex max-w-prose flex-col gap-3 pb-5 text-[15px] leading-relaxed">
+                    {t.zoneInfo[z.index - 1]?.details.map((p) => (
+                      <p key={p}>{p}</p>
+                    ))}
+                  </div>
+                </details>
               </li>
             ))}
           </ol>
