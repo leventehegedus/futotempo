@@ -53,7 +53,11 @@ export function hrZones(method: HrMethod, hrMax: number, hrRest: number): HrZone
 
 export type HrInputError = 'age' | 'rest' | 'max' | 'restNotBelowMax';
 
-/** Validate inputs; returns the effective HRmax (measured if given, else Tanaka) or errors. */
+/**
+ * Validate only the inputs the calculation uses; returns the effective HRmax (measured if
+ * given, else Tanaka) or errors. Age is unused when a measured maximum is given, and the
+ * resting rate is used by Karvonen only, so neither can block a result it does not affect.
+ */
 export function resolveHrMax(input: {
   age: number | null;
   rest: number | null;
@@ -61,16 +65,14 @@ export function resolveHrMax(input: {
   method: HrMethod;
 }): { ok: true; hrMax: number; estimated: boolean } | { ok: false; errors: HrInputError[] } {
   const errors: HrInputError[] = [];
+  const karvonen = input.method === 'karvonen';
   if (input.measuredMax === null && !inRange(input.age, HR_LIMITS.age)) errors.push('age');
-  if (input.measuredMax !== null && input.age !== null && !inRange(input.age, HR_LIMITS.age))
-    errors.push('age');
   if (input.measuredMax !== null && !inRange(input.measuredMax, HR_LIMITS.max)) errors.push('max');
-  const needsRest = input.method === 'karvonen';
-  if ((needsRest || input.rest !== null) && !inRange(input.rest, HR_LIMITS.rest))
-    errors.push('rest');
+  if (karvonen && !inRange(input.rest, HR_LIMITS.rest)) errors.push('rest');
   if (errors.length) return { ok: false, errors };
 
   const hrMax = input.measuredMax ?? tanakaHrMax(input.age as number);
-  if (input.rest !== null && input.rest >= hrMax) return { ok: false, errors: ['restNotBelowMax'] };
+  if (karvonen && input.rest !== null && input.rest >= hrMax)
+    return { ok: false, errors: ['restNotBelowMax'] };
   return { ok: true, hrMax, estimated: input.measuredMax === null };
 }

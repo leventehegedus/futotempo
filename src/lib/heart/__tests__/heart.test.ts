@@ -61,6 +61,20 @@ describe('resolveHrMax', () => {
       errors: ['rest'],
     });
   });
+  it('ignores inputs the calculation does not use', () => {
+    // Percent of max never uses the resting rate.
+    expect(resolveHrMax({ age: 35, rest: 500, measuredMax: null, method: 'percentMax' })).toEqual({
+      ok: true,
+      hrMax: 183.5,
+      estimated: true,
+    });
+    // A measured maximum makes the age unused.
+    expect(resolveHrMax({ age: 5, rest: null, measuredMax: 190, method: 'percentMax' })).toEqual({
+      ok: true,
+      hrMax: 190,
+      estimated: false,
+    });
+  });
   it('requires resting below maximum', () => {
     expect(resolveHrMax({ age: null, rest: 105, measuredMax: 104, method: 'karvonen' })).toEqual({
       ok: false,
