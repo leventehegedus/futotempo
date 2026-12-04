@@ -15,8 +15,10 @@ import {
   riegelReliable,
 } from '@/lib/pace';
 import { raceLabel } from './labels';
+import { PredictionsChart } from './PredictionsChart';
 
 interface Cell {
+  metres: number;
   seconds: number;
   pace: number;
   flagged?: boolean;
@@ -114,6 +116,13 @@ export function Predictions({ metres, seconds, n, onNChange }: Props) {
               </tbody>
             </table>
           </div>
+          <PredictionsChart
+            series={methods.map((m) => ({
+              id: m.id,
+              label: m.label,
+              points: m.values,
+            }))}
+          />
           {riegelWarn && <p className="text-sm">{hu.riegel.unreliable}</p>}
           <p className="text-sm font-medium">{DISCLAIMER}</p>
         </div>
