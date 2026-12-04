@@ -85,6 +85,7 @@ export const hu = {
     scoreColumn: 'Oxigénmodell alapján',
     chartTitle: 'Tempó távonként',
     chartX: 'Táv (km)',
+    chartYourRace: 'A te távod',
     chartY: 'Tempó (perc/km)',
     chartHint: 'Vidd az egeret egy táv fölé, vagy koppints rá a részletekért.',
     lessReliable: 'kevésbé megbízható',
