@@ -147,6 +147,20 @@ export function paceTable(
   }));
 }
 
+/**
+ * The pace table with the runner's own (unrounded) pace added as a marked row, in pace order.
+ * A preset that would display the same second is replaced by it, so no pace shows twice.
+ */
+export function paceTableWithOwn(
+  ownPaceSec: number,
+  paces: readonly number[] = PACE_TABLE_PACES_SEC,
+) {
+  const merged = [...paces.filter((p) => p !== Math.round(ownPaceSec)), ownPaceSec].sort(
+    (a, b) => a - b,
+  );
+  return paceTable(merged).map((row) => ({ ...row, own: row.paceSec === ownPaceSec }));
+}
+
 /** The result as a race (metres, seconds) when its distance is inside the race limits. */
 export function raceFromPaceResult(
   r: PaceResult | null,

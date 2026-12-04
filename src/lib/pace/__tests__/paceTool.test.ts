@@ -3,6 +3,7 @@ import { formatDuration, parseDuration } from '../format';
 import {
   finishTimes,
   paceTable,
+  paceTableWithOwn,
   PACE_TABLE_PACES_SEC,
   raceFromPaceResult,
   solvePace,
@@ -99,6 +100,22 @@ describe('paceTable', () => {
     const row = rows.find((r) => r.paceSec === 300)!;
     const marathon = row.times.find((t) => t.km === 42.195)!;
     expect(formatDuration(marathon.seconds)).toBe('3:30:59');
+  });
+  it('adds the own pace as one marked row in pace order', () => {
+    const rows = paceTableWithOwn(305.5);
+    expect(rows).toHaveLength(PACE_TABLE_PACES_SEC.length + 1);
+    const i = rows.findIndex((r) => r.own);
+    expect(rows[i]?.paceSec).toBe(305.5);
+    expect(rows[i - 1]?.paceSec).toBe(300);
+    expect(rows[i + 1]?.paceSec).toBe(310);
+    expect(rows[i]?.times.find((t) => t.km === 10)?.seconds).toBeCloseTo(3055);
+  });
+  it('replaces a preset that would show the same second', () => {
+    const rows = paceTableWithOwn(300.2);
+    expect(rows).toHaveLength(PACE_TABLE_PACES_SEC.length);
+    expect(rows.filter((r) => Math.round(r.paceSec) === 300)).toEqual([
+      expect.objectContaining({ paceSec: 300.2, own: true }),
+    ]);
   });
 });
 
