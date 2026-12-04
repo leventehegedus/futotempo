@@ -99,7 +99,7 @@ export const weatherCopy = {
   title: 'Tempó melegben – Tempózóna',
   titleLine1: 'Meleg van?',
   titleLine2: 'Igazítsd a tempót.',
-  lead: 'A hőmérsékletből és a páratartalomból megbecsüljük, mennyivel lassabban érdemes futnod. Szélre, erős napra, csúszós talajra vagy rossz levegőre hőmérséklet nélkül is kapsz figyelmeztetést.',
+  lead: 'A hőmérsékletből és a páratartalomból megbecsüljük, mennyivel lassabban érdemes futnod. Szélre, erős napra, vagy csúszós talajra hőmérséklet nélkül is kapsz figyelmeztetést.',
   temp: 'Hőmérséklet (°C)',
   rh: 'Relatív páratartalom (%)',
   pace: 'Tervezett tempó (perc/km)',
@@ -111,9 +111,6 @@ export const weatherCopy = {
   wind: 'Szélsebesség (km/h)',
   sun: 'Erős napsütés',
   slippery: 'Csúszós talaj (hó, jég, sár)',
-  eaqi: 'Európai levegőminőségi index',
-  eaqiNone: 'Nincs megadva',
-  eaqiLevels: ['Jó', 'Elfogadható', 'Közepes', 'Rossz', 'Nagyon rossz', 'Rendkívül rossz'],
   errors: {
     temp: 'Adj meg −30 és 50 °C közötti hőmérsékletet.',
     rh: 'A páratartalom 1 és 100 % között legyen.',
@@ -142,13 +139,11 @@ export const weatherCopy = {
     slippery:
       'Csúszós talajon a biztonság fontosabb a tempónál. Rövidíts a lépéseiden, és a gyors részeket halaszd jobb időre.',
     cold: 'Fagypont alatt öltözz rétegesen, a bemelegítés legyen hosszabb, és a kemény szakaszok előtt hagyj időt az átmelegedésre.',
-    airQuality:
-      'Rossz levegőminőségnél érdemes rövidebb vagy könnyebb edzést tartani, esetleg beltérben futni. Ha légúti panaszod van, légy különösen óvatos.',
   },
   help: [
     'A harmatpontot a hőmérsékletből és a relatív páratartalomból számoljuk (Magnus-képlet). Minél magasabb, annál nehezebben hűl a tested.',
     'A hőmérsékletet és a harmatpontot (°C) összeadjuk, ebből olvassuk ki a lassulás tartományát.',
-    'A szél, a napsütés, a csúszós talaj, a hideg és a levegőminőség csak figyelmeztetést kapcsol be; ezekre nem számolunk százalékot.',
+    'A szél, a napsütés, a csúszós talaj, és a hideg csak figyelmeztetést kapcsol be; ezekre nem számolunk százalékot.',
   ],
   sources: [
     {

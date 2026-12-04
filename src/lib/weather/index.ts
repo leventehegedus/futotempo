@@ -90,10 +90,7 @@ export function adjustPace(input: {
   };
 }
 
-export type WeatherWarning = 'wind' | 'sun' | 'slippery' | 'cold' | 'airQuality';
-
-/** European air quality index bands from which a caution is shown (ours: "moderate" or worse). */
-export const EAQI_CAUTION_FROM = 3;
+export type WeatherWarning = 'wind' | 'sun' | 'slippery' | 'cold';
 
 /**
  * Qualitative warnings switched on by optional inputs. No percentages. Work without a
@@ -104,14 +101,12 @@ export function weatherWarnings(input: {
   windKmh: number | null;
   fullSun: boolean;
   slippery: boolean;
-  eaqi: number | null;
 }): WeatherWarning[] {
   const w: WeatherWarning[] = [];
   if (input.windKmh !== null && input.windKmh > 0) w.push('wind');
   if (input.fullSun) w.push('sun');
   if (input.slippery) w.push('slippery');
   if (input.tempC !== null && input.tempC < 0) w.push('cold');
-  if (input.eaqi !== null && input.eaqi >= EAQI_CAUTION_FROM) w.push('airQuality');
   return w;
 }
 
@@ -120,5 +115,4 @@ export const WEATHER_LIMITS = {
   tempC: { min: -30, max: 50 },
   rh: { min: 1, max: 100 },
   windKmh: { min: 0, max: 150 },
-  eaqi: { min: 1, max: 6 },
 } as const;

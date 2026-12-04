@@ -1,4 +1,3 @@
-import { useId } from 'react';
 import { photos } from '@/assets/photos';
 import { Section } from '@/components/layout/Section';
 import { Field } from '@/components/tools/Field';
@@ -22,11 +21,9 @@ const EMPTY: WeatherFormInput = {
   wind: '',
   sun: false,
   slippery: false,
-  eaqi: '',
 };
 
 export default function WeatherPage() {
-  const id = useId();
   const [v, set, reset] = useFormState(EMPTY);
 
   const { errors: err, adjusted: r, warnings } = evaluateWeatherForm(v);
@@ -115,24 +112,6 @@ export default function WeatherPage() {
               checked={v.slippery}
               onChange={(slippery) => set({ slippery })}
             />
-            <div className="flex flex-col gap-2">
-              <label htmlFor={`${id}-eaqi`} className="label-mono">
-                {t.eaqi}
-              </label>
-              <select
-                id={`${id}-eaqi`}
-                value={v.eaqi}
-                onChange={(e) => set({ eaqi: e.target.value })}
-                className="h-12 w-full cursor-pointer rounded-none border border-input bg-transparent px-5 text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
-              >
-                <option value="">{t.eaqiNone}</option>
-                {t.eaqiLevels.map((name, i) => (
-                  <option key={name} value={i + 1}>
-                    {i + 1} – {name}
-                  </option>
-                ))}
-              </select>
-            </div>
           </fieldset>
         </div>
       }

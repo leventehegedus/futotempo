@@ -20,8 +20,6 @@ export interface WeatherFormInput {
   wind: string;
   sun: boolean;
   slippery: boolean;
-  /** Selected air quality level ("" when not given). */
-  eaqi: string;
 }
 
 export interface WeatherFormResult {
@@ -36,7 +34,6 @@ export function evaluateWeatherForm(v: WeatherFormInput): WeatherFormResult {
   const pace = parseClock(v.pace);
   const distance = v.distance.trim() === '' ? null : parseKm(v.distance);
   const wind = v.wind.trim() === '' ? null : parseNumber(v.wind);
-  const eaqi = v.eaqi === '' ? null : Number(v.eaqi);
 
   const errors = {
     temp: invalidInput(v.temp, temp, WEATHER_LIMITS.tempC),
@@ -56,10 +53,10 @@ export function evaluateWeatherForm(v: WeatherFormInput): WeatherFormResult {
           session: v.session,
         })
       : null;
-  // Warnings need no temperature: wind, sun, surface or air quality alone are enough.
+  // Warnings need no temperature: wind, sun or surface alone are enough.
   const warnings =
     !errors.temp && !errors.wind
-      ? weatherWarnings({ tempC: temp, windKmh: wind, fullSun: v.sun, slippery: v.slippery, eaqi })
+      ? weatherWarnings({ tempC: temp, windKmh: wind, fullSun: v.sun, slippery: v.slippery })
       : [];
 
   return { errors, adjusted, warnings };
