@@ -111,7 +111,7 @@ No published formula was found, and third-party pages describe the McMillan calc
 
 Band upper limits are the boundaries for decimals. Adjusted pace = pace × (1 + slowdown); the app shows the **range** of paces and finish times. Repetition sessions use half the percentage (source: the body cools between repeats). Check: the source's own example (74 + 71 = 145, i.e. 45 °C) gives 3–4.5 %, 7:00 → 7:13–7:19.
 
-- **Wind, strong sun, slippery surface, cold (below 0 °C) and air quality**: qualitative warnings only, no percentages. They work without a temperature (for example wind alone); the cold warning needs one. Air quality uses the European air quality index levels 1–6; a caution is shown from level 3 ("moderate") up (our choice).
+- **Strong sun, slippery surface and cold (below 0 °C)**: qualitative warnings only, no percentages. They work without a temperature (for example strong sun alone); the cold warning needs one. Wind is not part of this tool (removed 2026-12-04); the separate wind tool covers it.
 - **Live weather**: manual entry is the default. An Open-Meteo adapter exists behind a build flag that is off (see `docs/PROVIDERS.md`).
 
 ## 10. VO2max estimates (`src/lib/vo2max`)

@@ -18,7 +18,6 @@ const EMPTY: WeatherFormInput = {
   pace: '',
   distance: '',
   session: 'continuous',
-  wind: '',
   sun: false,
   slippery: false,
 };
@@ -98,14 +97,6 @@ export default function WeatherPage() {
             <p aria-hidden="true" className="text-sm font-medium">
               {t.optionalHeading}
             </p>
-            <Field
-              label={t.wind}
-              inputMode="decimal"
-              optional
-              value={v.wind}
-              onChange={(x) => set({ wind: x })}
-              error={err.wind ? t.errors.wind : null}
-            />
             <CheckboxField label={t.sun} checked={v.sun} onChange={(sun) => set({ sun })} />
             <CheckboxField
               label={t.slippery}

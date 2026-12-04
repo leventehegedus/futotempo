@@ -17,13 +17,12 @@ export interface WeatherFormInput {
   pace: string;
   distance: string;
   session: SessionType;
-  wind: string;
   sun: boolean;
   slippery: boolean;
 }
 
 export interface WeatherFormResult {
-  errors: Record<'temp' | 'rh' | 'pace' | 'distance' | 'wind', boolean>;
+  errors: Record<'temp' | 'rh' | 'pace' | 'distance', boolean>;
   adjusted: AdjustedPace | null;
   warnings: WeatherWarning[];
 }
@@ -33,14 +32,12 @@ export function evaluateWeatherForm(v: WeatherFormInput): WeatherFormResult {
   const rh = parseNumber(v.rh);
   const pace = parseClock(v.pace);
   const distance = v.distance.trim() === '' ? null : parseKm(v.distance);
-  const wind = v.wind.trim() === '' ? null : parseNumber(v.wind);
 
   const errors = {
     temp: invalidInput(v.temp, temp, WEATHER_LIMITS.tempC),
     rh: invalidInput(v.rh, rh, WEATHER_LIMITS.rh),
     pace: v.pace.trim() !== '' && !(pace !== null && pace > 0),
     distance: v.distance.trim() !== '' && distance === null,
-    wind: invalidInput(v.wind, wind, WEATHER_LIMITS.windKmh),
   };
   const valid = !Object.values(errors).some(Boolean);
   const adjusted =
@@ -53,11 +50,10 @@ export function evaluateWeatherForm(v: WeatherFormInput): WeatherFormResult {
           session: v.session,
         })
       : null;
-  // Warnings need no temperature: wind, sun or surface alone are enough.
-  const warnings =
-    !errors.temp && !errors.wind
-      ? weatherWarnings({ tempC: temp, windKmh: wind, fullSun: v.sun, slippery: v.slippery })
-      : [];
+  // Warnings need no temperature: sun or surface alone are enough.
+  const warnings = !errors.temp
+    ? weatherWarnings({ tempC: temp, fullSun: v.sun, slippery: v.slippery })
+    : [];
 
   return { errors, adjusted, warnings };
 }
