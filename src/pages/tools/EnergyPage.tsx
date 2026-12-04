@@ -43,6 +43,7 @@ export default function EnergyPage() {
       help={t.help}
       sources={t.sources}
       onClear={reset}
+      invalid={Object.values(err).some(Boolean)}
       announce={announce}
       form={
         <div className="flex flex-col gap-5">

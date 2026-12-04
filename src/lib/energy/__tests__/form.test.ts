@@ -47,7 +47,23 @@ describe('evaluateEnergyForm', () => {
   });
 
   it('flags typed values outside the limits', () => {
-    const r = evaluateEnergyForm({ ...base, weight: '5', hr: 'abc', duration: 'x' });
+    const r = evaluateEnergyForm({
+      ...base,
+      mode: 'heartRate',
+      weight: '5',
+      hr: 'abc',
+      duration: 'x',
+    });
     expect(r.errors).toMatchObject({ weight: true, hr: true, duration: true, age: false });
+  });
+
+  it('ignores invalid fields of the hidden mode', () => {
+    expect(evaluateEnergyForm({ ...base, age: '5', hr: 'abc' }).errors).toMatchObject({
+      age: false,
+      hr: false,
+    });
+    expect(evaluateEnergyForm({ ...base, mode: 'heartRate', distance: 'x' }).errors.distance).toBe(
+      false,
+    );
   });
 });
