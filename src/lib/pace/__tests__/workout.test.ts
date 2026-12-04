@@ -27,7 +27,10 @@ describe('workoutTimeline', () => {
       ['interval', 600, 600 + 0.8 * 245],
       ['easy', 796, 916],
     ]);
-    expect(s[1]).toMatchObject({ paceFast: 240, paceSlow: 250 });
+    expect(s[1]).toMatchObject({ paceFast: 240, paceSlow: 250, kmMin: 0.8, kmMax: 0.8 });
+    // A timed step covers a distance range: 600 s at 370–330 s/km.
+    expect(s[0]?.kmMin).toBeCloseTo(600 / 370);
+    expect(s[0]?.kmMax).toBeCloseTo(600 / 330);
   });
 
   it('skips steps whose zone is unknown', () => {

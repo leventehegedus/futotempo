@@ -10,6 +10,9 @@ export interface WorkoutSegment {
   /** Pace range of the step's zone, seconds per km, unrounded. */
   paceFast: number;
   paceSlow: number;
+  /** Distance covered, km: exact for a distance step, else the range the pace range gives. */
+  kmMin: number;
+  kmMax: number;
 }
 
 /** `n` work steps with a rest step between them (none after the last). */
@@ -37,6 +40,8 @@ export function workoutTimeline(steps: readonly WorkoutStep[], zones: readonly Z
       endSec: t + seconds,
       paceFast: z.paceFast,
       paceSlow: z.paceSlow,
+      kmMin: 'metres' in step ? step.metres / 1000 : seconds / z.paceSlow,
+      kmMax: 'metres' in step ? step.metres / 1000 : seconds / z.paceFast,
     });
     t += seconds;
   }
