@@ -10,7 +10,7 @@ export function Photo({ src, className }: { src: PhotoSource; className?: string
   const parallaxRef = useParallax<HTMLImageElement>(12);
   return (
     <div className={cn('plus-corners', className)}>
-      <div className="photo-reveal h-full w-full overflow-hidden bg-ink">
+      <div className="photo-reveal photo-grain h-full w-full overflow-hidden bg-ink">
         <picture>
           <source srcSet={src.webp} type="image/webp" />
           <img
@@ -31,7 +31,7 @@ export function Photo({ src, className }: { src: PhotoSource; className?: string
 export function HeroPhoto({ src }: { src: PhotoSource }) {
   const parallaxRef = useParallax<HTMLImageElement>(14);
   return (
-    <div aria-hidden="true" className="absolute inset-0 -z-10 overflow-hidden">
+    <div aria-hidden="true" className="photo-grain absolute! inset-0 -z-10 overflow-hidden">
       <picture>
         <source srcSet={src.webp} type="image/webp" />
         <img

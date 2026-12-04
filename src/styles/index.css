@@ -54,6 +54,10 @@
   body {
     @apply bg-paper font-sans font-normal text-ink antialiased;
   }
+  /* Every photo is shown in black and white (owner decision, 2026-12-04). */
+  img {
+    filter: grayscale(1);
+  }
   h1,
   h2,
   h3 {
@@ -171,6 +175,19 @@
   }
   &::after {
     right: -0.4rem;
+  }
+}
+/* Fine film grain over a photo box: inline SVG noise, so no extra request. */
+@utility photo-grain {
+  position: relative;
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.18;
+    mix-blend-mode: overlay;
   }
 }
 @utility container-page {
