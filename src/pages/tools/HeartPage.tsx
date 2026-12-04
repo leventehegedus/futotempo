@@ -15,7 +15,7 @@ import { useFormState } from '@/hooks/useFormState';
 /** One decorative photo per zone, calm to fast. */
 const ZONE_PHOTOS = [photos.dusk, photos.pair, photos.street, photos.crowd, photos.shoe];
 
-const EMPTY = { age: '', rest: '', max: '', method: 'percentMax' as HrMethod };
+const EMPTY = { age: '', rest: '', max: '', method: 'karvonen' as HrMethod };
 
 export default function HeartPage() {
   const [v, set, reset] = useFormState(EMPTY);
@@ -54,8 +54,8 @@ export default function HeartPage() {
           <Segmented
             legend={t.method}
             options={[
-              { value: 'percentMax', label: t.methods.percentMax },
               { value: 'karvonen', label: t.methods.karvonen },
+              { value: 'percentMax', label: t.methods.percentMax },
             ]}
             value={v.method}
             onChange={(method) => set({ method })}
