@@ -2,22 +2,27 @@ import type { PhotoSource } from '@/assets/photos';
 import { cn } from '@/lib/utils';
 import { useParallax } from '@/hooks/useParallax';
 
-/** Decorative photo that opens from a clip mask and drifts (parallax) while scrolled past. */
+/**
+ * Decorative photo with "+" marks on its top corners; it opens from a clip mask and drifts
+ * (parallax) while scrolled past. The marks sit on the outer box so the clip cannot hide them.
+ */
 export function Photo({ src, className }: { src: PhotoSource; className?: string }) {
   const parallaxRef = useParallax<HTMLImageElement>(12);
   return (
-    <div className={cn('photo-reveal overflow-hidden bg-ink', className)}>
-      <picture>
-        <source srcSet={src.webp} type="image/webp" />
-        <img
-          ref={parallaxRef}
-          src={src.jpg}
-          alt=""
-          loading="lazy"
-          decoding="async"
-          className="h-full w-full object-cover"
-        />
-      </picture>
+    <div className={cn('plus-corners', className)}>
+      <div className="photo-reveal h-full w-full overflow-hidden bg-ink">
+        <picture>
+          <source srcSet={src.webp} type="image/webp" />
+          <img
+            ref={parallaxRef}
+            src={src.jpg}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            className="h-full w-full object-cover"
+          />
+        </picture>
+      </div>
     </div>
   );
 }
