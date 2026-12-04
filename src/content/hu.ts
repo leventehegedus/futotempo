@@ -83,6 +83,11 @@ export const hu = {
     time: 'Idő',
     pace: 'Tempó',
     scoreColumn: 'Oxigénmodell alapján',
+    chartTitle: 'Tempó távonként',
+    chartX: 'Táv (km)',
+    chartY: 'Tempó (perc/km)',
+    chartHint: 'Vidd az egeret egy táv fölé, vagy koppints rá a részletekért.',
+    lessReliable: 'kevésbé megbízható',
     note: 'Ezek az idők azt feltételezik, hogy a céltávra megfelelően felkészültél. Rövid versenyből számolva a maratoni becslés általában túl optimista.',
   },
   /** Words in the looping band above the footer (shown uppercase). */
