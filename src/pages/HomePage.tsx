@@ -153,7 +153,7 @@ export function HomePage() {
       </div>
 
       {/* Decorative photo pair between the calculator and the method section. */}
-      <div aria-hidden="true" className="container-page grid gap-3 pb-20 md:grid-cols-3 md:pb-32">
+      <div aria-hidden="true" className="container-page grid gap-5 pb-20 md:grid-cols-3 md:pb-32">
         <Photo src={photos.street} className="aspect-[3/2] md:col-span-2" />
         <Photo src={photos.shoe} className="aspect-[3/2] md:aspect-auto" />
       </div>
