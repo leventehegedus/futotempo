@@ -202,13 +202,13 @@ export function PredictionsChart({ series }: { series: PredictionSeries[] }) {
           aria-hidden="true"
           className="relative col-start-2 h-5 text-xs text-muted tabular-nums"
         >
-          {chart.columns.map((c) => (
+          {chart.xTicks.map((t) => (
             <span
-              key={c.metres}
+              key={t.km}
               className="absolute top-1 -translate-x-1/2 whitespace-nowrap"
-              style={{ left: `${c.pct}%` }}
+              style={{ left: `${t.pct}%` }}
             >
-              {formatKm(c.km, 1)}
+              {formatKm(t.km, 1)}
             </span>
           ))}
         </div>

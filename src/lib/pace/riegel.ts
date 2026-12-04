@@ -16,8 +16,13 @@ export function riegelReliable(seconds: number): boolean {
 }
 
 /** Riegel estimates for the standard prediction distances, from metres and seconds. */
-export function riegelPredictions(metres: number, seconds: number, n: number) {
-  return PREDICTION_DISTANCES.map(({ id, metres: d2 }) => {
+export function riegelPredictions(
+  metres: number,
+  seconds: number,
+  n: number,
+  distances: readonly { id: string; metres: number }[] = PREDICTION_DISTANCES,
+) {
+  return distances.map(({ id, metres: d2 }) => {
     const s = riegel(metres, seconds, d2, n);
     return { id, metres: d2, seconds: s, pace: (s * 1000) / d2, reliable: riegelReliable(s) };
   });

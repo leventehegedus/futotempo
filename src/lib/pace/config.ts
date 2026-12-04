@@ -53,6 +53,12 @@ export const PREDICTION_DISTANCES = [
   { id: 'marathon', metres: 42195 },
 ] as const;
 
+/** Distances in the predictions chart: the table's, plus every 5 km from 20 to 40 km. */
+export const PREDICTION_CHART_DISTANCES = [
+  ...PREDICTION_DISTANCES,
+  ...[20, 25, 30, 35, 40].map((km) => ({ id: `${km}k`, metres: km * 1000 })),
+].sort((a, b) => a.metres - b.metres);
+
 /** Example distances shown per zone, in metres, three per zone, shortest first. */
 export const ZONE_SPLITS = {
   easy: [5000, 10000, 15000],
