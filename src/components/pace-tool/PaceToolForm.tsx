@@ -102,8 +102,13 @@ export function PaceToolForm({ state, result, onChange, onClear, onSubmit }: Pro
                 {hu.paceTool.errors[f]}
               </p>
             )}
-            {f === 'distance' && !calculated && (
-              <div role="group" aria-label={hu.paceTool.presets} className="flex flex-wrap gap-1.5">
+            {f === 'distance' && (
+              // Hidden, not removed, when calculated: keeps the card (and hero photo) from resizing.
+              <div
+                role="group"
+                aria-label={hu.paceTool.presets}
+                className={cn('flex flex-wrap gap-1.5', calculated && 'invisible')}
+              >
                 {FINISH_DISTANCES.map((d) => (
                   <button
                     key={d.id}
