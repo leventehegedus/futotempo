@@ -77,9 +77,9 @@ Decisions made while building, with reasons. Items marked **Open** need the owne
 - **Keytel coefficients unverified**: the PubMed abstract (fetched through NCBI E-utilities) gives the study population but not the equations; the full paper is paywalled. The coefficients from the build prompt are used as given, and the UI flags inputs outside the studied population (18–45 years, 47–120 kg).
 - **Keytel "out of range"** means a non-positive gross or net result; the app shows no number then. Inputs outside the study population still get a result, with a warning.
 - **Wind warning** turns on whenever a wind speed above 0 is entered. Any threshold would be invented.
-- **Air quality caution from EAQI level 3** ("moderate") upward; levels 1–2 get no caution. Our choice.
+- **Air quality input removed** (2026-12-04, owner decision): the weather tool no longer asks for the European air quality index and shows no air quality caution.
 - **Input limits** for the new tools (ages, bpm, kg, minutes) are ours, set to plausible adult ranges.
-- **Weather provider**: interface in `src/services/weather/provider.ts`, Open-Meteo adapter in `openMeteo.ts` (temperature, humidity, wind; sends only rounded coordinates). Off unless built with `VITE_WEATHER_PROVIDER=open-meteo`. Air quality is not fetched by the adapter; the index stays a manual input.
+- **Weather provider**: interface in `src/services/weather/provider.ts`, Open-Meteo adapter in `openMeteo.ts` (temperature, humidity, wind; sends only rounded coordinates). Off unless built with `VITE_WEATHER_PROVIDER=open-meteo`.
 
 ## Release 2: tool pages
 

@@ -10,7 +10,6 @@ const base: WeatherFormInput = {
   wind: '',
   sun: false,
   slippery: false,
-  eaqi: '',
 };
 
 describe('evaluateWeatherForm', () => {
