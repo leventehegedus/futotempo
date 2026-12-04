@@ -57,8 +57,10 @@ describe('predictionChart', () => {
 
 describe('predictionChart mark', () => {
   it('places a marked distance on the same linear scale, or none', () => {
-    expect(predictionChart([{ points }], 10000).mark).toEqual({
+    expect(predictionChart([{ points }], { metres: 10000, seconds: 2700 }).mark).toEqual({
       metres: 10000,
+      seconds: 2700,
+      pace: 270,
       pct: (10000 / 42195) * 96,
     });
     expect(predictionChart([{ points }]).mark).toBeNull();

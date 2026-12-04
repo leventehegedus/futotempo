@@ -118,7 +118,7 @@ export function Predictions({ metres, seconds, n, onNChange }: Props) {
             </table>
           </div>
           <PredictionsChart
-            markMetres={metres}
+            mark={{ metres, seconds }}
             series={[
               ...(hasScore
                 ? [
