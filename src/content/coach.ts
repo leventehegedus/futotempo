@@ -6,11 +6,11 @@ export const coach = {
   name: 'Hegedüs Levente',
   heading: 'Segítsek a felkészülésben?',
   intro:
-    'Hegedüs Levente vagyok, futó és futóedző. A maratont 3 órán belül futottam. Ha a tempók mellé személyre szabott segítséget is szeretnél, írj nekem, és beszéljük át a céljaidat.',
+    'Hegedüs Levente vagyok, futó és okleveles futóedző. A maratont 2 óra 50 percen, a félmaratont 1 óra 20 percen belül futottam. Ha a tempók mellé személyre szabott segítséget is szeretnél, írj nekem, és beszéljük át a céljaidat.',
   buttonLabel: 'Írj nekem',
   emailSubject: 'Edzői érdeklődés',
   // TODO: replace dummy email with the real contact before release
-  contact: 'pelda@example.com',
+  contact: 'levi.hegedus92@gmail.com',
   /** The "Edzéstervezés" page. */
   page: {
     title: 'Edzéstervezés – Tempózóna',
