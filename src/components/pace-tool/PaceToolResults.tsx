@@ -1,5 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { cn } from '@/lib/utils';
+import { photos } from '@/assets/photos';
+import { Photo } from '@/components/layout/Photo';
 import { NumberedList } from '@/components/layout/NumberedList';
 import { Section } from '@/components/layout/Section';
 import { CheckboxField } from '@/components/ui/checkbox-field';
@@ -154,6 +156,7 @@ export function PaceToolResults(p: Props) {
               </div>
             ))}
           </dl>
+          <Photo src={photos.pair} className="mt-4 aspect-[4/3]" />
         </Section>
       </div>
 

@@ -1,4 +1,6 @@
 import { useId } from 'react';
+import { photos } from '@/assets/photos';
+import { Photo } from '@/components/layout/Photo';
 import { Section } from '@/components/layout/Section';
 import { buttonVariants } from '@/components/ui/button';
 import { DISCLAIMER, hu } from '@/content/hu';
@@ -195,6 +197,7 @@ export function Predictions({ metres, seconds, n, onNChange }: Props) {
             </a>
             <p className="text-xs text-muted">{hu.mcmillan.notAffiliated}</p>
           </aside>
+          <Photo src={photos.crowd} className="mt-4 aspect-[4/3]" />
         </div>
       </div>
     </Section>
