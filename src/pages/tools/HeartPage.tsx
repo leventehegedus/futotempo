@@ -62,6 +62,7 @@ export default function HeartPage() {
           <Field
             label={t.age}
             inputMode="numeric"
+            reserveMessage
             value={v.age}
             onChange={(age) => set({ age })}
             optional={v.max !== ''}
@@ -70,6 +71,7 @@ export default function HeartPage() {
           <Field
             label={t.rest}
             inputMode="numeric"
+            reserveMessage
             value={v.rest}
             onChange={(r) => set({ rest: r })}
             optional={v.method === 'percentMax'}
@@ -85,6 +87,7 @@ export default function HeartPage() {
           <Field
             label={t.measuredMax}
             inputMode="numeric"
+            reserveMessage
             value={v.max}
             onChange={(m) => set({ max: m })}
             optional
@@ -108,9 +111,9 @@ export default function HeartPage() {
               <strong>{t.notPaceZones}</strong> {t.influences} {common.noMedical}
             </Notice>
           </div>
-          <ol className="border-t border-ink/40">
+          <ol className="flex flex-col gap-3">
             {zones.map((z) => (
-              <li key={z.index} className="reveal border-b border-border">
+              <li key={z.index} className="reveal bg-card px-5 md:px-7">
                 <details className="group" open={z.index === 1}>
                   <summary className="grid cursor-pointer list-none grid-cols-[1fr_auto_auto] items-center gap-x-4 py-4 [&::-webkit-details-marker]:hidden">
                     <span className="flex flex-col gap-1">
