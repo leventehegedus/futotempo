@@ -274,13 +274,20 @@ export const gradientCopy = {
   title: 'Lejtőkalkulátor – Tempózóna',
   titleLine1: 'Mennyit ér a tempód',
   titleLine2: 'dombon?',
-  lead: 'Emelkedőn ugyanahhoz a tempóhoz több erőfeszítés kell, lejtőn kevesebb. Add meg a tempódat és a lejtő meredekségét, megmutatjuk, mekkora erőfeszítésnek felel meg mindez sík terepen.',
+  lead: 'Emelkedőn ugyanahhoz a tempóhoz több erőfeszítés kell, lejtőn kevesebb. Add meg a tempódat és azt, mennyit emelkedsz vagy ereszkedsz, megmutatjuk, mekkora erőfeszítésnek felel meg mindez sík terepen.',
   pace: 'Tempó (perc/km)',
   pacePlaceholder: 'pl. 5:00',
+  mode: 'Mit adsz meg?',
+  modes: { elevation: 'Szintkülönbség 1 km-en', slope: 'Lejtő meredeksége' },
+  elevation: 'Szintkülönbség 1 km-en (m)',
+  elevationShort: 'Szintkülönbség',
+  elevationHint:
+    'Ennyi métert emelkedsz (pozitív) vagy ereszkedsz (negatív) egy kilométeren, például 60 vagy −40. Hullámzó útvonalon a teljes emelkedés nagyobb, mint a tényleges lejtés: egyenletes emelkedőhöz vagy lejtőhöz való.',
   gradient: 'Lejtő (%)',
   gradientHint: 'Emelkedőnél pozitív, lejtőnél negatív szám, például 6 vagy −4.',
   errors: {
     pace: 'Így add meg: 5:00 (perc:másodperc kilométerenként), 2:00 és 15:00 között.',
+    elevation: 'Adj meg −450 és 450 közötti értéket méterben.',
     gradient: 'Adj meg −45 és 45 közötti meredekséget (százalékban).',
   },
   inputsHeading: 'A megadott adatok',
@@ -293,7 +300,7 @@ export const gradientCopy = {
   help: [
     'A számítás futópadon mért energiafogyasztásra épül: a vizsgálatban a futás költsége a lejtő meredekségétől függött, a sebességtől nem. Ezért a síkra átszámított tempó a lejtős és a sík költség hányadosából adódik.',
     'A lejtő nem lineárisan számít. Emelkedőn a költség egyre gyorsabban nő; lejtőn eleinte csökken (a legolcsóbb futás a mérések szerint −20% körül van), meredekebben viszont ismét emelkedik, mert a fékezés is megterheli az izmokat.',
-    'A tempót kilométerenként add meg úgy, ahogy az óra mutatja, vagyis vízszintes távra. A meredekség a szintemelkedés és a vízszintes táv hányadosa százalékban: 100 méteren 6 métert emelkedő út 6%.',
+    'A tempót kilométerenként add meg úgy, ahogy az óra mutatja, vagyis vízszintes távra. A meredekség a szintemelkedés és a vízszintes táv hányadosa százalékban: 100 méteren 6 métert emelkedő út 6%. Ezért 1 km-en 60 m szintkülönbség pontosan 6%-os lejtő.',
     'A vizsgálatban tíz, hegyifutásban jártas férfi futott futópadon, −45% és +45% között. Más futóknál, kezdőknél vagy valódi terepen (talaj, lépéstechnika, a lejtő változása) az eredmény eltérhet.',
   ],
   sources: [

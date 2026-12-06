@@ -3,6 +3,7 @@ import { photos } from '@/assets/photos';
 import { Section } from '@/components/layout/Section';
 import { Field } from '@/components/tools/Field';
 import { ToolPage } from '@/components/tools/ToolPage';
+import { Segmented } from '@/components/ui/segmented';
 import { StatTile } from '@/components/ui/stat-tile';
 import { gradientCopy as t } from '@/content/tools';
 import { useFormState } from '@/hooks/useFormState';
@@ -10,7 +11,7 @@ import { formatDecimal } from '@/lib/format';
 import { evaluateGradientForm, type GradientFormInput } from '@/lib/gradient/form';
 import { formatPace } from '@/lib/pace';
 
-const EMPTY: GradientFormInput = { pace: '', gradient: '' };
+const EMPTY: GradientFormInput = { pace: '', mode: 'elevation', elevation: '', gradient: '' };
 
 export default function GradientPage() {
   const [v, set, reset] = useFormState(EMPTY);
@@ -18,6 +19,7 @@ export default function GradientPage() {
   const { errors: err, result: r } = evaluateGradientForm(v);
   const extraPct = r ? r.extraCostFraction * 100 : 0;
   const harder = extraPct >= 0;
+  const byElevation = v.mode === 'elevation';
 
   return (
     <ToolPage
@@ -42,14 +44,35 @@ export default function GradientPage() {
             error={err.pace ? t.errors.pace : null}
             className="font-sans"
           />
-          {/* No inputMode: the phone number pads have no minus sign, which downhill needs. */}
-          <Field
-            label={t.gradient}
-            value={v.gradient}
-            onChange={(gradient) => set({ gradient })}
-            error={err.gradient ? t.errors.gradient : null}
-            hint={t.gradientHint}
+          <Segmented
+            legend={t.mode}
+            options={[
+              { value: 'elevation', label: t.modes.elevation },
+              { value: 'slope', label: t.modes.slope },
+            ]}
+            value={v.mode}
+            onChange={(mode) => set({ mode })}
           />
+          {/* No inputMode: the phone number pads have no minus sign, which downhill needs. */}
+          {byElevation ? (
+            <Field
+              label={t.elevation}
+              value={v.elevation}
+              onChange={(elevation) => set({ elevation })}
+              error={err.gradient ? t.errors.elevation : null}
+              hint={t.elevationHint}
+              reserveMessage={t.errors.elevation}
+            />
+          ) : (
+            <Field
+              label={t.gradient}
+              value={v.gradient}
+              onChange={(gradient) => set({ gradient })}
+              error={err.gradient ? t.errors.gradient : null}
+              hint={t.gradientHint}
+              reserveMessage={t.errors.gradient}
+            />
+          )}
         </div>
       }
     >
@@ -63,8 +86,10 @@ export default function GradientPage() {
                 <dd>{v.pace} /km</dd>
               </div>
               <div className="flex flex-col gap-1">
-                <dt className="label-mono text-muted">{t.gradient}</dt>
-                <dd>{v.gradient} %</dd>
+                <dt className="label-mono text-muted">
+                  {byElevation ? t.elevationShort : t.gradient}
+                </dt>
+                <dd>{byElevation ? `${v.elevation} m/km` : `${v.gradient} %`}</dd>
               </div>
             </dl>
           </div>
