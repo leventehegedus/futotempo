@@ -295,6 +295,8 @@ export const gradientCopy = {
   equivalentPace: 'Ennek megfelelő tempó sík terepen',
   harder: 'Ennyivel nehezebb, mint sík terepen',
   easier: 'Ennyivel könnyebb, mint sík terepen',
+  hypothetical:
+    'Ez egy hipotetikus emelkedő (vagy lejtő): a számítás egyenletes meredekséggel számol egy teljes kilométeren át. A valóságban az eredmény eltérhet attól függően, hogy mennyire egyenletes az emelkedő, és attól is, hogy terepen futsz-e (talaj, lépéstechnika), vagy burkolt úton.',
   resultExplanation:
     'Az első szám azt mutatja, mekkora erőfeszítésnek felel meg a megadott tempó ezen a lejtőn: ha sík terepen futnál ugyanakkora erőfeszítéssel, nagyjából ezt a tempót tudnád tartani. A második szám ugyanezt fejezi ki százalékban, a síkon megszokott erőfeszítéshez képest. Emelkedőn mindkét szám azt jelzi, hogy többet kell dolgoznod ugyanazért a tempóért; lejtőn épp fordítva, kevesebbet.',
   help: [
