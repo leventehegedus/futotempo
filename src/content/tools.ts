@@ -282,9 +282,10 @@ export const gradientCopy = {
   elevation: 'Szintkülönbség 1 km-en (m)',
   elevationShort: 'Szintkülönbség',
   elevationHint:
-    'Ennyi métert emelkedsz (pozitív) vagy ereszkedsz (negatív) egy kilométeren, például 60 vagy −40. Hullámzó útvonalon a teljes emelkedés nagyobb, mint a tényleges lejtés: egyenletes emelkedőhöz vagy lejtőhöz való.',
+    'Ennyi métert emelkedsz (pozitív) vagy ereszkedsz (negatív) egy kilométeren, például 60 (ez 6%-os lejtő) vagy −40. Hullámzó útvonalon a teljes emelkedés nagyobb, mint a tényleges lejtés: egyenletes emelkedőhöz vagy lejtőhöz való.',
   gradient: 'Lejtő (%)',
-  gradientHint: 'Emelkedőnél pozitív, lejtőnél negatív szám, például 6 vagy −4.',
+  gradientHint:
+    'Emelkedőnél pozitív, lejtőnél negatív szám, például 6 (ez 60 m szintkülönbség 1 km-en) vagy −4.',
   errors: {
     pace: 'Így add meg: 5:00 (perc:másodperc kilométerenként), 2:00 és 15:00 között.',
     elevation: 'Adj meg −450 és 450 közötti értéket méterben.',

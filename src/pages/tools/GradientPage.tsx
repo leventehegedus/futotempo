@@ -8,7 +8,7 @@ import { Segmented } from '@/components/ui/segmented';
 import { StatTile } from '@/components/ui/stat-tile';
 import { gradientCopy as t } from '@/content/tools';
 import { useFormState } from '@/hooks/useFormState';
-import { formatDecimal } from '@/lib/format';
+import { formatDecimal, formatNumber } from '@/lib/format';
 import { evaluateGradientForm, type GradientFormInput } from '@/lib/gradient/form';
 import { formatPace } from '@/lib/pace';
 
@@ -87,10 +87,12 @@ export default function GradientPage() {
                 <dd>{v.pace} /km</dd>
               </div>
               <div className="flex flex-col gap-1">
-                <dt className="label-mono text-muted">
-                  {byElevation ? t.elevationShort : t.gradient}
-                </dt>
-                <dd>{byElevation ? `${v.elevation} m/km` : `${v.gradient} %`}</dd>
+                <dt className="label-mono text-muted">{t.elevationShort}</dt>
+                <dd>{formatNumber(r.elevationMPerKm, 1)} m/km</dd>
+              </div>
+              <div className="flex flex-col gap-1">
+                <dt className="label-mono text-muted">{t.gradient}</dt>
+                <dd>{formatNumber(r.gradientPct, 2)} %</dd>
               </div>
             </dl>
           </div>
