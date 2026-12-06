@@ -74,6 +74,7 @@ export default function EnergyPage() {
               value={v.weight}
               onChange={(x) => set({ weight: x })}
               error={err.weight ? t.errors.weight : null}
+              reserveMessage={t.errors.weight}
             />
             {v.mode === 'distance' ? (
               <Field
@@ -82,6 +83,7 @@ export default function EnergyPage() {
                 value={v.distance}
                 onChange={(x) => set({ distance: x })}
                 error={err.distance ? t.errors.distance : null}
+                reserveMessage={t.errors.distance}
               />
             ) : (
               <Field
@@ -90,6 +92,7 @@ export default function EnergyPage() {
                 value={v.age}
                 onChange={(x) => set({ age: x })}
                 error={err.age ? t.errors.age : null}
+                reserveMessage={t.errors.age}
               />
             )}
           </div>
@@ -100,6 +103,7 @@ export default function EnergyPage() {
               value={v.hr}
               onChange={(x) => set({ hr: x })}
               error={err.hr ? t.errors.hr : null}
+              reserveMessage={t.errors.hr}
             />
           )}
           <Field
@@ -110,6 +114,7 @@ export default function EnergyPage() {
             value={v.duration}
             onChange={(x) => set({ duration: x })}
             error={err.duration ? t.errors.duration : null}
+            reserveMessage={t.errors.duration}
             className="font-sans"
           />
         </div>

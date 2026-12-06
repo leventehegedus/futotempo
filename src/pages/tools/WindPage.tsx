@@ -53,6 +53,7 @@ export default function WindPage() {
             value={v.pace}
             onChange={(pace) => set({ pace })}
             error={err.pace ? t.errors.pace : null}
+            reserveMessage={t.errors.pace}
             className="font-sans"
           />
           <Field
@@ -63,6 +64,7 @@ export default function WindPage() {
             value={v.weight}
             onChange={(weight) => set({ weight })}
             error={err.weight ? t.errors.weight : null}
+            reserveMessage={t.errors.weight}
             hint={t.weightHint}
           />
           <Field
@@ -71,6 +73,7 @@ export default function WindPage() {
             value={v.wind}
             onChange={(wind) => set({ wind })}
             error={err.wind ? t.errors.wind : null}
+            reserveMessage={t.errors.wind}
           />
           <WindDial
             label={t.direction}

@@ -41,6 +41,7 @@ export default function Vo2Page() {
             value={v.cooper}
             onChange={(x) => set({ cooper: x })}
             error={cooperErr ? t.cooper.error : null}
+            reserveMessage={t.cooper.error}
           />
         </MethodCard>
 
@@ -58,6 +59,7 @@ export default function Vo2Page() {
             value={v.max}
             onChange={(x) => set({ max: x })}
             error={uthErr.max ? t.uth.errors.max : null}
+            reserveMessage={t.uth.errors.max}
           />
           <Field
             label={t.uth.rest}
@@ -65,6 +67,8 @@ export default function Vo2Page() {
             value={v.rest}
             onChange={(x) => set({ rest: x })}
             error={uthErr.rest ? t.uth.errors.rest : uthErr.order ? t.uth.errors.order : null}
+            // The longer of the two rest errors.
+            reserveMessage={t.uth.errors.order}
           />
         </MethodCard>
       </div>

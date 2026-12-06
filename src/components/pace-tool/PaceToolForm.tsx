@@ -23,6 +23,10 @@ interface Props {
   onSubmit: () => void;
 }
 
+const LONGEST_ERROR = Object.values(hu.paceTool.errors).reduce((a, b) =>
+  b.length > a.length ? b : a,
+);
+
 export function PaceToolForm({ state, result, onChange, onClear, onSubmit }: Props) {
   const id = useId();
   const invalid = invalidFields(state);
@@ -92,16 +96,23 @@ export function PaceToolForm({ state, result, onChange, onClear, onSubmit }: Pro
                 calculated && 'cursor-default border-dashed border-ink/50 bg-card',
               )}
             />
-            {calculated && (
-              <p id={`${id}-calc-hint`} className="text-xs text-muted">
-                {hu.paceTool.calculatedHint}
+            {/* One slot as tall as the longest error, shared by the error and the "calculated" hint,
+                so neither an error nor a solve-mode switch resizes the card (and the hero photo). */}
+            <div className="grid *:[grid-area:1/1]">
+              <p aria-hidden="true" className="invisible text-sm font-medium">
+                {LONGEST_ERROR}
               </p>
-            )}
-            {bad && (
-              <p id={`${id}-${f}-err`} role="alert" className="text-sm font-medium text-alert">
-                {hu.paceTool.errors[f]}
-              </p>
-            )}
+              {calculated && (
+                <p id={`${id}-calc-hint`} className="text-xs text-muted">
+                  {hu.paceTool.calculatedHint}
+                </p>
+              )}
+              {bad && (
+                <p id={`${id}-${f}-err`} role="alert" className="text-sm font-medium text-alert">
+                  {hu.paceTool.errors[f]}
+                </p>
+              )}
+            </div>
             {f === 'distance' && (
               // Hidden, not removed, when calculated: keeps the card (and hero photo) from resizing.
               <div
