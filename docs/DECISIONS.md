@@ -100,6 +100,8 @@ Decisions made while building, with reasons. Items marked **Open** need the owne
 
 - **Gradient tool (2026-12-06, owner request)**: new `/lejto` page, formula from Minetti et al. 2002 (see METHOD.md section 13). One-direction only (slope pace → level-equivalent pace); the reverse (level pace → pace on a slope) is not offered. Pace is read as per horizontal km, hence the `√(1 + i²)` distance scaling; leaving it out would change results by under 1 % at ±10 % and about 10 % at ±45 %. The slope can be entered as elevation per km (default, divided by 10 to get percent) or as a gradient in percent; only the chosen field is shown and checked. The slope fields have no `inputMode` because phone number pads have no minus sign.
 
+- **Age grading (2026-12-06, owner request)**: new `/korosztaly` page on the 2025 tables (the newest edition in the repository the owner named); calculators built on the 2020 tables, such as the one linked in the request, can differ slightly. Road distances from 5 km to the marathon only. No performance-class labels (thresholds not documented here); add them only with a cited source. Table data is committed as `src/lib/agegrade/data.ts`; to refresh it, regenerate from the repository's `AgeStdSec` and `OC sec` cells.
+
 ## Open items
 
 - **Open: live weather.** Open-Meteo's free tier is non-commercial; needs your decision (commercial plan or keep manual entry).

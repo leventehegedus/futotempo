@@ -157,7 +157,19 @@ Converts a pace run uphill or downhill into the pace on level ground that costs 
 - App limits (ours): pace 2:00–15:00 /km, gradient −45 % to +45 % (the measured range), i.e. −450 to +450 m/km.
 - Walking is not modelled; the paper's separate walking polynomial is not used.
 
-## 14. Limits of the method
+## 14. Age grading (`src/lib/agegrade`)
+
+Grades a road-running result against the age and sex standard.
+
+- **Tables**: the 2025 road standards by Alan Jones and Tom Bernhard, version 2025-07-27, approved 2025-01-10 by the USATF Masters Long Distance Running Council, https://github.com/AlanLyttonJones/Age-Grade-Tables, licence **CC0 1.0** (public domain). Files `2025 Files/MaleRoadStd2025.xlsx` (commit `061cb85`) and `FemaleRoadStd2025.xlsx` (commit `e8cb1e2`), sheet `AgeStdSec`: the age standard in seconds for ages 5–100, and the open-class standard (`OC sec`), at 15 distances from 5 km to the marathon (5, 6, 4 mi, 8, 5 mi, 10, 7 mi, 12, 15, 10 mi, 20 km, half marathon, 25, 30 km, marathon). Copied into `src/lib/agegrade/data.ts` unchanged (values are whole seconds); read from the workbooks on 2026-12-06. The track tables, the 1 mile column and the ultra distances (50 km and up) in the same workbooks are not used.
+- **Formulas**: `score % = ageStandard / time · 100`; `factor = openStandard / ageStandard`; `equivalentTime = time · factor` (the time in the open class that scores the same). The open class is the plateau of the best years, about 22–29 years (factor ≈ 1 there).
+- **Between table distances** (README of the 2025 files): `u = (ln d − ln d₁) / (ln d₂ − ln d₁)`, factor `= f₁(1 − u) + f₂ u`. We also interpolate the open standard in log-seconds (our choice: it reproduces the published 6 km open standard from 5 km and 10 km, 929.6 s vs 930 s); the age standard then is `openStandard / factor`. At a table distance the published values are used as they are.
+- **Why the `AgeStdSec` sheet and not the `Age Factors` sheet**: the two disagree in 12 cells (male age 5 at every distance above 5 km, female age 100 at 10 km; elsewhere they match within rounding, median 0.006 %). Scoring uses the standards in seconds.
+- App limits (ours): whole ages 5–100 (the table range), 5 km to 42.2 km (42.2 km is graded as the marathon, since that is how it is typed), average pace 2:00–15:00 /km to keep typos out.
+- Not shown: performance classes (such as "world class" at 90 %); no source for their thresholds is kept in this project.
+- Results differ from calculators built on older editions (for example 2020).
+
+## 15. Limits of the method
 
 - Population-level regressions: they describe an average runner, not you.
 - They do not account for individual running economy, weather, terrain, or specific preparation for a distance.
