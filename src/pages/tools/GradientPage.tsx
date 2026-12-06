@@ -3,6 +3,7 @@ import { photos } from '@/assets/photos';
 import { Section } from '@/components/layout/Section';
 import { Field } from '@/components/tools/Field';
 import { ToolPage } from '@/components/tools/ToolPage';
+import { Notice } from '@/components/ui/notice';
 import { Segmented } from '@/components/ui/segmented';
 import { StatTile } from '@/components/ui/stat-tile';
 import { gradientCopy as t } from '@/content/tools';
@@ -112,6 +113,9 @@ export default function GradientPage() {
               </span>
             </StatTile>
           </div>
+          <Notice tone="outline" className="max-w-2xl">
+            {t.hypothetical}
+          </Notice>
           <p className="max-w-2xl text-[15px] leading-relaxed">{t.resultExplanation}</p>
         </Section>
       )}
