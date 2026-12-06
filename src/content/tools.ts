@@ -16,6 +16,7 @@ export const toolsMenu = {
     { to: '/vo2max', label: 'VO₂max-becslések' },
     { to: '/kaloria', label: 'Kalóriabecslés' },
     { to: '/szel', label: 'Szélkalkulátor' },
+    { to: '/lejto', label: 'Lejtőkalkulátor' },
   ],
 } as const;
 
@@ -267,6 +268,41 @@ export const energyCopy = {
       href: 'https://pubmed.ncbi.nlm.nih.gov/15966347/',
     },
   ] as { label: string; href: string | null }[],
+};
+
+export const gradientCopy = {
+  title: 'Lejtőkalkulátor – Tempózóna',
+  titleLine1: 'Mennyit ér a tempód',
+  titleLine2: 'dombon?',
+  lead: 'Emelkedőn ugyanahhoz a tempóhoz több erőfeszítés kell, lejtőn kevesebb. Add meg a tempódat és a lejtő meredekségét, megmutatjuk, mekkora erőfeszítésnek felel meg mindez sík terepen.',
+  pace: 'Tempó (perc/km)',
+  pacePlaceholder: 'pl. 5:00',
+  gradient: 'Lejtő (%)',
+  gradientHint: 'Emelkedőnél pozitív, lejtőnél negatív szám, például 6 vagy −4.',
+  errors: {
+    pace: 'Így add meg: 5:00 (perc:másodperc kilométerenként), 2:00 és 15:00 között.',
+    gradient: 'Adj meg −45 és 45 közötti meredekséget (százalékban).',
+  },
+  inputsHeading: 'A megadott adatok',
+  resultsHeading: 'A lejtő hatása erre a tempóra',
+  equivalentPace: 'Ennek megfelelő tempó sík terepen',
+  harder: 'Ennyivel nehezebb, mint sík terepen',
+  easier: 'Ennyivel könnyebb, mint sík terepen',
+  resultExplanation:
+    'Az első szám azt mutatja, mekkora erőfeszítésnek felel meg a megadott tempó ezen a lejtőn: ha sík terepen futnál ugyanakkora erőfeszítéssel, nagyjából ezt a tempót tudnád tartani. A második szám ugyanezt fejezi ki százalékban, a síkon megszokott erőfeszítéshez képest. Emelkedőn mindkét szám azt jelzi, hogy többet kell dolgoznod ugyanazért a tempóért; lejtőn épp fordítva, kevesebbet.',
+  help: [
+    'A számítás futópadon mért energiafogyasztásra épül: a vizsgálatban a futás költsége a lejtő meredekségétől függött, a sebességtől nem. Ezért a síkra átszámított tempó a lejtős és a sík költség hányadosából adódik.',
+    'A lejtő nem lineárisan számít. Emelkedőn a költség egyre gyorsabban nő; lejtőn eleinte csökken (a legolcsóbb futás a mérések szerint −20% körül van), meredekebben viszont ismét emelkedik, mert a fékezés is megterheli az izmokat.',
+    'A tempót kilométerenként add meg úgy, ahogy az óra mutatja, vagyis vízszintes távra. A meredekség a szintemelkedés és a vízszintes táv hányadosa százalékban: 100 méteren 6 métert emelkedő út 6%.',
+    'A vizsgálatban tíz, hegyifutásban jártas férfi futott futópadon, −45% és +45% között. Más futóknál, kezdőknél vagy valódi terepen (talaj, lépéstechnika, a lejtő változása) az eredmény eltérhet.',
+  ],
+  sources: [
+    {
+      label:
+        'Minetti, Moia, Roi, Susta, Ferretti: Energy cost of walking and running at extreme uphill and downhill slopes, J Appl Physiol 2002',
+      href: 'https://doi.org/10.1152/japplphysiol.01177.2001',
+    },
+  ],
 };
 
 export const windCopy = {
