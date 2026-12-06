@@ -34,6 +34,9 @@ function locate(km: number): { i: number; u: number } {
   return { i, u: (Math.log(km) - Math.log(a)) / (Math.log(b) - Math.log(a)) };
 }
 
+/** Distances of the "same score" table, km: the common road distances with the table standards. */
+export const AGE_GRADE_TABLE_KM = [5, 10, 15, 20, 21.0975, 25, 30, 42.195] as const;
+
 export interface AgeGrade {
   /** Age-graded score, percent. Can pass 100 for a result better than the standard. */
   percent: number;
@@ -70,4 +73,15 @@ export function ageGrade(sex: Sex, age: number, km: number, timeSec: number): Ag
     openStandardSec,
     equivalentSec: timeSec * factor,
   };
+}
+
+/**
+ * The time at each distance that gives the same score at the same age and sex: the age standard
+ * at that distance divided by the score. Pace in seconds per km.
+ */
+export function sameScoreTimes(sex: Sex, age: number, percent: number, kms: readonly number[]) {
+  return kms.map((km) => {
+    const timeSec = ageGrade(sex, age, km, 1).ageStandardSec / (percent / 100);
+    return { km, timeSec, paceSec: timeSec / km };
+  });
 }

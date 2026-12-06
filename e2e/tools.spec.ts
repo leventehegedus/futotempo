@@ -93,6 +93,9 @@ test('age grading: male 40, 10 km in 45:00 scores 60,9 %, equivalent 43:21', asy
   await page.getByRole('button', { name: 'Számold ki' }).click();
   await expect(page.locator('main')).toContainText('60,9');
   await expect(page.locator('main')).toContainText('43:21');
+  // The same score at other distances: the 10 km row is the entered time, and all 8 rows are there.
+  await expect(page.getByRole('row', { name: /^10 km/ })).toContainText('45:00');
+  await expect(page.locator('table tbody tr')).toHaveCount(8);
   await page.getByRole('textbox', { name: /Életkor/ }).fill('4');
   await expect(page.getByRole('button', { name: 'Számold ki' })).toBeDisabled();
 });

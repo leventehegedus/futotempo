@@ -298,6 +298,10 @@ export const ageGradeCopy = {
   ageStandard: 'A korosztályod mércéje',
   openStandard: 'A legjobb korosztály mércéje',
   factor: 'Korosztályi szorzó',
+  sameScoreHeading: 'Ugyanez a százalék más távokon',
+  sameScoreNote: (percent: string, age: string) =>
+    `Ennyi idő alatt kellene lefutnod az egyes távokat, hogy ugyanekkora, ${percent}%-os korosztályos teljesítményt érj el ${age} évesen. A kiemelt sor a megadott távod.`,
+  columns: { distance: 'Táv', time: 'Idő', pace: 'Tempó' },
   resultExplanation:
     'A százalék azt mutatja meg, hogy az idődet a korodra és nemedre érvényes mércéhez képest hol helyezi el: 100% azt jelenti, hogy pontosan a mércét futottad, efölött jobbat. Az egyenértékű idő azt adja meg, mennyi idő érne ugyanennyit a legjobb futóéveknek megfelelő korosztályban: az idődet megszorozzuk a korosztályi szorzóval. A szorzó a legjobb korosztály és a te korosztályod mércéjének hányadosa.',
   help: [

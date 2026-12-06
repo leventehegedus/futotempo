@@ -7,9 +7,12 @@ import { StatTile } from '@/components/ui/stat-tile';
 import { hu } from '@/content/hu';
 import { ageGradeCopy as t } from '@/content/tools';
 import { useFormState } from '@/hooks/useFormState';
+import { AGE_GRADE_TABLE_KM, sameScoreTimes } from '@/lib/agegrade';
 import { evaluateAgeGradeForm, type AgeGradeFormInput } from '@/lib/agegrade/form';
 import { formatDecimal, formatNumber } from '@/lib/format';
-import { formatDuration } from '@/lib/pace';
+import { formatDuration, formatPace } from '@/lib/pace';
+import { cn } from '@/lib/utils';
+import { raceLabel } from '@/components/results/labels';
 
 const EMPTY: AgeGradeFormInput = { sex: 'male', age: '', distance: '', time: '' };
 
@@ -95,46 +98,89 @@ export default function AgeGradePage() {
       }
     >
       {r && (
-        <Section heading={t.resultsHeading}>
-          <div className="flex flex-col gap-3">
-            <p className="text-sm font-medium">{t.inputsHeading}</p>
-            <dl className="flex flex-wrap gap-x-8 gap-y-2 border-b border-border pb-6 text-sm">
-              <div className="flex flex-col gap-1">
-                <dt className="label-mono text-muted">{t.sex}</dt>
-                <dd>{t.sexes[v.sex]}</dd>
-              </div>
-              <div className="flex flex-col gap-1">
-                <dt className="label-mono text-muted">{t.age}</dt>
-                <dd>{v.age}</dd>
-              </div>
-              <div className="flex flex-col gap-1">
-                <dt className="label-mono text-muted">{t.distance}</dt>
-                <dd>{v.distance} km</dd>
-              </div>
-              <div className="flex flex-col gap-1">
-                <dt className="label-mono text-muted">{t.time}</dt>
-                <dd>{v.time}</dd>
-              </div>
-            </dl>
-          </div>
-          <div className="grid gap-3 sm:grid-cols-2">
-            <StatTile
-              label={t.percent}
-              unit="%"
-              className="bg-orange/10 ring-1 ring-inset ring-orange/30"
-            >
-              {formatDecimal(r.percent, 1)}
-            </StatTile>
-            <StatTile label={t.equivalentTime}>{formatDuration(r.equivalentSec)}</StatTile>
-            <StatTile label={t.ageStandard}>{formatDuration(r.ageStandardSec)}</StatTile>
-            <StatTile label={t.openStandard}>{formatDuration(r.openStandardSec)}</StatTile>
-          </div>
-          <p className="text-sm">
-            {t.factor}:{' '}
-            <strong className="font-sans font-medium">{formatNumber(r.factor, 4)}</strong>
-          </p>
-          <p className="max-w-2xl text-[15px] leading-relaxed">{t.resultExplanation}</p>
-        </Section>
+        <>
+          <Section heading={t.resultsHeading}>
+            <div className="flex flex-col gap-3">
+              <p className="text-sm font-medium">{t.inputsHeading}</p>
+              <dl className="flex flex-wrap gap-x-8 gap-y-2 border-b border-border pb-6 text-sm">
+                <div className="flex flex-col gap-1">
+                  <dt className="label-mono text-muted">{t.sex}</dt>
+                  <dd>{t.sexes[v.sex]}</dd>
+                </div>
+                <div className="flex flex-col gap-1">
+                  <dt className="label-mono text-muted">{t.age}</dt>
+                  <dd>{v.age}</dd>
+                </div>
+                <div className="flex flex-col gap-1">
+                  <dt className="label-mono text-muted">{t.distance}</dt>
+                  <dd>{v.distance} km</dd>
+                </div>
+                <div className="flex flex-col gap-1">
+                  <dt className="label-mono text-muted">{t.time}</dt>
+                  <dd>{v.time}</dd>
+                </div>
+              </dl>
+            </div>
+            <div className="grid gap-3 sm:grid-cols-2">
+              <StatTile
+                label={t.percent}
+                unit="%"
+                className="bg-orange/10 ring-1 ring-inset ring-orange/30"
+              >
+                {formatDecimal(r.percent, 1)}
+              </StatTile>
+              <StatTile label={t.equivalentTime}>{formatDuration(r.equivalentSec)}</StatTile>
+              <StatTile label={t.ageStandard}>{formatDuration(r.ageStandardSec)}</StatTile>
+              <StatTile label={t.openStandard}>{formatDuration(r.openStandardSec)}</StatTile>
+            </div>
+            <p className="text-sm">
+              {t.factor}:{' '}
+              <strong className="font-sans font-medium">{formatNumber(r.factor, 4)}</strong>
+            </p>
+            <p className="max-w-2xl text-[15px] leading-relaxed">{t.resultExplanation}</p>
+          </Section>
+          <Section heading={t.sameScoreHeading} className="gap-6">
+            <p className="max-w-2xl text-[15px] leading-relaxed">
+              {t.sameScoreNote(formatDecimal(r.percent, 1), String(r.age))}
+            </p>
+            <table className="w-full max-w-2xl border-collapse text-left font-sans text-sm tabular-nums">
+              <thead>
+                <tr className="border-b border-ink/40">
+                  <th scope="col" className="py-3 pr-4 font-medium">
+                    {t.columns.distance}
+                  </th>
+                  <th scope="col" className="px-4 py-3 text-right font-medium">
+                    {t.columns.time}
+                  </th>
+                  <th scope="col" className="py-3 pl-4 text-right font-medium">
+                    {t.columns.pace}
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {sameScoreTimes(v.sex, r.age, r.percent, AGE_GRADE_TABLE_KM).map((row) => (
+                  <tr
+                    key={row.km}
+                    className={cn(
+                      'border-b border-border',
+                      row.km === r.km && 'bg-orange/10 font-semibold',
+                    )}
+                  >
+                    <th scope="row" className="py-3 pr-4 pl-2 font-normal">
+                      {raceLabel(row.km * 1000)}
+                    </th>
+                    <td className="px-4 py-3 text-right font-display text-xl">
+                      {formatDuration(row.timeSec)}
+                    </td>
+                    <td className="py-3 pl-4 text-right">
+                      {formatPace(row.paceSec)} {hu.results.perKm}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </Section>
+        </>
       )}
     </ToolPage>
   );

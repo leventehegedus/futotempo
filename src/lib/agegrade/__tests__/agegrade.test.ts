@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { AGE_GRADE_DATA, AGE_GRADE_KM } from '../data';
-import { ageGrade } from '..';
+import { AGE_GRADE_TABLE_KM, ageGrade, sameScoreTimes } from '..';
 
 describe('age standards data', () => {
   it('has 96 ages (5 to 100) at each of the table distances, for both sexes', () => {
@@ -110,5 +110,30 @@ describe('ageGrade', () => {
       ageGrade('male', 40, 42.195, 12000).percent,
       9,
     );
+  });
+});
+
+describe('sameScoreTimes', () => {
+  it('at 100 % the times are the age standards, and each time grades back to the same score', () => {
+    const rows = sameScoreTimes('male', 40, 100, AGE_GRADE_TABLE_KM);
+    expect(rows.find((r) => r.km === 10)?.timeSec).toBeCloseTo(1644, 9);
+    for (const percent of [55.5, 100, 120]) {
+      for (const r of sameScoreTimes('female', 62, percent, AGE_GRADE_TABLE_KM)) {
+        expect(ageGrade('female', 62, r.km, r.timeSec).percent).toBeCloseTo(percent, 9);
+        expect(r.paceSec).toBeCloseTo(r.timeSec / r.km, 9);
+      }
+    }
+  });
+
+  it('a lower score takes longer, and longer distances take longer', () => {
+    const slow = sameScoreTimes('male', 50, 60, [10]);
+    const fast = sameScoreTimes('male', 50, 80, [10]);
+    expect(slow[0]!.timeSec).toBeGreaterThan(fast[0]!.timeSec);
+    const rows = sameScoreTimes('male', 50, 70, AGE_GRADE_TABLE_KM);
+    rows.slice(1).forEach((r, i) => expect(r.timeSec).toBeGreaterThan(rows[i]!.timeSec));
+  });
+
+  it('lists 5, 10, 15, 20, half marathon, 25, 30 km and the marathon', () => {
+    expect([...AGE_GRADE_TABLE_KM]).toEqual([5, 10, 15, 20, 21.0975, 25, 30, 42.195]);
   });
 });

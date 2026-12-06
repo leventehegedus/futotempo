@@ -16,7 +16,8 @@ export interface AgeGradeFormInput {
 
 export interface AgeGradeFormResult {
   errors: Record<'age' | 'distance' | 'time', boolean>;
-  result: AgeGrade | null;
+  /** The grade plus the parsed age and distance it was computed for. */
+  result: (AgeGrade & { age: number; km: number }) | null;
 }
 
 export function evaluateAgeGradeForm(v: AgeGradeFormInput): AgeGradeFormResult {
@@ -45,5 +46,5 @@ export function evaluateAgeGradeForm(v: AgeGradeFormInput): AgeGradeFormResult {
   ) {
     return { errors, result: null };
   }
-  return { errors, result: ageGrade(v.sex, wholeAge, km, time) };
+  return { errors, result: { ...ageGrade(v.sex, wholeAge, km, time), age: wholeAge, km } };
 }
