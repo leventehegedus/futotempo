@@ -11,6 +11,8 @@ interface Props extends Omit<ComponentProps<typeof Input>, 'onChange' | 'value'>
   optional?: boolean;
   /** Longest error text this field can show: its space is kept free so an error does not change the height. */
   reserveMessage?: string;
+  /** Longest hint text this slot can hold, for a field whose hint changes: keeps the height. */
+  reserveHint?: string;
 }
 
 /** Labelled pill input with optional hint and error. */
@@ -22,6 +24,7 @@ export function Field({
   error,
   optional,
   reserveMessage,
+  reserveHint,
   ...rest
 }: Props) {
   const id = useId();
@@ -44,11 +47,16 @@ export function Field({
       {/* The error takes the hint's place. With reserveMessage a hidden copy of the error sits in
           the same grid cell, so the slot is as tall as the error at any width and showing it
           does not resize the card (and the hero photo behind it). */}
-      {(hint || error || reserveMessage) && (
+      {(hint || error || reserveMessage || reserveHint) && (
         <div className="grid *:[grid-area:1/1]">
           {reserveMessage && (
             <p aria-hidden="true" className="invisible text-sm font-medium">
               {reserveMessage}
+            </p>
+          )}
+          {reserveHint && (
+            <p aria-hidden="true" className="invisible text-xs">
+              {reserveHint}
             </p>
           )}
           {error ? (

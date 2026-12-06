@@ -54,6 +54,7 @@ export default function GradientPage() {
             value={v.mode}
             onChange={(mode) => set({ mode })}
           />
+          {/* Both slope fields reserve the longer hint, so switching modes keeps the form height. */}
           {/* No inputMode: the phone number pads have no minus sign, which downhill needs. */}
           {byElevation ? (
             <Field
@@ -63,6 +64,7 @@ export default function GradientPage() {
               error={err.gradient ? t.errors.elevation : null}
               hint={t.elevationHint}
               reserveMessage={t.errors.elevation}
+              reserveHint={t.elevationHint}
             />
           ) : (
             <Field
@@ -72,6 +74,7 @@ export default function GradientPage() {
               error={err.gradient ? t.errors.gradient : null}
               hint={t.gradientHint}
               reserveMessage={t.errors.gradient}
+              reserveHint={t.elevationHint}
             />
           )}
         </div>
