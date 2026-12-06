@@ -85,6 +85,18 @@ test('gradient: 5:00/km at +5 % is about 3:50/km on the level, 30,3 % harder', a
   await expect(page.locator('main')).toContainText('3:50');
 });
 
+test('age grading: male 40, 10 km in 45:00 scores 60,9 %, equivalent 43:21', async ({ page }) => {
+  await page.goto('/korosztaly');
+  await page.getByRole('textbox', { name: /Életkor/ }).fill('40');
+  await page.getByRole('button', { name: '10 km' }).click();
+  await page.getByRole('textbox', { name: 'Idő' }).fill('45:00');
+  await page.getByRole('button', { name: 'Számold ki' }).click();
+  await expect(page.locator('main')).toContainText('60,9');
+  await expect(page.locator('main')).toContainText('43:21');
+  await page.getByRole('textbox', { name: /Életkor/ }).fill('4');
+  await expect(page.getByRole('button', { name: 'Számold ki' })).toBeDisabled();
+});
+
 test('weather: sun alone gives a warning without temperature', async ({ page }) => {
   await page.goto('/idojaras');
   await page.locator('label', { hasText: 'Erős napsütés' }).click();

@@ -17,6 +17,7 @@ export const toolsMenu = {
     { to: '/kaloria', label: 'Kalóriabecslés' },
     { to: '/szel', label: 'Szélkalkulátor' },
     { to: '/lejto', label: 'Lejtőkalkulátor' },
+    { to: '/korosztaly', label: 'Korosztályos értékelés' },
   ],
 } as const;
 
@@ -268,6 +269,50 @@ export const energyCopy = {
       href: 'https://pubmed.ncbi.nlm.nih.gov/15966347/',
     },
   ] as { label: string; href: string | null }[],
+};
+
+export const ageGradeCopy = {
+  title: 'Korosztályos értékelés – Tempózóna',
+  titleLine1: 'Mennyit ér az idő',
+  titleLine2: 'a korodban?',
+  lead: 'A korosztályos értékelés a versenyidődet a korodra és nemedre érvényes mércéhez viszonyítja. Add meg az életkorodat, a távot és az idődet, megmutatjuk, hány százalékát éred el a mércének, és mit érne ugyanez az eredmény a legjobb futóéveidben.',
+  sex: 'Nem',
+  sexes: { male: 'Férfi', female: 'Nő' },
+  age: 'Életkor (év)',
+  ageHint: 'Egész évben, 5 és 100 között.',
+  distance: 'Táv (km)',
+  distanceHint: 'Kilométerben, 5 és 42,2 között, vagy válassz alul.',
+  presets: 'Gyakori távok',
+  time: 'Idő',
+  timePlaceholder: 'pl. 50:00 vagy 1:45:00',
+  timeHint: 'Perc:másodperc vagy óra:perc:másodperc.',
+  errors: {
+    age: 'Egész évet adj meg 5 és 100 között.',
+    distance: 'A táv 5 km és a maraton (42,2 km) között legyen.',
+    time: 'Így add meg: 50:00 vagy 1:45:00; az átlagtempó 2:00 és 15:00 /km között legyen.',
+  },
+  inputsHeading: 'A megadott adatok',
+  resultsHeading: 'A korosztályos eredményed',
+  percent: 'Korosztályos teljesítmény',
+  equivalentTime: 'Korosztályos egyenértékű idő',
+  ageStandard: 'A korosztályod mércéje',
+  openStandard: 'A legjobb korosztály mércéje',
+  factor: 'Korosztályi szorzó',
+  resultExplanation:
+    'A százalék azt mutatja meg, hogy az idődet a korodra és nemedre érvényes mércéhez képest hol helyezi el: 100% azt jelenti, hogy pontosan a mércét futottad, efölött jobbat. Az egyenértékű idő azt adja meg, mennyi idő érne ugyanennyit a legjobb futóéveknek megfelelő korosztályban: az idődet megszorozzuk a korosztályi szorzóval. A szorzó a legjobb korosztály és a te korosztályod mércéjének hányadosa.',
+  help: [
+    'A mércék a korosztályonként és távonként ismert legjobb teljesítményekből készültek. A százalék a te korodra és nemedre érvényes mérce és az idő hányadosa; a legjobb futóévek (kb. 22–29 év) mércéje az alap, amihez a szorzót viszonyítjuk.',
+    'A táblázat 5 km és a maraton között 15 távra ad mércét (köztük a 6, 8, 10, 12, 15, 20, 25 és 30 km, a félmaraton, és négy mérföldes táv). Az ezek közé eső távokat a számológép a két szomszédos táblázati táv között számolja ki.',
+    'A táblázat országúti futásra készült. Pályaversenyhez (stadionban), ultratávhoz és 5 km-nél rövidebb távhoz más mérce kell, ezeket itt nem számoljuk. A 100%-nál jobb eredmény lehetséges, ha a mércénél jobbat futottál.',
+    'A kisebb különbségek a táblázat kiadásától is függnek: itt a 2025-ös táblázat szerepel, a régebbi (például a 2020-as) kiadásra épülő számológépek kicsit mást mutathatnak ugyanarra az eredményre.',
+  ],
+  sources: [
+    {
+      label:
+        'Alan Jones, Tom Bernhard: Road running age-grade standards, 2025 edition (a USATF Masters Long Distance Running Council hagyta jóvá 2025-ben), nyilvános tulajdonú (CC0) táblázatok',
+      href: 'https://github.com/AlanLyttonJones/Age-Grade-Tables',
+    },
+  ],
 };
 
 export const gradientCopy = {
