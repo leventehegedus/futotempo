@@ -277,6 +277,7 @@ export const gradientCopy = {
   lead: 'Emelkedőn ugyanahhoz a tempóhoz több erőfeszítés kell, lejtőn kevesebb. Add meg a tempódat és azt, mennyit emelkedsz vagy ereszkedsz, megmutatjuk, mekkora erőfeszítésnek felel meg mindez sík terepen.',
   pace: 'Tempó (perc/km)',
   pacePlaceholder: 'pl. 5:00',
+  paceHint: 'Perc:másodperc kilométerenként, ahogy az óra mutatja (a vízszintes távra).',
   mode: 'Mit adsz meg?',
   modes: { elevation: 'Szintkülönbség 1 km-en', slope: 'Lejtő meredeksége' },
   elevation: 'Szintkülönbség 1 km-en (m)',

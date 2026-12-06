@@ -44,6 +44,7 @@ export default function GradientPage() {
             onChange={(pace) => set({ pace })}
             error={err.pace ? t.errors.pace : null}
             reserveMessage={t.errors.pace}
+            hint={t.paceHint}
             className="font-sans"
           />
           <Segmented
