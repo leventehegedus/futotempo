@@ -1,5 +1,6 @@
 import { TrendingDown, TrendingUp } from 'lucide-react';
 import { photos } from '@/assets/photos';
+import { Photo } from '@/components/layout/Photo';
 import { Section } from '@/components/layout/Section';
 import { Field } from '@/components/tools/Field';
 import { ToolPage } from '@/components/tools/ToolPage';
@@ -118,10 +119,13 @@ export default function GradientPage() {
               </span>
             </StatTile>
           </div>
-          <Notice tone="outline" className="max-w-2xl">
-            {t.hypothetical}
-          </Notice>
-          <p className="max-w-2xl text-[15px] leading-relaxed">{t.resultExplanation}</p>
+          <div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,18rem)] md:gap-12">
+            <div className="flex max-w-2xl flex-col gap-6">
+              <Notice tone="outline">{t.hypothetical}</Notice>
+              <p className="text-[15px] leading-relaxed">{t.resultExplanation}</p>
+            </div>
+            <Photo src={photos.hill} className="aspect-[4/5] self-start" />
+          </div>
         </Section>
       )}
     </ToolPage>
