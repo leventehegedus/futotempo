@@ -4,6 +4,8 @@ import crowdJpg from './run-crowd.jpg';
 import crowdWebp from './run-crowd.webp';
 import duskJpg from './run-dusk.jpg';
 import duskWebp from './run-dusk.webp';
+import hillJpg from './run-hill.jpg';
+import hillWebp from './run-hill.webp';
 import legsJpg from './run-legs.jpg';
 import legsWebp from './run-legs.webp';
 import pairJpg from './run-pair.jpg';
@@ -21,6 +23,7 @@ export interface PhotoSource {
 export const photos = {
   crowd: { jpg: crowdJpg, webp: crowdWebp },
   dusk: { jpg: duskJpg, webp: duskWebp },
+  hill: { jpg: hillJpg, webp: hillWebp },
   legs: { jpg: legsJpg, webp: legsWebp },
   pair: { jpg: pairJpg, webp: pairWebp },
   shoe: { jpg: shoeJpg, webp: shoeWebp },
