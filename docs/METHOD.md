@@ -153,7 +153,8 @@ Converts a pace run uphill or downhill into the pace on level ground that costs 
 - **Energy cost of running a metre**, Minetti, Moia, Roi, Susta, Ferretti, "Energy cost of walking and running at extreme uphill and downhill slopes", _J Appl Physiol_ 93(3), 2002, https://doi.org/10.1152/japplphysiol.01177.2001 (read from the paper, checked 2026-12-06): `Cr(i) = 155.4·i⁵ − 30.4·i⁴ − 43.3·i³ + 46.3·i² + 19.5·i + 3.6` in J·kg⁻¹·m⁻¹, `i` = gradient as a fraction (rise over run; 0.10 = 10 %), R² = 0.999. Measured on 10 trained male mountain runners on a treadmill, `i` from −0.45 to +0.45. In the study the cost per metre depended on the gradient only, not on speed, which is what makes a plain ratio valid.
 - **Equivalent pace**: pace is per horizontal km (what a watch shows); the paper's cost is per metre along the slope, so the distance is scaled by `√(1 + i²)` (our geometry, not from the paper). Energy per time at the same pace: `ratio = Cr(i)·√(1 + i²) / Cr(0)`; `equivalentPace = pace / ratio`; the "harder/easier" figure is `ratio − 1`. `Cr(0)` is the polynomial's own 3.6, not the measured level mean (3.40), so both sides come from the same fit.
 - **Checks in the tests**: the polynomial follows the group means the paper reports (+0.45: 18.93, −0.20: 1.73, −0.45: 3.92 J·kg⁻¹·m⁻¹) within 0.6, 0.15 and 0.15; cheapest near −0.18 to −0.20, rising again below it.
-- App limits (ours): pace 2:00–15:00 /km, gradient −45 % to +45 % (the measured range).
+- **Elevation per km as the input** (the default): metres of elevation per horizontal km divided by 10 is the gradient in percent (60 m/km = 6 %), so it is just another way to enter `i`. Total ascent on a rolling course is not the net slope; the calculation assumes an even slope.
+- App limits (ours): pace 2:00–15:00 /km, gradient −45 % to +45 % (the measured range), i.e. −450 to +450 m/km.
 - Walking is not modelled; the paper's separate walking polynomial is not used.
 
 ## 14. Limits of the method

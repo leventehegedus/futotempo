@@ -17,7 +17,14 @@ export function runningCost(i: number): number {
 export const GRADIENT_LIMITS = {
   paceSec: { min: 120, max: 900 },
   gradientPct: { min: -45, max: 45 },
+  /** The same range as metres of elevation per horizontal km. */
+  elevationMPerKm: { min: -450, max: 450 },
 } as const;
+
+/** Metres of elevation per horizontal km as a gradient in percent (60 m per km is 6 %). */
+export function elevationToGradientPct(metresPerKm: number): number {
+  return metresPerKm / 10;
+}
 
 export interface GradientEffect {
   /** Pace on level ground that costs the same energy per time as the given pace on the slope. */
