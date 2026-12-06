@@ -5,6 +5,7 @@ import { parseClock } from '../pace';
 import {
   GRADIENT_LIMITS,
   elevationToGradientPct,
+  gradientPctToElevation,
   gradientEffect,
   type GradientEffect,
 } from './index';
@@ -23,7 +24,8 @@ export interface GradientFormInput {
 
 export interface GradientFormResult {
   errors: Record<'pace' | 'gradient', boolean>;
-  result: GradientEffect | null;
+  /** The effect plus the slope in both units, whichever one was typed. */
+  result: (GradientEffect & { gradientPct: number; elevationMPerKm: number }) | null;
 }
 
 export function evaluateGradientForm(v: GradientFormInput): GradientFormResult {
@@ -43,8 +45,13 @@ export function evaluateGradientForm(v: GradientFormInput): GradientFormResult {
   if (errors.pace || errors.gradient || pace === null || slope === null) {
     return { errors, result: null };
   }
+  const gradientPct = byElevation ? elevationToGradientPct(slope) : slope;
   return {
     errors,
-    result: gradientEffect(pace, byElevation ? elevationToGradientPct(slope) : slope),
+    result: {
+      ...gradientEffect(pace, gradientPct),
+      gradientPct,
+      elevationMPerKm: gradientPctToElevation(gradientPct),
+    },
   };
 }

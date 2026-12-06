@@ -43,6 +43,9 @@ describe('evaluateGradientForm', () => {
     });
     const bySlope = evaluateGradientForm({ ...base, pace: '5:00', gradient: '5' });
     expect(byElevation.result).toEqual(bySlope.result);
+    // Both units are reported, whichever one was typed.
+    expect(byElevation.result).toMatchObject({ gradientPct: 5, elevationMPerKm: 50 });
+    expect(bySlope.result).toMatchObject({ gradientPct: 5, elevationMPerKm: 50 });
     expect(
       evaluateGradientForm({ ...base, mode: 'elevation', pace: '5:00', elevation: '-450' }).errors
         .gradient,

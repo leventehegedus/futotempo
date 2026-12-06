@@ -21,6 +21,11 @@ export const GRADIENT_LIMITS = {
   elevationMPerKm: { min: -450, max: 450 },
 } as const;
 
+/** The reverse: a gradient in percent as metres of elevation per horizontal km (6 % is 60 m). */
+export function gradientPctToElevation(pct: number): number {
+  return pct * 10;
+}
+
 /** Metres of elevation per horizontal km as a gradient in percent (60 m per km is 6 %). */
 export function elevationToGradientPct(metresPerKm: number): number {
   return metresPerKm / 10;
