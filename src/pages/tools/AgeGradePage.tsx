@@ -1,4 +1,5 @@
 import { photos } from '@/assets/photos';
+import { Photo } from '@/components/layout/Photo';
 import { Section } from '@/components/layout/Section';
 import { Field } from '@/components/tools/Field';
 import { ToolPage } from '@/components/tools/ToolPage';
@@ -143,42 +144,45 @@ export default function AgeGradePage() {
             <p className="max-w-2xl text-[15px] leading-relaxed">
               {t.sameScoreNote(formatDecimal(r.percent, 1), String(r.age))}
             </p>
-            <table className="w-full max-w-2xl border-collapse text-left font-sans text-sm tabular-nums">
-              <thead>
-                <tr className="border-b border-ink/40">
-                  <th scope="col" className="py-3 pr-4 font-medium">
-                    {t.columns.distance}
-                  </th>
-                  <th scope="col" className="px-4 py-3 text-right font-medium">
-                    {t.columns.time}
-                  </th>
-                  <th scope="col" className="py-3 pl-4 text-right font-medium">
-                    {t.columns.pace}
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {sameScoreTimes(v.sex, r.age, r.percent, AGE_GRADE_TABLE_KM).map((row) => (
-                  <tr
-                    key={row.km}
-                    className={cn(
-                      'border-b border-border',
-                      row.km === r.km && 'bg-orange/10 font-semibold',
-                    )}
-                  >
-                    <th scope="row" className="py-3 pr-4 pl-2 font-normal">
-                      {raceLabel(row.km * 1000)}
+            <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:gap-12">
+              <table className="w-full border-collapse text-left font-sans text-sm tabular-nums">
+                <thead>
+                  <tr className="border-b border-ink/40">
+                    <th scope="col" className="py-3 pr-4 pl-3 font-medium">
+                      {t.columns.distance}
                     </th>
-                    <td className="px-4 py-3 text-right font-display text-xl">
-                      {formatDuration(row.timeSec)}
-                    </td>
-                    <td className="py-3 pl-4 text-right">
-                      {formatPace(row.paceSec)} {hu.results.perKm}
-                    </td>
+                    <th scope="col" className="px-4 py-3 text-right font-medium">
+                      {t.columns.time}
+                    </th>
+                    <th scope="col" className="py-3 pr-3 pl-4 text-right font-medium">
+                      {t.columns.pace}
+                    </th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {sameScoreTimes(v.sex, r.age, r.percent, AGE_GRADE_TABLE_KM).map((row) => (
+                    <tr
+                      key={row.km}
+                      className={cn(
+                        'border-b border-border',
+                        row.km === r.km && 'bg-orange/10 font-semibold',
+                      )}
+                    >
+                      <th scope="row" className="py-3 pr-4 pl-3 font-normal">
+                        {raceLabel(row.km * 1000)}
+                      </th>
+                      <td className="px-4 py-3 text-right font-display text-xl">
+                        {formatDuration(row.timeSec)}
+                      </td>
+                      <td className="py-3 pr-3 pl-4 text-right">
+                        {formatPace(row.paceSec)} {hu.results.perKm}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <Photo src={photos.crowd} className="aspect-[4/5]" />
+            </div>
           </Section>
         </>
       )}
