@@ -98,6 +98,8 @@ Decisions made while building, with reasons. Items marked **Open** need the owne
 - **Zone explanations in `src/content/hu.ts` are a draft awaiting the owner's review as a coach.**
 - Placeholder headline "Fuss a saját / _tempódban._" and footer sign-off "Jó edzést, / _és jó versenyt!_" are ours; change freely.
 
+- **Gradient tool (2026-12-06, owner request)**: new `/lejto` page, formula from Minetti et al. 2002 (see METHOD.md section 13). One-direction only (slope pace → level-equivalent pace); the reverse (level pace → pace on a slope) is not offered. Pace is read as per horizontal km, hence the `√(1 + i²)` distance scaling; leaving it out would change results by under 1 % at ±10 % and about 10 % at ±45 %. The gradient field has no `inputMode` because phone number pads have no minus sign.
+
 ## Open items
 
 - **Open: live weather.** Open-Meteo's free tier is non-commercial; needs your decision (commercial plan or keep manual entry).

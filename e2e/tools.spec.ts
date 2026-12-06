@@ -69,6 +69,17 @@ test('VO2max: the Cooper card shows its result after "Számold ki"', async ({ pa
   await expect(card).toContainText('55,8');
 });
 
+test('gradient: 5:00/km at +5 % is about 3:50/km on the level, 30,3 % harder', async ({ page }) => {
+  await page.goto('/lejto');
+  await page.getByRole('textbox', { name: /Tempó/ }).fill('5:00');
+  await page.getByRole('textbox', { name: /Lejtő/ }).fill('5');
+  await page.getByRole('button', { name: 'Számold ki' }).click();
+  await expect(page.locator('main')).toContainText('3:50');
+  await expect(page.locator('main')).toContainText('30,3');
+  await page.getByRole('textbox', { name: /Lejtő/ }).fill('60');
+  await expect(page.getByRole('button', { name: 'Számold ki' })).toBeDisabled();
+});
+
 test('weather: sun alone gives a warning without temperature', async ({ page }) => {
   await page.goto('/idojaras');
   await page.locator('label', { hasText: 'Erős napsütés' }).click();

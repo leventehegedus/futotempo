@@ -146,7 +146,17 @@ Converts a pace run in wind, at a given runner weight, into the equivalent effor
 - App limits (ours): pace 2:00–15:00 /km, wind speed 0–150 km/h, weight 30–200 kg (defaults to 70 kg when left blank — the site's own documentation for the calculator below notes that weight "mostly cancels out" except at extreme differences).
 - **Checked against** apps.runningwritings.com/wind-calculator, the public calculator that prompted this feature: with its "None" wind-profile option (no height correction) and its default 150 lb (68.04 kg) runner, 3 paces (4:00, 5:00, 6:00 /km) × 4 directions (N/E/S/W = 0°/90°/180°/270°) × 20 km/h wind — **12 of 12 results matched to the displayed second** (e.g. 4:00/km + 20 km/h headwind → both give 3:33/km; full crosswind → both give 3:55/km). This is the one part of the model taken from that calculator rather than derived independently; everything else above (`ρ`, `Cd`, the frontal-area ratio, the baseline polynomial) was supplied as a fixed implementation, not reverse-engineered from its output, and is not claimed to be independently verified beyond that one numeric check.
 
-## 13. Limits of the method
+## 13. Gradient-adjusted pace (`src/lib/gradient`)
+
+Converts a pace run uphill or downhill into the pace on level ground that costs the same energy per time (never a rating, never shown without the input pace next to it).
+
+- **Energy cost of running a metre**, Minetti, Moia, Roi, Susta, Ferretti, "Energy cost of walking and running at extreme uphill and downhill slopes", _J Appl Physiol_ 93(3), 2002, https://doi.org/10.1152/japplphysiol.01177.2001 (read from the paper, checked 2026-12-06): `Cr(i) = 155.4·i⁵ − 30.4·i⁴ − 43.3·i³ + 46.3·i² + 19.5·i + 3.6` in J·kg⁻¹·m⁻¹, `i` = gradient as a fraction (rise over run; 0.10 = 10 %), R² = 0.999. Measured on 10 trained male mountain runners on a treadmill, `i` from −0.45 to +0.45. In the study the cost per metre depended on the gradient only, not on speed, which is what makes a plain ratio valid.
+- **Equivalent pace**: pace is per horizontal km (what a watch shows); the paper's cost is per metre along the slope, so the distance is scaled by `√(1 + i²)` (our geometry, not from the paper). Energy per time at the same pace: `ratio = Cr(i)·√(1 + i²) / Cr(0)`; `equivalentPace = pace / ratio`; the "harder/easier" figure is `ratio − 1`. `Cr(0)` is the polynomial's own 3.6, not the measured level mean (3.40), so both sides come from the same fit.
+- **Checks in the tests**: the polynomial follows the group means the paper reports (+0.45: 18.93, −0.20: 1.73, −0.45: 3.92 J·kg⁻¹·m⁻¹) within 0.6, 0.15 and 0.15; cheapest near −0.18 to −0.20, rising again below it.
+- App limits (ours): pace 2:00–15:00 /km, gradient −45 % to +45 % (the measured range).
+- Walking is not modelled; the paper's separate walking polynomial is not used.
+
+## 14. Limits of the method
 
 - Population-level regressions: they describe an average runner, not you.
 - They do not account for individual running economy, weather, terrain, or specific preparation for a distance.
