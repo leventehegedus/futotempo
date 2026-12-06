@@ -56,6 +56,7 @@ export default function WeatherPage() {
               value={v.temp}
               onChange={(x) => set({ temp: x })}
               error={err.temp ? t.errors.temp : null}
+              reserveMessage={t.errors.temp}
             />
             <Field
               label={t.rh}
@@ -63,6 +64,7 @@ export default function WeatherPage() {
               value={v.rh}
               onChange={(x) => set({ rh: x })}
               error={err.rh ? t.errors.rh : null}
+              reserveMessage={t.errors.rh}
             />
           </div>
           <div className="grid grid-cols-2 gap-3">
@@ -73,6 +75,7 @@ export default function WeatherPage() {
               value={v.pace}
               onChange={(x) => set({ pace: x })}
               error={err.pace ? t.errors.pace : null}
+              reserveMessage={t.errors.pace}
               className="font-sans"
             />
             <Field
@@ -82,6 +85,7 @@ export default function WeatherPage() {
               value={v.distance}
               onChange={(x) => set({ distance: x })}
               error={err.distance ? t.errors.distance : null}
+              reserveMessage={t.errors.distance}
             />
           </div>
           <Segmented
