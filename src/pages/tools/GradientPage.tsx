@@ -43,6 +43,7 @@ export default function GradientPage() {
             value={v.pace}
             onChange={(pace) => set({ pace })}
             error={err.pace ? t.errors.pace : null}
+            reserveMessage={t.errors.pace}
             className="font-sans"
           />
           <Segmented
