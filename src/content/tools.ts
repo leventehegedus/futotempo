@@ -21,6 +21,39 @@ export const toolsMenu = {
   ],
 } as const;
 
+/** Header links: the two main tools and the hub page that lists the rest. */
+export const HUB_PATH = '/kalkulatorok';
+export const headerTools = toolsMenu.items.slice(0, 2);
+export const hubLabel = 'További kalkulátorok';
+
+export const hubCopy = {
+  title: 'További kalkulátorok – Tempózóna',
+  titleLine1: 'További',
+  titleLine2: 'kalkulátorok.',
+  lead: 'Válassz egy kalkulátort. Mindegyik becslést ad, és semmit nem tárol rólad.',
+  heading: 'Kalkulátorok',
+  /** Short description per tool, keyed by route. */
+  tiles: [
+    { to: '/', description: 'Öt edzéstempó-zóna a versenyidődből vagy tempódból.' },
+    {
+      to: '/pulzus',
+      description: 'Öt pulzuszóna az életkorodból vagy a mért maximális pulzusodból.',
+    },
+    { to: '/idojaras', description: 'Mennyivel érdemes lassabban futnod melegben és párában.' },
+    { to: '/vo2max', description: 'Állóképességed becslése Cooper-teszttel vagy pulzusokból.' },
+    {
+      to: '/kaloria',
+      description: 'Egy futás energiafelhasználása a távból vagy az átlagpulzusból.',
+    },
+    { to: '/szel', description: 'Mekkora erőfeszítésnek felel meg a tempód szélben.' },
+    { to: '/lejto', description: 'Mekkora erőfeszítésnek felel meg a tempód emelkedőn és lejtőn.' },
+    {
+      to: '/korosztaly',
+      description: 'Hova esik az időd a korodra és nemedre érvényes mércéhez képest.',
+    },
+  ],
+} as const;
+
 export const common = {
   clear: 'Törlés',
   optional: 'nem kötelező',

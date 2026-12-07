@@ -12,7 +12,9 @@ test('header reaches the tools, and each tool page loads directly', async ({ pag
   // Narrow screen: the menu.
   await page.setViewportSize({ width: 800, height: 900 });
   await page.getByRole('button', { name: 'Eszközök' }).click();
-  await page.getByRole('menuitem', { name: 'Kalóriabecslés' }).click();
+  await page.getByRole('menuitem', { name: 'További kalkulátorok' }).click();
+  await expect(page).toHaveURL(/\/kalkulatorok$/);
+  await page.getByRole('link', { name: /Kalóriabecslés/ }).click();
   await expect(page).toHaveURL(/\/kaloria$/);
   for (const [path, heading] of [
     ['/idojaras', 'Meleg van?'],

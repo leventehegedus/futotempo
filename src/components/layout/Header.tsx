@@ -7,7 +7,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { SITE_NAME, hu } from '@/content/hu';
-import { toolsMenu } from '@/content/tools';
+import { HUB_PATH, headerTools, hubLabel, toolsMenu } from '@/content/tools';
 import { cn } from '@/lib/utils';
 
 export function Header() {
@@ -26,7 +26,7 @@ export function Header() {
         <nav aria-label="Fő navigáció" className="label-mono flex items-center gap-4 sm:gap-5">
           {/* Wide screens: every tool as a direct link, no menu. Home items reload: the
               home page reads its tool from the URL on load. */}
-          {toolsMenu.items.map((item) => {
+          {headerTools.map((item) => {
             const home = item.to === '/' || item.to.startsWith('/?');
             return (
               <NavLink
@@ -42,13 +42,19 @@ export function Header() {
               </NavLink>
             );
           })}
+          <NavLink
+            to={HUB_PATH}
+            className="hidden underline-offset-4 hover:underline aria-[current=page]:underline xl:inline"
+          >
+            {hubLabel}
+          </NavLink>
           <DropdownMenu>
             <DropdownMenuTrigger className="flex cursor-pointer uppercase xl:hidden items-center gap-1 rounded-none px-2 py-2 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">
               {toolsMenu.label}
               <ChevronDownIcon aria-hidden="true" className="size-4" />
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
-              {toolsMenu.items.map((item) => (
+              {[...headerTools, { to: HUB_PATH, label: hubLabel }].map((item) => (
                 <DropdownMenuItem key={item.to} asChild>
                   {/* Home items reload: the home page reads its tool from the URL on load. */}
                   <Link to={item.to} reloadDocument={item.to === '/' || item.to.startsWith('/?')}>
