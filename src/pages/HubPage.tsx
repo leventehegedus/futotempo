@@ -16,7 +16,7 @@ export default function HubPage() {
       </PageHero>
       <div className="container-page py-12 md:py-20">
         <Section heading={t.heading}>
-          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid gap-4 sm:grid-cols-2">
             {t.tiles.map((tile) => (
               <li key={tile.to}>
                 <Link
