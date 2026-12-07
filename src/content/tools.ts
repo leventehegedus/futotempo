@@ -34,6 +34,11 @@ export const hubCopy = {
   heading: 'Kalkulátorok',
   /** Short description per tool, keyed by route. */
   tiles: [
+    { to: '/', description: 'Öt edzéstempó-zóna a versenyidődből vagy tempódból.' },
+    {
+      to: '/pulzus',
+      description: 'Öt pulzuszóna az életkorodból vagy a mért maximális pulzusodból.',
+    },
     { to: '/idojaras', description: 'Mennyivel érdemes lassabban futnod melegben és párában.' },
     { to: '/vo2max', description: 'Állóképességed becslése Cooper-teszttel vagy pulzusokból.' },
     {

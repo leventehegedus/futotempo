@@ -21,6 +21,8 @@ export default function HubPage() {
               <li key={tile.to}>
                 <Link
                   to={tile.to}
+                  // The home page reads its tool from the URL on load.
+                  reloadDocument={tile.to === '/'}
                   className="group flex h-full flex-col justify-between gap-6 border border-ink p-6 transition-colors hover:bg-ink hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
                 >
                   <span className="flex flex-col gap-2">
