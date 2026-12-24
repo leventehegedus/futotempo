@@ -52,6 +52,11 @@ export function formatKm(km: number, maxDecimals = 4): string {
   return formatNumber(km, maxDecimals);
 }
 
+/** Distance with its unit: whole metres below 1 km, otherwise km (800 -> "800 m", 9600 -> "9,6 km"). */
+export function formatDistance(metres: number): string {
+  return metres >= 1000 ? `${formatKm(metres / 1000)} km` : `${formatNumber(metres, 0)} m`;
+}
+
 /**
  * Parse a clock value typed by a user: "h:mm:ss" or "mm:ss"; a plain number means minutes
  * ("50" -> 50:00, "5" -> 5:00). Returns seconds or null.

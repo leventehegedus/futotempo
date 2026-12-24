@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { assessResult } from '../assess';
 import {
+  formatDistance,
   formatDuration,
   formatKm,
   hmsToSeconds,
@@ -73,6 +74,14 @@ describe('formatKm', () => {
     expect(formatKm(21.0975)).toBe('21,0975');
     expect(formatKm(10)).toBe('10');
   });
+});
+
+describe('formatDistance', () => {
+  it.each([
+    [200, '200 m'],
+    [1000, '1 km'],
+    [9600, '9,6 km'],
+  ])('%s -> %s', (m, out) => expect(formatDistance(m)).toBe(out));
 });
 
 describe('parseClock', () => {

@@ -1,12 +1,17 @@
 import { hu, zoneCopy } from '@/content/hu';
 import { WorkoutChart } from './WorkoutChart';
-import { PREDICTION_DISTANCES, formatKm, formatPace, type Split, type Zone } from '@/lib/pace';
+import {
+  PREDICTION_DISTANCES,
+  formatDistance,
+  formatPace,
+  type Split,
+  type Zone,
+} from '@/lib/pace';
 
 function distance(metres: number): string {
   const id = PREDICTION_DISTANCES.find((d) => d.metres === metres)?.id;
   const named = id === undefined ? undefined : hu.distances[id];
-  if (named) return named;
-  return metres >= 1000 ? `${formatKm(metres / 1000)} km` : `${metres} m`;
+  return named || formatDistance(metres);
 }
 
 function time(s: Split): string {
