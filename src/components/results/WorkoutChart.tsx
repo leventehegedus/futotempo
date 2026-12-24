@@ -1,38 +1,28 @@
 import { hu, zoneCopy } from '@/content/hu';
 import { zoneWorkouts } from '@/content/workouts';
 import {
+  formatDistance,
   formatDuration,
   formatKm,
   formatPace,
   workoutChart,
-  workoutTimeline,
+  workoutSegments,
   type Zone,
   type ZoneId,
 } from '@/lib/pace';
+import { formatRange } from '@/lib/format';
 import { cn } from '@/lib/utils';
 
-function kmRange(min: number, max: number): string {
-  const a = formatKm(min, 2);
-  const b = formatKm(max, 2);
-  return a === b ? `${a} km` : `${a}–${b} km`;
-}
-
-function paceRange(fast: number, slow: number): string {
-  const a = formatPace(fast);
-  const b = formatPace(slow);
-  return a === b ? a : `${a}–${b}`;
-}
-
 /**
- * The zone's example workout as blocks over time: width is duration, height is speed.
+ * The zone's example workout as blocks over distance: width is distance, height is speed.
  * The solid part reaches the slow end of the pace range, the lighter band the fast end.
  * The card's own zone is orange, easy running and jogging grey.
  */
 export function WorkoutChart({ zone, zones }: { zone: ZoneId; zones: readonly Zone[] }) {
-  const chart = workoutChart(workoutTimeline(zoneWorkouts[zone], zones));
+  const chart = workoutChart(workoutSegments(zoneWorkouts[zone], zones));
   if (chart.bars.length === 0) return null;
   const twoSeries = chart.bars.some((b) => b.zone !== zone);
-  const total = formatDuration(chart.totalSec);
+  const total = formatDistance(chart.totalMetres);
 
   return (
     <figure className="flex flex-col gap-3 border-t border-border pt-5">
@@ -85,7 +75,7 @@ export function WorkoutChart({ zone, zones }: { zone: ZoneId; zones: readonly Zo
             const own = b.zone === zone;
             return (
               <div
-                key={b.startSec}
+                key={b.startMetres}
                 className="group absolute bottom-0 h-full hover:z-20"
                 // A 2px gap between neighbours keeps adjacent blocks apart.
                 style={{
@@ -121,10 +111,11 @@ export function WorkoutChart({ zone, zones }: { zone: ZoneId; zones: readonly Zo
                 >
                   <span className="font-semibold">{zoneCopy[b.zone].name}</span>
                   <span>
-                    {kmRange(b.kmMin, b.kmMax)} · {formatDuration(b.durationSec)}
+                    {formatDistance(b.metres)} ·{' '}
+                    {formatRange(b.secondsFast, b.secondsSlow, formatDuration)}
                   </span>
                   <span className="text-paper/70">
-                    {paceRange(b.paceFast, b.paceSlow)} {hu.results.perKm}
+                    {formatRange(b.paceFast, b.paceSlow, formatPace)} {hu.results.perKm}
                   </span>
                 </span>
               </div>
@@ -140,7 +131,7 @@ export function WorkoutChart({ zone, zones }: { zone: ZoneId; zones: readonly Zo
             const last = i === chart.xTicks.length - 1;
             return (
               <span
-                key={t.sec}
+                key={t.metres}
                 className={cn(
                   'absolute top-1 whitespace-nowrap',
                   i === 0
@@ -151,7 +142,7 @@ export function WorkoutChart({ zone, zones }: { zone: ZoneId; zones: readonly Zo
                 )}
                 style={{ left: `${t.pct}%` }}
               >
-                {formatDuration(t.sec)}
+                {last ? total : formatKm(t.metres / 1000)}
               </span>
             );
           })}

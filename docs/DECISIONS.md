@@ -96,6 +96,7 @@ Decisions made while building, with reasons. Items marked **Open** need the owne
 ## Content
 
 - **Zone explanations in `src/content/hu.ts` are a draft awaiting the owner's review as a coach.**
+- **Example workouts are distance-based (2026-12-24, owner request)**: every step in `src/content/workouts.ts` is a round distance, and the chart's x axis shows kilometres; times appear only as the range the zone's paces give (hover card). Lengths replacing the former times: easy 5–10 km (8 km drawn), marathon 2 × 3 km with 1 km easy between, threshold 4 × 1 km with 200 m jog (instead of 3 × 8 min, close to the same total work at mid-range paces), interval rest 400 m, warm-up and cool-down 2 km. Awaiting the owner's review as a coach.
 - Placeholder headline "Fuss a saját / _tempódban._" and footer sign-off "Jó edzést, / _és jó versenyt!_" are ours; change freely.
 
 - **Gradient tool (2026-12-06, owner request)**: new `/lejto` page, formula from Minetti et al. 2002 (see METHOD.md section 13). One-direction only (slope pace → level-equivalent pace); the reverse (level pace → pace on a slope) is not offered. Pace is read as per horizontal km, hence the `√(1 + i²)` distance scaling; leaving it out would change results by under 1 % at ±10 % and about 10 % at ±45 %. The slope can be entered as elevation per km (default, divided by 10 to get percent) or as a gradient in percent; only the chosen field is shown and checked. The slope fields have no `inputMode` because phone number pads have no minus sign.

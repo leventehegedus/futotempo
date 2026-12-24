@@ -72,7 +72,7 @@ export const hu = {
       commonMistake: 'Gyakori hiba',
       exampleWorkout: 'Példaedzés',
     },
-    workoutChart: 'A példaedzés időben',
+    workoutChart: 'A példaedzés távok szerint',
     workoutChartNote: 'Szemléltető példa: minél magasabb az oszlop, annál gyorsabb a tempó.',
     workoutChartTotal: 'Összesen',
     announce: 'Kész. Az eredmény, az edzéstempók és a várható idők lent olvashatók.',
@@ -266,7 +266,7 @@ export const zoneCopy: Record<ZoneId, ZoneCopy> = {
     commonMistake:
       'Túl gyorsan futni, mert a lassú tempó „nem is edzés”. Így fáradtan érkezel a kemény napokra, és azok sem sikerülnek jól. A tartomány lassabb vége is teljesen rendben van.',
     exampleWorkout:
-      '30–60 perc folyamatos, nyugodt futás. Hogy mennyi, az a mostani heti terhelésedtől függ: ha most kezdesz, a rövidebb végével indíts.',
+      '5–10 km folyamatos, nyugodt futás. Hogy mennyi, az a mostani heti terhelésedtől függ: ha most kezdesz, a rövidebb végével indíts.',
   },
   marathon: {
     name: 'Maratoni tempó',
@@ -276,7 +276,7 @@ export const zoneCopy: Record<ZoneId, ZoneCopy> = {
     commonMistake:
       'Rövid versenyből számolva ez a tempó gyakran túl optimista. Ha a hosszú szakaszok vége felé nem bírod tartani, lassíts, és ne a számot hajszold.',
     exampleWorkout:
-      'Egy nyugodt hosszú futás közepén 2 × 15 perc maratoni tempóban, köztük 5 perc könnyű futással. A szakaszok hossza a felkészültségedtől függ, kezdd rövidebbel.',
+      'Egy nyugodt hosszú futás közepén 2 × 3 km maratoni tempóban, köztük 1 km könnyű futással. A szakaszok hossza a felkészültségedtől függ, kezdd rövidebbel.',
   },
   threshold: {
     name: 'Küszöbtempó',
@@ -286,7 +286,7 @@ export const zoneCopy: Record<ZoneId, ZoneCopy> = {
     commonMistake:
       'Versenyt csinálni belőle, és gyorsabban futni a kiírtnál. Ennél az edzésnél az egyenletes, visszafogott futás a lényeg. Ha a végére szétesel, túl gyors volt.',
     exampleWorkout:
-      'Bemelegítés után 3 × 8 perc küszöbtempóban, köztük 2 perc kocogással, majd levezetés. Ha még új neked, kezdd 2 × 6 perccel.',
+      'Bemelegítés után 4 × 1 km küszöbtempóban, köztük 200 m kocogással, majd levezetés. Ha még új neked, kezdd 2 × 1 km-rel.',
   },
   interval: {
     name: 'Intervallumos tempó',
@@ -296,7 +296,7 @@ export const zoneCopy: Record<ZoneId, ZoneCopy> = {
     commonMistake:
       'Túl gyors kezdés vagy túl rövid pihenő. Ha az utolsó ismétlések sokkal lassabbak az elsőknél, a tempó vagy a mennyiség volt sok.',
     exampleWorkout:
-      'Bemelegítés után 5 × 800 m intervallumos tempóban, köztük 2–3 perc kocogással, majd levezetés. Kezdetnek 3–4 ismétlés is elég; a mennyiség a mostani terhelésedtől függ.',
+      'Bemelegítés után 5 × 800 m intervallumos tempóban, köztük 400 m kocogással, majd levezetés. Kezdetnek 3–4 ismétlés is elég; a mennyiség a mostani terhelésedtől függ.',
   },
   repetition: {
     name: 'Ismétléses tempó',
